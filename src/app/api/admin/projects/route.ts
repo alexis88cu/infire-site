@@ -1,45 +1,31 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { readFileSync, writeFileSync } from 'fs';
-import { join } from 'path';
+import { createProject, listProjects, projectLite } from '@/lib/content-store';
+import { readBody, requireAdmin, routeError } from '@/lib/guard';
 
-const DATA_PATH = join(process.cwd(), 'src/lib/projects.json');
+export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   try {
-    const data = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
-    // Return only fields needed for admin
-    const lite = data.map((p: any) => ({
-      slug: p.slug,
-      projectName: p.projectName,
-      city: p.city,
-      sector: p.sector,
-      description: p.description,
-      narrative: p.narrative,
-      featuredImage: p.featuredImage,
-    }));
-    return NextResponse.json(lite);
-  } catch {
-    return NextResponse.json({ error: 'Failed to read projects' }, { status: 500 });
+    const projects = await listProjects();
+    return NextResponse.json(projects.map(projectLite));
+  } catch (error) {
+    return routeError(error);
   }
 }
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   try {
-    const body = await req.json();
-    const { slug, description, narrative, featuredImage } = body;
-    if (!slug) return NextResponse.json({ error: 'slug required' }, { status: 400 });
-
-    const data = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
-    const idx = data.findIndex((p: any) => p.slug === slug);
-    if (idx === -1) return NextResponse.json({ error: 'Project not found' }, { status: 404 });
-
-    if (description !== undefined) data[idx].description = description;
-    if (narrative !== undefined) data[idx].narrative = narrative;
-    if (featuredImage !== undefined) data[idx].featuredImage = featuredImage;
-
-    writeFileSync(DATA_PATH, JSON.stringify(data, null, 2));
-    return NextResponse.json({ ok: true, slug });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    const body = await readBody(req);
+    const project = await createProject({
+      ...body,
+      projectName: body.projectName ?? body.name,
+    }, body.needsResearch !== false);
+    return NextResponse.json({ project: projectLite(project) }, { status: 201 });
+  } catch (error) {
+    return routeError(error);
   }
 }

@@ -2,6 +2,7 @@ import { getProject } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ProjectGallery from '@/components/ProjectGallery';
+import SourcesList from '@/components/SourcesList';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +28,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     { label: 'City', value: `${p.city}, FL` },
     { label: 'Sector', value: p.sector },
     { label: 'Project Type', value: p.projectType },
-    { label: 'Status', value: (p as any).status || 'Completed' },
+    { label: 'Status', value: p.deliveryStatus || 'Completed' },
+    { label: 'Year', value: p.year ? String(p.year) : '' },
   ].filter(s => s.value && s.value !== ', FL');
 
   const specs = (p as any).systemSpecs || [];
@@ -45,7 +47,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.85rem' }}>
           <span className="badge badge-orange">{p.sector}</span>
           <span className="badge badge-gray">{p.projectType}</span>
-          {(p as any).status === 'Completed' && (
+          {p.deliveryStatus === 'Completed' && (
             <span style={{ background: 'rgba(111,207,151,0.15)', color: '#6fcf97', border: '1px solid rgba(111,207,151,0.3)', borderRadius: '4px', padding: '2px 10px', fontSize: '0.72rem', fontWeight: 700 }}>
               ✓ Completed
             </span>
@@ -75,13 +77,21 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         ))}
       </div>
 
-      {/* Description */}
       {p.description && (
         <div style={{ marginBottom: '2.5rem' }}>
           <h2 style={{ fontWeight: 800, fontSize: '1rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--orange)' }}>Project Overview</h2>
           <p style={{ color: '#adb5bd', lineHeight: 1.8, fontSize: '0.95rem' }}>{p.description}</p>
         </div>
       )}
+
+      {p.narrative && (
+        <div style={{ marginBottom: '2.5rem' }}>
+          <h2 style={{ fontWeight: 800, fontSize: '1rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--orange)' }}>Narrative</h2>
+          <p style={{ color: '#adb5bd', lineHeight: 1.8, fontSize: '0.95rem', whiteSpace: 'pre-wrap' }}>{p.narrative}</p>
+        </div>
+      )}
+
+      <SourcesList sources={p.sources} />
 
       {/* System Specs */}
       {specs.length > 0 && (

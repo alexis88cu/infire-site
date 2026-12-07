@@ -16,7 +16,7 @@ export default function BlogPage() {
         <p className="section-label">From the Field</p>
         <h1 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '0.75rem', marginTop: '0.5rem' }}>Blog</h1>
         <p style={{ color: 'var(--gray)', fontSize: '1rem' }}>
-          Fire protection engineering insights, NFPA code updates, and field observations. New article every 3 days.
+          Fire protection engineering insights, NFPA code updates, and field observations. A new article every week.
         </p>
       </div>
 

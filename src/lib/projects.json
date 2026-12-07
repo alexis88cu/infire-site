@@ -870,7 +870,7 @@
     "systemsScope": "Dual electric and diesel fire pumps with automatic transfer sequencing | High-rise pressure-zone standpipe system with hose connections at every floor | Concealed wet-pipe heads throughout residential, amenity, and podium levels",
     "narrative": "JEM Private Residences at Miami World Center is a 54-story luxury residential tower developed by Naftali Group as Block A of the 27-acre Miami World Center campus. The 259-unit tower's position within a master-planned mixed-use development required fire protection coordination at both the individual tower level and the broader campus infrastructure \u2014 shared water mains, coordinated FDC placement across multiple buildings, and phased construction sequencing with adjacent towers and the retail podium. The full-floor and half-floor unit configurations at upper levels created non-standard sprinkler layout challenges compared to conventional multi-unit residential plates, with larger unit footprints requiring careful hydraulic demand modeling to ensure code-compliant coverage density was maintained. The building's curated art program and high-finish lobby and amenity spaces required concealed sprinkler systems throughout all publicly visible areas, adding coordination requirements with interior designers on escutcheon selections and ceiling treatments.",
     "estimatedSprinklers": 22723,
-    "featuredImage": "/images/projects/gdrive-jem-mwc-bloack-a-naftali.jpg",
+    "featuredImage": "/images/projects/gdrive-jem-mwc-block-a-naftali.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=900&q=80",
@@ -888,7 +888,7 @@
     "seoTitle": "Jem - MWC Block A - Naftali - Miami | Infire",
     "seoDescription": "Complete NFPA 13 fire suppression system for a large-scale multifamily residential development in Miami, covering all residential floors, parking struct...",
     "galleryImages": [
-      "/images/projects/gdrive-jem-mwc-bloack-a-naftali.jpg"
+      "/images/projects/gdrive-jem-mwc-block-a-naftali.jpg"
     ]
   },
   {
