@@ -13,12 +13,16 @@ const INDUSTRIES = [
 type Step = 'form' | 'payment' | 'success';
 type Plan = 'free' | 'newsletter';
 
+const PRICE = process.env.NEXT_PUBLIC_NEWSLETTER_PRICE || '5';
+
 export default function SubscribePage() {
   const [step, setStep] = useState<Step>('form');
   const [plan, setPlan] = useState<Plan>('newsletter');
   const [form, setForm] = useState({ name: '', industry: '', email: '' });
   const [paypalReady, setPaypalReady] = useState(false);
   const [paypalError, setPaypalError] = useState('');
+  const [formError, setFormError] = useState('');
+  const [warning, setWarning] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
@@ -27,15 +31,26 @@ export default function SubscribePage() {
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name || !form.industry || !form.email) return;
+    setFormError('');
     if (plan === 'free') {
       setSubmitting(true);
-      await fetch('/api/subscribe', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, newsletter: false }),
-      });
-      setSubmitting(false);
-      setStep('success');
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...form, plan: 'free' }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setFormError(data.error || 'Could not save your signup.');
+          return;
+        }
+        setStep('success');
+      } catch {
+        setFormError('Could not save your signup.');
+      } finally {
+        setSubmitting(false);
+      }
     } else {
       setStep('payment');
     }
@@ -43,7 +58,12 @@ export default function SubscribePage() {
 
   useEffect(() => {
     if (step !== 'payment') return;
-    const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID || 'sb';
+    const clientId = process.env.NEXT_PUBLIC_PAYPAL_CLIENT_ID;
+    const planId = process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID;
+    if (!clientId || !planId) {
+      setPaypalError('PayPal is not configured. The newsletter subscription cannot be purchased right now.');
+      return;
+    }
     const script = document.createElement('script');
     script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&vault=true&intent=subscription`;
     script.setAttribute('data-sdk-integration-source', 'button-factory');
@@ -57,39 +77,36 @@ export default function SubscribePage() {
     if (!paypalReady || step !== 'payment') return;
     const planId = process.env.NEXT_PUBLIC_PAYPAL_PLAN_ID;
     const container = document.getElementById('paypal-button-container');
-    if (!container || container.hasChildNodes()) return;
+    if (!planId || !container || container.hasChildNodes()) return;
+    const [given, ...rest] = form.name.split(' ');
 
-    const cfg: any = planId
-      ? {
-          style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
-          createSubscription: (_d: any, actions: any) => actions.subscription.create({ plan_id: planId }),
-          onApprove: async (data: any) => {
-            await fetch('/api/subscribe', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...form, newsletter: true, paypalSubscriptionId: data.subscriptionID }),
-            });
-            setStep('success');
-          },
-          onError: () => setPaypalError('Payment could not be completed. Please try again.'),
+    window.paypal.Buttons({
+      style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'subscribe' },
+      createSubscription: (_data: unknown, actions: { subscription: { create: (opts: unknown) => unknown } }) => actions.subscription.create({
+        plan_id: planId,
+        custom_id: form.email,
+        subscriber: {
+          email_address: form.email,
+          name: { given_name: given || form.name, surname: rest.join(' ') || 'Subscriber' },
+        },
+      }),
+      onApprove: async (data: { subscriptionID?: string }) => {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...form, plan: 'paid', paypalSubscriptionId: data.subscriptionID }),
+        });
+        const json = await res.json();
+        if (!res.ok) {
+          setPaypalError(json.error || 'PayPal approved the subscription, but the site could not verify it.');
+          return;
         }
-      : {
-          style: { shape: 'rect', color: 'gold', layout: 'vertical', label: 'pay' },
-          createOrder: (_d: any, actions: any) => actions.order.create({
-            purchase_units: [{ amount: { value: '5.00', currency_code: 'USD' }, description: 'Infire Weekly — Annual Subscription' }],
-          }),
-          onApprove: async (_d: any, actions: any) => {
-            await actions.order.capture();
-            await fetch('/api/subscribe', {
-              method: 'POST', headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({ ...form, newsletter: true }),
-            });
-            setStep('success');
-          },
-          onError: () => setPaypalError('Payment could not be completed. Please try again.'),
-        };
-
-    window.paypal.Buttons(cfg).render('#paypal-button-container');
-  }, [paypalReady, step]);
+        setWarning(json.warning || '');
+        setStep('success');
+      },
+      onError: () => setPaypalError('Payment could not be completed. Please try again.'),
+    }).render('#paypal-button-container');
+  }, [paypalReady, step, form]);
 
   const inp: React.CSSProperties = {
     width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)',
@@ -114,6 +131,7 @@ export default function SubscribePage() {
           <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
             Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>.
           </p>
+          {warning && <p style={{ color: '#f0c674', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{warning}</p>}
         </>
       ) : (
         <>
@@ -147,7 +165,7 @@ export default function SubscribePage() {
         <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '1rem' }}>Order Summary</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
           <span style={{ color: '#e6edf3', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
-          <span style={{ color: 'var(--orange)', fontWeight: 900, fontSize: '1.2rem' }}>$5.00</span>
+          <span style={{ color: 'var(--orange)', fontWeight: 900, fontSize: '1.2rem' }}>${PRICE}</span>
         </div>
         <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · $0.01/day · Renews annually</div>
         <div style={{ height: '1px', background: 'var(--border)', margin: '0.75rem 0' }} />
@@ -194,7 +212,7 @@ export default function SubscribePage() {
       </div>
 
       {/* Plan picker */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxWidth: '620px', margin: '0 auto 3rem' }}>
+      <div className="plan-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxWidth: '620px', margin: '0 auto 3rem' }}>
         {/* Free */}
         <button onClick={() => setPlan('free')}
           style={{ background: plan === 'free' ? 'rgba(255,255,255,0.06)' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(255,255,255,0.25)' : 'var(--border)'}`, borderRadius: '14px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
@@ -221,7 +239,7 @@ export default function SubscribePage() {
           )}
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '0.5rem' }}>Weekly</div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', marginBottom: '0.3rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>$5</span>
+            <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>${PRICE}</span>
             <span style={{ fontSize: '0.85rem', color: '#adb5bd', paddingBottom: '4px' }}>/year</span>
           </div>
           <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>= $0.01 per day</div>
@@ -238,7 +256,7 @@ export default function SubscribePage() {
       {/* Form */}
       <div style={{ maxWidth: '420px', margin: '0 auto', background: 'var(--dark2)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
         <h2 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '1.5rem' }}>
-          {plan === 'newsletter' ? 'Subscribe — $5/year' : 'Join for free'}
+          {plan === 'newsletter' ? `Subscribe — $${PRICE}/year` : 'Join for free'}
         </h2>
         <form onSubmit={handleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
@@ -256,6 +274,7 @@ export default function SubscribePage() {
             <label style={lbl}>Email Address *</label>
             <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@company.com" style={inp} />
           </div>
+          {formError && <p style={{ color: '#f08080', fontSize: '0.85rem', margin: 0 }}>{formError}</p>}
           <button type="submit" disabled={submitting}
             style={{ background: plan === 'newsletter' ? 'var(--orange)' : 'rgba(255,255,255,0.08)', color: '#fff', border: plan === 'newsletter' ? 'none' : '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
             {submitting ? 'Processing…' : plan === 'newsletter' ? 'Continue to Payment →' : 'Join for free →'}
