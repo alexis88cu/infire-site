@@ -116,7 +116,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const inlineImgs = (a as { inlineImages?: Record<string, string> }).inlineImages || {};
 
   return (
-    <div style={{ maxWidth: '760px', margin: '0 auto', padding: '4rem 2rem' }}>
+    <div className="page-wrap page-wash article-page">
       <a href="/blog" className="back-link">← Back to Blog</a>
 
       {/* Meta row */}
@@ -208,15 +208,13 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       )}
 
       {/* Subscribe CTA */}
-      <div style={{ background: 'rgba(243,121,61,0.06)', border: '1px solid rgba(243,121,61,0.2)', borderRadius: '12px', padding: '2rem', textAlign: 'center', marginTop: '2rem' }}>
-        <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🔔</div>
-        <h3 style={{ fontWeight: 800, marginBottom: '0.5rem', fontSize: '1rem' }}>Get the Weekly Fire Protection Briefing</h3>
-        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>
+      <div className="cta-panel" style={{ width: '100%', marginTop: '2rem' }}>
+        <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }} aria-hidden="true">🔔</div>
+        <h3 style={{ fontWeight: 800, marginBottom: '0.5rem', fontSize: '1.35rem' }}>Get the Weekly Fire Protection Briefing</h3>
+        <p>
           New articles on NFPA code updates, system design, and field practice — every week, straight to your inbox.
         </p>
-        <a href="/subscribe" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', padding: '0.7rem 1.75rem', borderRadius: '6px', fontWeight: 700, fontSize: '0.88rem', textDecoration: 'none' }}>
-          Subscribe to the newsletter →
-        </a>
+        <a href="/subscribe" className="btn-primary">Subscribe to the newsletter →</a>
       </div>
     </div>
   );

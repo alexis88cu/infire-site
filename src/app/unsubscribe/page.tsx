@@ -6,7 +6,7 @@ export default function UnsubscribePage({ searchParams }: { searchParams: { toke
   const token = searchParams.token || '';
 
   return (
-    <div style={{ maxWidth: '520px', margin: '0 auto', padding: '4rem 1.25rem 5rem' }}>
+    <div className="page-wrap page-wash" style={{ maxWidth: '560px' }}>
       <p className="section-label">Newsletter</p>
       <h1 style={{ fontSize: '2rem', fontWeight: 900, margin: '0.4rem 0 1rem' }}>Unsubscribe</h1>
       {done ? (

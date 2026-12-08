@@ -109,8 +109,8 @@ export default function SubscribePage() {
   }, [paypalReady, step, form]);
 
   const inp: React.CSSProperties = {
-    width: '100%', background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)',
-    borderRadius: '8px', padding: '0.85rem 1rem', color: '#e6edf3',
+    width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)',
+    borderRadius: '12px', padding: '0.85rem 1rem', color: 'var(--text)',
     fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
   };
   const lbl: React.CSSProperties = {
@@ -120,7 +120,7 @@ export default function SubscribePage() {
 
   // ── SUCCESS ─────────────────────────────────────────────────────────────────
   if (step === 'success') return (
-    <div style={{ maxWidth: '520px', margin: '0 auto', padding: '7rem 2rem', textAlign: 'center' }}>
+    <div className="page-wash" style={{ maxWidth: '520px', margin: '0 auto', padding: '7rem 2rem', textAlign: 'center' }}>
       <div style={{ fontSize: '3.5rem', marginBottom: '1rem' }}>🔥</div>
       <h1 style={{ fontSize: '1.9rem', fontWeight: 900, marginBottom: '0.75rem' }}>You're in!</h1>
       {plan === 'newsletter' ? (
@@ -144,24 +144,20 @@ export default function SubscribePage() {
         </>
       )}
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-        <a href="/blog" style={{ background: 'var(--orange)', color: '#fff', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
-          Read the Blog →
-        </a>
-        <a href="/" style={{ background: 'rgba(255,255,255,0.06)', color: '#e6edf3', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
-          Back to Home
-        </a>
+        <a href="/blog" className="btn-primary">Read the Blog →</a>
+        <a href="/" className="btn-ghost">Back to Home</a>
       </div>
     </div>
   );
 
   // ── PAYMENT ──────────────────────────────────────────────────────────────────
   if (step === 'payment') return (
-    <div style={{ maxWidth: '480px', margin: '0 auto', padding: '4rem 2rem' }}>
+    <div className="page-wash" style={{ maxWidth: '480px', margin: '0 auto', padding: '4rem 2rem' }}>
       <button onClick={() => { setStep('form'); setPaypalReady(false); setPaypalError(''); }}
         style={{ background: 'transparent', border: 'none', color: 'var(--gray)', cursor: 'pointer', fontSize: '0.85rem', marginBottom: '2rem', padding: 0 }}>
         ← Back
       </button>
-      <div style={{ background: 'var(--dark2)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.5rem', marginBottom: '1.5rem' }}>
+      <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
         <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '1rem' }}>Order Summary</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
           <span style={{ color: '#e6edf3', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
@@ -194,7 +190,7 @@ export default function SubscribePage() {
 
   // ── FORM ─────────────────────────────────────────────────────────────────────
   return (
-    <div style={{ maxWidth: '1080px', margin: '0 auto', padding: '4rem 2rem' }}>
+    <div className="page-wash" style={{ maxWidth: '1080px', margin: '0 auto', padding: '4rem 2rem' }}>
 
       {/* Hero */}
       <div style={{ textAlign: 'center', maxWidth: '760px', margin: '0 auto 3rem' }}>
@@ -215,7 +211,7 @@ export default function SubscribePage() {
       <div className="plan-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxWidth: '620px', margin: '0 auto 3rem' }}>
         {/* Free */}
         <button onClick={() => setPlan('free')}
-          style={{ background: plan === 'free' ? 'rgba(255,255,255,0.06)' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(255,255,255,0.25)' : 'var(--border)'}`, borderRadius: '14px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
+          style={{ background: plan === 'free' ? 'rgba(255,255,255,0.06)' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(255,255,255,0.25)' : 'var(--border)'}`, borderRadius: '20px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7d8590', marginBottom: '0.5rem' }}>Community</div>
           <div style={{ fontSize: '2rem', fontWeight: 900, color: '#e6edf3', lineHeight: 1, marginBottom: '0.3rem' }}>Free</div>
           <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>No credit card needed</div>
@@ -233,7 +229,7 @@ export default function SubscribePage() {
 
         {/* Newsletter */}
         <button onClick={() => setPlan('newsletter')}
-          style={{ background: plan === 'newsletter' ? 'rgba(243,121,61,0.08)' : 'transparent', border: `2px solid ${plan === 'newsletter' ? '#f3793d' : 'var(--border)'}`, borderRadius: '14px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit', position: 'relative' }}>
+          style={{ background: plan === 'newsletter' ? 'rgba(243,121,61,0.08)' : 'transparent', border: `2px solid ${plan === 'newsletter' ? '#f3793d' : 'var(--border)'}`, borderRadius: '20px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit', position: 'relative' }}>
           {plan === 'newsletter' && (
             <div style={{ position: 'absolute', top: '-10px', right: '12px', background: '#f3793d', color: '#fff', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 10px', borderRadius: '100px' }}>Popular</div>
           )}
@@ -254,7 +250,7 @@ export default function SubscribePage() {
       </div>
 
       {/* Form */}
-      <div style={{ maxWidth: '420px', margin: '0 auto', background: 'var(--dark2)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
+      <div className="glass-panel" style={{ maxWidth: '420px', margin: '0 auto', padding: '1.75rem' }}>
         <h2 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '1.5rem' }}>
           {plan === 'newsletter' ? `Subscribe — $${PRICE}/year` : 'Join for free'}
         </h2>
@@ -276,7 +272,7 @@ export default function SubscribePage() {
           </div>
           {formError && <p style={{ color: '#f08080', fontSize: '0.85rem', margin: 0 }}>{formError}</p>}
           <button type="submit" disabled={submitting}
-            style={{ background: plan === 'newsletter' ? 'var(--orange)' : 'rgba(255,255,255,0.08)', color: '#fff', border: plan === 'newsletter' ? 'none' : '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
+            style={{ background: plan === 'newsletter' ? 'var(--orange-deep)' : 'rgba(255,255,255,0.08)', color: '#fff', border: plan === 'newsletter' ? 'none' : '1px solid rgba(255,255,255,0.15)', borderRadius: '999px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
             {submitting ? 'Processing…' : plan === 'newsletter' ? 'Continue to Payment →' : 'Join for free →'}
           </button>
           <p style={{ color: 'var(--gray)', fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
