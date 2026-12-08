@@ -109,13 +109,13 @@ export default function SubscribePage() {
   }, [paypalReady, step, form]);
 
   const inp: React.CSSProperties = {
-    width: '100%', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)',
+    width: '100%', background: '#fff', border: '1px solid var(--border)',
     borderRadius: '12px', padding: '0.85rem 1rem', color: 'var(--text)',
     fontSize: '0.92rem', outline: 'none', boxSizing: 'border-box', fontFamily: 'inherit',
   };
   const lbl: React.CSSProperties = {
     display: 'block', fontWeight: 700, fontSize: '0.78rem', letterSpacing: '0.06em',
-    textTransform: 'uppercase', color: '#adb5bd', marginBottom: '0.4rem',
+    textTransform: 'uppercase', color: '#3f3834', marginBottom: '0.4rem',
   };
 
   // ── SUCCESS ─────────────────────────────────────────────────────────────────
@@ -125,21 +125,21 @@ export default function SubscribePage() {
       <h1 style={{ fontSize: '1.9rem', fontWeight: 900, marginBottom: '0.75rem' }}>You're in!</h1>
       {plan === 'newsletter' ? (
         <>
-          <p style={{ color: '#adb5bd', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
-            Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — your <strong style={{ color: 'var(--orange)' }}>Infire Weekly</strong> subscription is confirmed.
+          <p style={{ color: '#3f3834', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
+            Welcome, <strong style={{ color: '#1c1410' }}>{form.name}</strong> — your <strong style={{ color: 'var(--orange)' }}>Infire Weekly</strong> subscription is confirmed.
           </p>
-          <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>.
+          <p style={{ color: '#5c534c', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
+            Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#3f3834' }}>{form.email}</strong>.
           </p>
           {warning && <p style={{ color: '#f0c674', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{warning}</p>}
         </>
       ) : (
         <>
-          <p style={{ color: '#adb5bd', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
-            Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — you're now part of the Infire community.
+          <p style={{ color: '#3f3834', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
+            Welcome, <strong style={{ color: '#1c1410' }}>{form.name}</strong> — you're now part of the Infire community.
           </p>
-          <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Browse all our articles at <strong style={{ color: '#adb5bd' }}>{form.email}</strong>. Upgrade to Weekly any time.
+          <p style={{ color: '#5c534c', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
+            Browse all our articles at <strong style={{ color: '#3f3834' }}>{form.email}</strong>. Upgrade to Weekly any time.
           </p>
         </>
       )}
@@ -160,13 +160,13 @@ export default function SubscribePage() {
       <div className="glass-panel" style={{ padding: '1.5rem', marginBottom: '1.5rem' }}>
         <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '1rem' }}>Order Summary</div>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ color: '#e6edf3', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
+          <span style={{ color: '#1c1410', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
           <span style={{ color: 'var(--orange)', fontWeight: 900, fontSize: '1.2rem' }}>${PRICE}</span>
         </div>
         <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · $0.01/day · Renews annually</div>
         <div style={{ height: '1px', background: 'var(--border)', margin: '0.75rem 0' }} />
-        <div style={{ fontSize: '0.8rem', color: '#8a94a6' }}>
-          Subscriber: <strong style={{ color: '#e6edf3' }}>{form.name}</strong> · {form.email}
+        <div style={{ fontSize: '0.8rem', color: '#5c534c' }}>
+          Subscriber: <strong style={{ color: '#1c1410' }}>{form.name}</strong> · {form.email}
         </div>
       </div>
       {!paypalReady && !paypalError && (
@@ -202,7 +202,7 @@ export default function SubscribePage() {
           <span style={{ color: 'var(--orange)' }}>Everything you need to know</span><br />
           in Fire Protection.
         </h1>
-        <p style={{ color: '#adb5bd', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
+        <p style={{ color: '#3f3834', fontSize: '1.05rem', lineHeight: 1.8, maxWidth: '560px', margin: '0 auto' }}>
           Every Monday: NFPA updates, AHJ trends, field reports and lessons from South Florida's most complex projects — curated by active engineers, ready in 5 minutes.
         </p>
       </div>
@@ -211,13 +211,13 @@ export default function SubscribePage() {
       <div className="plan-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxWidth: '620px', margin: '0 auto 3rem' }}>
         {/* Free */}
         <button onClick={() => setPlan('free')}
-          style={{ background: plan === 'free' ? 'rgba(255,255,255,0.06)' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(255,255,255,0.25)' : 'var(--border)'}`, borderRadius: '20px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
+          style={{ background: plan === 'free' ? '#fff' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(40,24,16,0.2)' : 'var(--border)'}`, borderRadius: '20px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7d8590', marginBottom: '0.5rem' }}>Community</div>
-          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#e6edf3', lineHeight: 1, marginBottom: '0.3rem' }}>Free</div>
+          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#1c1410', lineHeight: 1, marginBottom: '0.3rem' }}>Free</div>
           <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>No credit card needed</div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             {['Access to all blog articles', 'Part of the Infire community'].map(t => (
-              <li key={t} style={{ fontSize: '0.78rem', color: '#8a94a6', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+              <li key={t} style={{ fontSize: '0.78rem', color: '#5c534c', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
                 <span style={{ color: '#636e7b', flexShrink: 0 }}>✓</span> {t}
               </li>
             ))}
@@ -235,13 +235,13 @@ export default function SubscribePage() {
           )}
           <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '0.5rem' }}>Weekly</div>
           <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', marginBottom: '0.3rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>${PRICE}</span>
-            <span style={{ fontSize: '0.85rem', color: '#adb5bd', paddingBottom: '4px' }}>/year</span>
+            <span style={{ fontSize: '2rem', fontWeight: 900, color: '#1c1410', lineHeight: 1 }}>${PRICE}</span>
+            <span style={{ fontSize: '0.85rem', color: '#3f3834', paddingBottom: '4px' }}>/year</span>
           </div>
           <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>= $0.01 per day</div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             {['Access to all blog articles', 'Part of the Infire community', 'Weekly email every Monday'].map(t => (
-              <li key={t} style={{ fontSize: '0.78rem', color: '#adb5bd', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+              <li key={t} style={{ fontSize: '0.78rem', color: '#3f3834', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
                 <span style={{ color: '#f3793d', flexShrink: 0 }}>✓</span> {t}
               </li>
             ))}
@@ -272,7 +272,7 @@ export default function SubscribePage() {
           </div>
           {formError && <p style={{ color: '#f08080', fontSize: '0.85rem', margin: 0 }}>{formError}</p>}
           <button type="submit" disabled={submitting}
-            style={{ background: plan === 'newsletter' ? 'var(--orange-deep)' : 'rgba(255,255,255,0.08)', color: '#fff', border: plan === 'newsletter' ? 'none' : '1px solid rgba(255,255,255,0.15)', borderRadius: '999px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
+            style={{ background: plan === 'newsletter' ? 'var(--orange-deep)' : '#fff', color: plan === 'newsletter' ? '#fff' : '#1c1410', border: plan === 'newsletter' ? 'none' : '1px solid rgba(40,24,16,0.18)', borderRadius: '999px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
             {submitting ? 'Processing…' : plan === 'newsletter' ? 'Continue to Payment →' : 'Join for free →'}
           </button>
           <p style={{ color: 'var(--gray)', fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
@@ -282,9 +282,9 @@ export default function SubscribePage() {
       </div>
 
       {/* Bottom CTA */}
-      <div style={{ textAlign: 'center', marginTop: '3.5rem', padding: '1.75rem', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid var(--border)', maxWidth: '560px', margin: '3.5rem auto 0' }}>
-        <p style={{ color: '#8a94a6', fontSize: '0.87rem', lineHeight: 1.7 }}>
-          <strong style={{ color: '#e6edf3' }}>Want to read before subscribing?</strong><br />
+      <div style={{ textAlign: 'center', marginTop: '3.5rem', padding: '1.75rem', background: '#fff', borderRadius: '12px', border: '1px solid var(--border)', maxWidth: '560px', margin: '3.5rem auto 0' }}>
+        <p style={{ color: '#5c534c', fontSize: '0.87rem', lineHeight: 1.7 }}>
+          <strong style={{ color: '#1c1410' }}>Want to read before subscribing?</strong><br />
           Browse the latest articles — free, no sign-up required.
         </p>
         <a href="/blog" style={{ display: 'inline-block', marginTop: '0.6rem', color: 'var(--orange)', fontWeight: 700, textDecoration: 'none', fontSize: '0.88rem' }}>

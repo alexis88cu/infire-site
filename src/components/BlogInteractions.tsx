@@ -90,7 +90,7 @@ export default function BlogInteractions({ slug }: { slug: string }) {
       <div style={{
         display: 'flex', alignItems: 'center', gap: '1.5rem',
         padding: '1rem 1.25rem',
-        background: 'rgba(255,255,255,0.03)',
+        background: '#fff',
         border: '1px solid var(--border)',
         borderRadius: '8px',
         marginBottom: '3rem',
@@ -152,7 +152,7 @@ export default function BlogInteractions({ slug }: { slug: string }) {
             {comments.map(c => (
               <div key={c.id} style={{
                 padding: '1rem 1.25rem',
-                background: 'rgba(255,255,255,0.03)',
+                background: '#fff',
                 border: '1px solid var(--border)',
                 borderRadius: '8px',
               }}>
@@ -169,7 +169,7 @@ export default function BlogInteractions({ slug }: { slug: string }) {
                     <div style={{ color: 'var(--gray)', fontSize: '0.75rem' }}>{c.date}</div>
                   </div>
                 </div>
-                <p style={{ color: '#adb5bd', fontSize: '0.88rem', lineHeight: 1.7, margin: 0, paddingLeft: '44px' }}>{c.text}</p>
+                <p style={{ color: '#3f3834', fontSize: '0.88rem', lineHeight: 1.7, margin: 0, paddingLeft: '44px' }}>{c.text}</p>
               </div>
             ))}
           </div>
@@ -181,7 +181,7 @@ export default function BlogInteractions({ slug }: { slug: string }) {
 
         {/* Comment form */}
         <div style={{
-          background: 'rgba(255,255,255,0.02)',
+          background: '#fbf8f5',
           border: '1px solid var(--border)',
           borderRadius: '10px',
           padding: '1.5rem',
@@ -204,9 +204,9 @@ export default function BlogInteractions({ slug }: { slug: string }) {
               onChange={e => setName(e.target.value)}
               required
               style={{
-                background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)',
+                background: '#fff', border: '1px solid var(--border)',
                 borderRadius: '6px', padding: '0.7rem 1rem',
-                color: '#e6edf3', fontSize: '0.9rem', outline: 'none',
+                color: '#1c1410', fontSize: '0.9rem', outline: 'none',
               }}
             />
             <textarea
@@ -216,9 +216,9 @@ export default function BlogInteractions({ slug }: { slug: string }) {
               required
               rows={4}
               style={{
-                background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)',
+                background: '#fff', border: '1px solid var(--border)',
                 borderRadius: '6px', padding: '0.7rem 1rem',
-                color: '#e6edf3', fontSize: '0.9rem', outline: 'none',
+                color: '#1c1410', fontSize: '0.9rem', outline: 'none',
                 resize: 'vertical', fontFamily: 'inherit',
               }}
             />

@@ -9,8 +9,8 @@ export default function SourcesList({ sources }: { sources?: SourceRef[] }) {
       </h2>
       <ol style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
         {sources.map(source => (
-          <li key={source.url} style={{ color: '#adb5bd', lineHeight: 1.5 }}>
-            <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: '#e6edf3', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+          <li key={source.url} style={{ color: '#5c534c', lineHeight: 1.5 }}>
+            <a href={source.url} target="_blank" rel="noopener noreferrer" style={{ color: '#1c1410', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
               {source.title}
             </a>
           </li>

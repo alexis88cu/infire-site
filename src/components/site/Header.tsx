@@ -19,6 +19,7 @@ export default function Header() {
   const pathname = usePathname() || '/';
   const ok = useMotionOk();
   const [scrolled, setScrolled] = useState(false);
+  const onDark = pathname === '/' && !scrolled;
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
@@ -56,7 +57,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={scrolled ? 'site-nav is-scrolled' : 'site-nav'}>
+    <header className={onDark ? 'site-nav on-dark' : 'site-nav is-solid'}>
       <a href="/" className="nav-brand">
         <img src="/images/infire-logo.png" alt="" width={28} height={44} />
         <span className="nav-name">Infire</span>

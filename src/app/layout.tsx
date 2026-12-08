@@ -1,22 +1,8 @@
 import type { Metadata } from 'next';
-import { Outfit, Syne } from 'next/font/google';
 import './globals.css';
 import MotionRoot from '@/components/motion/MotionRoot';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  variable: '--font-body',
-  display: 'swap',
-});
-
-const syne = Syne({
-  subsets: ['latin'],
-  weight: ['600', '700', '800'],
-  variable: '--font-display',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: 'Infire Inc. | Fire Protection Engineers — Miami, FL',
@@ -25,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${outfit.variable} ${syne.variable}`}>
+    <html lang="en">
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <MotionRoot>
