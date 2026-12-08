@@ -2010,7 +2010,7 @@
     "address": "600 E Dania Beach Blvd",
     "city": "Dania Beach",
     "state": "FL",
-    "zipCode": "30004",
+    "zipCode": "33004",
     "projectType": "Residential",
     "sector": "Multi-Family Residential",
     "deliveryStatus": "Completed",
@@ -4274,51 +4274,6 @@
     "imageSources": [
       "https://residencesclaudepepper.com/wp-content/uploads/2026/05/aerial-3-2.jpg"
     ],
-    "createdAt": "2026-12-08T02:05:50.000Z",
-    "updatedAt": "2026-12-08T02:05:50.000Z"
-  },
-  {
-    "_id": "carnival-hq-parking-garage",
-    "slug": "carnival-hq-parking-garage",
-    "projectName": "Carnival HQ - Parking Garage",
-    "address": "857 NW 65th Ave",
-    "city": "Doral",
-    "state": "FL",
-    "zipCode": "33134",
-    "projectType": "Commercial",
-    "sector": "Office & Corporate",
-    "deliveryStatus": "",
-    "description": "Eight-level parking structure on Carnival Corporation's new global headquarters campus in the Waterford Business District, alongside a nine-story, 450,000 sq ft headquarters building and a three-story rehearsal facility. Brasfield & Gorrie is general contractor and HuntonBrady is the architect; the campus broke ground on May 1, 2026 with completion planned for 2028.",
-    "systemsScope": "",
-    "narrative": "Eight-level parking structure on Carnival Corporation's new global headquarters campus in the Waterford Business District, alongside a nine-story, 450,000 sq ft headquarters building and a three-story rehearsal facility. Brasfield & Gorrie is general contractor and HuntonBrady is the architect; the campus broke ground on May 1, 2026 with completion planned for 2028.\n\nInfire Inc. is a fire sprinkler contractor serving projects across Florida, and Carnival HQ - Parking Garage is part of our project portfolio. Detailed scope notes for this project are pending.",
-    "estimatedSprinklers": 0,
-    "featured": false,
-    "tags": [
-      "Commercial",
-      "Doral"
-    ],
-    "featuredImage": "",
-    "galleryImages": [],
-    "seoTitle": "Carnival HQ - Parking Garage — Fire Protection | Infire Inc.",
-    "seoDescription": "Eight-level parking structure on Carnival Corporation's new global headquarters campus in the Waterford Business District, alongside a nine-story, 450,000…",
-    "publishStatus": "draft",
-    "publishedOnSite": false,
-    "needsResearch": true,
-    "sources": [
-      {
-        "title": "Carnival Corporation: Breaks Ground on State-of-the-Art Global Headquarters",
-        "url": "https://www.carnivalcorp.com/carnival-corporation-breaks-ground-on-state-of-the-art-global-headquarters/"
-      },
-      {
-        "title": "American Trades Index: Carnival Headquarters in Miami",
-        "url": "https://americantradesindex.com/the-index/carnival-headquarters-miami"
-      },
-      {
-        "title": "Seatrade Cruise News: Carnival Corp. breaks ground on new global headquarters in Miami",
-        "url": "https://www.seatrade-cruise.com/people-opinions/carnival-corp-breaks-ground-on-new-global-headquarters"
-      }
-    ],
-    "imageSources": [],
     "createdAt": "2026-12-08T02:05:50.000Z",
     "updatedAt": "2026-12-08T02:05:50.000Z"
   },
