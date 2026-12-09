@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import TrainingQuiz from '@/components/TrainingQuiz';
-import { hasMemberAccess } from '@/lib/content-store';
-import { currentMember } from '@/lib/member';
+import { canViewTraining, currentMember } from '@/lib/member';
 import { NFPA_STANDARDS, NFPA_VERIFIED_ON, nfpaUrl } from '@/lib/nfpa';
 import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS } from '@/lib/training';
 
@@ -30,7 +29,7 @@ function Paywall({ signedIn }: { signedIn: boolean }) {
 
 export default async function TrainingPage() {
   const member = await currentMember();
-  if (!member || !hasMemberAccess(member)) return <Paywall signedIn={Boolean(member)} />;
+  if (!(await canViewTraining())) return <Paywall signedIn={Boolean(member)} />;
 
   return (
     <div style={{ maxWidth: '820px', margin: '0 auto', padding: '4rem 1.25rem' }}>

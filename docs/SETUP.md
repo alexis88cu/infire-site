@@ -61,7 +61,9 @@ The public subscribe page offers only the yearly plan. Older free records stay i
 
 ### Member sign-in
 
-There is no member password. `/account/login` emails a one-time link with Resend, from `FROM_EMAIL`, only when the address matches a subscriber. The page always answers "If that email is subscribed, we sent a sign-in link." The link lasts 20 minutes, works once, and sets the `infire_member` cookie for 30 days. The cookie is httpOnly and, in production, secure. It is signed with `SESSION_SECRET`.
+There is no member password. `/account/login` emails a one-time link with Resend, from `FROM_EMAIL`, only when the address matches a subscriber. The page always answers "If that email is subscribed, we sent a sign-in link." The link lasts 20 minutes, works once, and sets the `infire_member` cookie for 30 days. The cookie is httpOnly and, in production, secure. It is signed with `SESSION_SECRET`. The link uses the host the person signed in from when that host is `infireinc.com`, `www.infireinc.com`, or an `infire-site` Vercel preview (`*.vercel.app`). Any other host falls back to `NEXT_PUBLIC_SITE_URL`.
+
+An admin who is signed in at `/admin` can open `/training` on that same host, including a preview, without a paid subscription. Everyone else still needs an active paid membership.
 
 `/account` shows the member's email, name, plan, status, start date, and the next PayPal billing date when PayPal returns one. An active member can cancel there. Sign-in attempts are rate-limited in each server instance (8 per IP and 4 per email every 15 minutes). The token stored in the subscriber file is a hash, not the link itself.
 
