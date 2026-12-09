@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS, monthKey, monthLabel, monthPool, pickQuiz, referenceLine, shuffledOptions } from '@/lib/training';
+import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS, monthKey, monthLabel, monthPool, pickQuiz, referenceLine, shuffledOptions, standardLabel } from '@/lib/training';
 import type { TrainingQuestion } from '@/lib/types';
 
 type Item = { q: TrainingQuestion; options: string[]; correctIndex: number };
@@ -97,7 +97,7 @@ export default function TrainingQuiz({ bank }: { bank: TrainingQuestion[] }) {
             <li key={it.q.id} data-testid="quiz-question" style={{ background: 'var(--dark2)', border: `1px solid ${done ? (correct ? 'rgba(63,185,80,0.5)' : 'rgba(240,128,128,0.5)') : 'var(--border)'}`, borderRadius: '14px', padding: '1.25rem' }}>
               <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center', marginBottom: '0.6rem', flexWrap: 'wrap' }}>
                 <span className="badge badge-orange">Question {i + 1}</span>
-                <span className="badge badge-gray">NFPA {it.q.standard}</span>
+                <span className="badge badge-gray">{standardLabel(it.q)}</span>
                 {done && <span className={correct ? 'badge badge-green' : 'badge'} style={correct ? undefined : { background: 'rgba(220,53,69,0.12)', color: '#f08080' }}>{correct ? 'Correct' : picked === null ? 'Not answered' : 'Incorrect'}</span>}
               </div>
               <fieldset style={{ border: 'none', margin: 0, padding: 0 }}>
@@ -124,7 +124,7 @@ export default function TrainingQuiz({ bank }: { bank: TrainingQuestion[] }) {
                 <div data-testid="quiz-explanation" style={{ marginTop: '1rem', paddingTop: '0.9rem', borderTop: '1px solid var(--border)', fontSize: '0.9rem', lineHeight: 1.65, color: '#c9d1d9' }}>
                   <div><strong style={{ color: '#3fb950' }}>Correct answer:</strong> {LETTERS[it.correctIndex]}. {it.options[it.correctIndex]}</div>
                   <div style={{ marginTop: '0.4rem' }}><strong style={{ color: 'var(--orange)' }}>Why:</strong> {it.q.explanation}</div>
-                  <div style={{ marginTop: '0.4rem', color: '#8a94a6', fontSize: '0.8rem' }}>Reference: {referenceLine(it.q)} (current edition per nfpa.org)</div>
+                  <div style={{ marginTop: '0.4rem', color: '#8a94a6', fontSize: '0.8rem' }}>Reference: {referenceLine(it.q)}</div>
                 </div>
               )}
             </li>

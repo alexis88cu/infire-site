@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { adminFetch, isAuthError } from './api';
 import { NFPA_STANDARDS } from '@/lib/nfpa';
-import { MONTH_RE, TRAINING_STANDARDS, monthKey, monthLabel, monthPool, referenceLine } from '@/lib/training';
+import { MONTH_RE, TRAINING_STANDARDS, monthKey, monthLabel, monthPool, referenceLine, standardLabel } from '@/lib/training';
 import type { TrainingQuestion } from '@/lib/types';
 
 const blank = {
@@ -173,7 +173,7 @@ export default function TrainingPanel({ onAuthError }: { onAuthError: () => void
                   const assigned = (q.months || []).includes(month);
                   return (
                     <div key={q.id} className="admin-card">
-                      <div className="admin-row"><span className="badge badge-orange">NFPA {q.standard}</span><span className={assigned ? 'badge badge-green' : 'badge badge-gray'}>{assigned ? 'Asignada al mes' : 'Automática'}</span></div>
+                      <div className="admin-row"><span className="badge badge-orange">{standardLabel(q)}</span><span className={assigned ? 'badge badge-green' : 'badge badge-gray'}>{assigned ? 'Asignada al mes' : 'Automática'}</span></div>
                       <div style={{ marginTop: '0.4rem', fontSize: '0.92rem' }}>{q.question}</div>
                       <div className="admin-actions" style={{ marginTop: '0.6rem' }}>
                         {assigned
@@ -203,7 +203,7 @@ export default function TrainingPanel({ onAuthError }: { onAuthError: () => void
             {filtered.map(q => (
               <button key={q.id} className="admin-card admin-item" onClick={() => open(q)}>
                 <div className="admin-row">
-                  <span className="badge badge-orange">NFPA {q.standard}</span>
+                  <span className="badge badge-orange">{standardLabel(q)}</span>
                   {q.active === false && <span className="badge badge-gray">Inactiva</span>}
                   {(q.months || []).map(m => <span key={m} className="badge badge-green">{m}</span>)}
                 </div>

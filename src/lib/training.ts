@@ -1,3 +1,4 @@
+import { NFPA_STANDARDS } from './nfpa';
 import type { TrainingQuestion } from './types';
 
 /** Standards covered by the Training quiz. */
@@ -45,8 +46,26 @@ export function shuffle<T>(list: T[], rand: () => number = Math.random): T[] {
   return a;
 }
 
+/** Year the question was written against. Falls back to the current edition in the NFPA map. */
+export function questionEdition(q: { standard?: string; edition?: number | null }): number | undefined {
+  const own = Number(q.edition);
+  if (Number.isInteger(own) && own >= 1990 && own <= 2100) return own;
+  const standard = String(q.standard ?? '').trim();
+  const current = NFPA_STANDARDS[standard]?.edition;
+  return typeof current === 'number' ? current : undefined;
+}
+
+/** `NFPA 13 (2025 ed.)`, or `NFPA 13` when neither the question nor the editions map has a year. */
+export function standardLabel(q: { standard?: string; edition?: number | null }): string {
+  const standard = String(q.standard ?? '').trim();
+  const name = standard ? `NFPA ${standard}` : 'NFPA';
+  const edition = questionEdition(q);
+  return edition ? `${name} (${edition} ed.)` : name;
+}
+
 export function referenceLine(q: Pick<TrainingQuestion, 'standard' | 'edition' | 'section'>): string {
-  return `NFPA ${q.standard}, ${q.edition} Edition${q.section ? `, ${q.section}` : ''}`;
+  const section = q.section?.trim();
+  return `${standardLabel(q)}${section ? `, ${section}` : ''}`;
 }
 
 export interface MonthPool {
