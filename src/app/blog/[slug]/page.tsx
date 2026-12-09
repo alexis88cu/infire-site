@@ -4,6 +4,18 @@ import type { Metadata } from 'next';
 import BlogInteractions from '@/components/BlogInteractions';
 import MarkdownBody from '@/components/MarkdownBody';
 import SourcesList from '@/components/SourcesList';
+import type { Article } from '@/lib/types';
+
+function ImageCredit({ article }: { article: Article }) {
+  if (!article.imageCredit) return null;
+  const style = { color: '#8b949e', fontSize: '0.72rem', lineHeight: 1.45, margin: '0.15rem 0 1.1rem' } as const;
+  if (!article.imageCreditUrl) return <p style={style}>{article.imageCredit}</p>;
+  return (
+    <p style={style}>
+      <a href={article.imageCreditUrl} target="_blank" rel="noopener noreferrer" style={{ color: '#8b949e' }}>{article.imageCredit}</a>
+    </p>
+  );
+}
 
 export async function generateStaticParams() {
   return getArticles().map(a => ({ slug: a.slug }));
@@ -132,7 +144,10 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* ── Layout: hero-split (title+subtitle beside image) ── */}
       {layout === 'hero-split' && a.featuredImage && (
-        <HeroSplit img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} subtitle={a.subtitle} />
+        <>
+          <HeroSplit img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} subtitle={a.subtitle} />
+          <ImageCredit article={a} />
+        </>
       )}
 
       {/* Subtitle (only if NOT split layout, which already shows it) */}
@@ -142,12 +157,18 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* ── Layout: hero-full ── */}
       {layout === 'hero-full' && a.featuredImage && (
-        <HeroFull img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} />
+        <>
+          <HeroFull img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} />
+          <ImageCredit article={a} />
+        </>
       )}
 
       {/* ── Layout: hero-offset ── */}
       {layout === 'hero-offset' && a.featuredImage && (
-        <HeroOffset img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} category={a.category} />
+        <>
+          <HeroOffset img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} category={a.category} />
+          <ImageCredit article={a} />
+        </>
       )}
 
       <div style={{ height: '1px', background: 'var(--border)', margin: '1.5rem 0' }} />
@@ -159,7 +180,10 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* ── Layout: hero-tall (floated image within body) ── */}
       {layout === 'hero-tall' && a.featuredImage && (
-        <HeroTall img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} />
+        <>
+          <HeroTall img={a.featuredImage} alt={(a as any).imageAlt} title={a.title} />
+          <ImageCredit article={a} />
+        </>
       )}
 
       {a.body && (

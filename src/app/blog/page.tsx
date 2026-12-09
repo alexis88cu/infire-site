@@ -1,5 +1,13 @@
 import { getArticles, fmtDate } from '@/lib/data';
+import type { Article } from '@/lib/types';
 import type { Metadata } from 'next';
+
+function ImageCredit({ article }: { article: Article }) {
+  if (!article.imageCredit) return null;
+  const style = { display: 'block', color: '#8b949e', fontSize: '0.68rem', lineHeight: 1.35, marginTop: '0.45rem' } as const;
+  if (!article.imageCreditUrl) return <span style={style}>{article.imageCredit}</span>;
+  return <span style={style}>{article.imageCredit}</span>;
+}
 
 export const metadata: Metadata = {
   title: 'Blog | Infire Inc. Fire Protection Engineering',
@@ -53,6 +61,7 @@ export default function BlogPage() {
             <h2 style={{ fontSize: '1.35rem', fontWeight: 900, lineHeight: 1.3, marginBottom: '0.65rem' }}>{featured.title}</h2>
             {featured.subtitle && <p style={{ color: '#adb5bd', fontSize: '0.9rem', marginBottom: '0.5rem' }}>{featured.subtitle}</p>}
             <p className="line-clamp-2" style={{ color: 'var(--gray)', fontSize: '0.88rem', lineHeight: 1.6 }}>{featured.hook}</p>
+            <ImageCredit article={featured} />
             <span style={{ display: 'inline-block', marginTop: '1rem', color: 'var(--orange)', fontWeight: 700, fontSize: '0.85rem' }}>
               Read Article →
             </span>
@@ -103,6 +112,7 @@ export default function BlogPage() {
                 <h2 style={{ fontSize: '1.05rem', fontWeight: 800, lineHeight: 1.35, marginBottom: '0.5rem' }}>{a.title}</h2>
                 {a.subtitle && <p style={{ color: '#adb5bd', fontSize: '0.85rem', marginBottom: '0.4rem' }}>{a.subtitle}</p>}
                 <p className="line-clamp-2" style={{ color: 'var(--gray)', fontSize: '0.84rem', lineHeight: 1.55 }}>{a.hook}</p>
+                <ImageCredit article={a} />
               </div>
             </a>
           );

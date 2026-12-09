@@ -47,6 +47,8 @@ export interface Article {
   body?: string;
   takeaway?: string;
   featuredImage?: string;
+  imageCredit?: string;
+  imageCreditUrl?: string;
   seoTitle?: string;
   seoDescription?: string;
   featured?: boolean;
