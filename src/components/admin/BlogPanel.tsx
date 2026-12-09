@@ -15,10 +15,11 @@ type Post = {
   featuredImage?: string;
   publishStatus?: 'draft' | 'published';
   publishedOnSite?: boolean;
+  publishDate?: string;
   newsletterSentAt?: string;
 };
 
-const blank = { title: '', summary: '', body: '', category: 'Engineering Insight', tags: '', coverImage: '', sources: [{ title: '', url: '' }] };
+const blank = { slug: '', publishDate: '', title: '', summary: '', body: '', category: 'Engineering Insight', tags: '', coverImage: '', sources: [{ title: '', url: '' }] };
 
 export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) {
   const [posts, setPosts] = useState<Post[]>([]);
@@ -46,6 +47,8 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
     setError(''); setMessage('');
     const tags = Array.isArray(post.tags) ? post.tags.join(', ') : (post.tags || '');
     setForm({
+      slug: post.slug,
+      publishDate: post.publishDate ? post.publishDate.slice(0, 10) : '',
       title: post.title || '',
       summary: post.summary || post.hook || '',
       body: post.body || '',
@@ -58,6 +61,8 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
 
   function payload(status: 'draft' | 'published') {
     return {
+      ...(editing === 'new' && form.slug.trim() ? { slug: form.slug.trim() } : {}),
+      ...(form.publishDate ? { publishDate: form.publishDate } : {}),
       title: form.title,
       summary: form.summary,
       body: form.body,
@@ -97,7 +102,7 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
   }
 
   async function remove() {
-    if (!editing || editing === 'new' || !confirm('¿Eliminar este artículo?')) return;
+    if (!editing || editing === 'new' || !confirm(`¿Seguro que quieres eliminar "${editing.title}"? No se puede deshacer desde aquí.`)) return;
     setBusy(true);
     try {
       await adminFetch(`/api/admin/posts/${editing.slug}`, { method: 'DELETE' });
@@ -113,6 +118,11 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
         <button className="ghost" onClick={() => setEditing(null)}>← Volver</button>
         <h2 style={{ fontSize: '1.15rem', margin: '0.8rem 0' }}>{editing === 'new' ? 'Nuevo artículo' : 'Editar artículo'}</h2>
         <label>Título<input value={form.title} onChange={e => setForm({ ...form, title: e.target.value })} /></label>
+        <label>Fecha de publicación<input type="date" value={form.publishDate} onChange={e => setForm({ ...form, publishDate: e.target.value })} /></label>
+        <p className="admin-note">Los artículos siempre se muestran del más nuevo al más viejo según esta fecha. Si la dejas vacía, se usa la fecha de hoy al publicar.</p>
+        <label>Slug (la dirección web del artículo){editing !== 'new' ? ' — no se puede cambiar' : ''}
+          <input value={form.slug} readOnly={editing !== 'new'} placeholder={editing === 'new' ? 'se crea solo a partir del título' : ''} onChange={e => setForm({ ...form, slug: e.target.value })} />
+        </label>
         <label>Resumen<textarea rows={3} value={form.summary} onChange={e => setForm({ ...form, summary: e.target.value })} /></label>
         <label>Categoría<input value={form.category} onChange={e => setForm({ ...form, category: e.target.value })} /></label>
         <label>Etiquetas, separadas por coma<input value={form.tags} onChange={e => setForm({ ...form, tags: e.target.value })} /></label>
@@ -143,7 +153,9 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
     );
   }
 
-  const shown = posts.filter(post => filter === 'all' || (filter === 'published' ? published(post) : !published(post)));
+  const shown = posts
+    .filter(post => filter === 'all' || (filter === 'published' ? published(post) : !published(post)))
+    .sort((a, b) => new Date(b.publishDate || 0).getTime() - new Date(a.publishDate || 0).getTime());
   return (
     <div>
       {error && <p className="admin-error">{error}</p>}
@@ -161,6 +173,7 @@ export default function BlogPanel({ onAuthError }: { onAuthError: () => void }) 
             <div className="admin-note">{post.summary || post.hook}</div>
             <div className="admin-row" style={{ marginTop: '0.35rem' }}>
               <span className="badge badge-gray">{published(post) ? 'Publicado' : 'Borrador'}</span>
+              {post.publishDate && <span className="badge badge-gray">{post.publishDate.slice(0, 10)}</span>}
               {post.newsletterSentAt && <span className="badge badge-green">Boletín enviado</span>}
               {(post.sources || []).length > 0 && <span className="badge badge-orange">{post.sources?.length} fuentes</span>}
             </div>

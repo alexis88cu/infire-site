@@ -1,0 +1,2098 @@
+[
+  {
+    "id": "13-01",
+    "standard": "13",
+    "edition": 2025,
+    "question": "What is the main purpose of NFPA 13?",
+    "options": [
+      "To set the requirements for inspecting, testing, and maintaining sprinkler systems after installation",
+      "To set the minimum requirements for the design and installation of automatic sprinkler systems",
+      "To set the requirements for installing standpipe and hose systems",
+      "To set the requirements for installing stationary fire pumps"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 13 is the installation standard for sprinkler systems. Inspection, testing, and maintenance is NFPA 25, standpipes are NFPA 14, and fire pumps are NFPA 20.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-02",
+    "standard": "13",
+    "edition": 2025,
+    "question": "Which list shows the occupancy hazard classifications used to design sprinkler systems in NFPA 13?",
+    "options": [
+      "Class I, II, III, and IV",
+      "Light, Ordinary Group 1 and 2, and Extra Hazard Group 1 and 2",
+      "Low, Moderate, and High",
+      "Type A, B, and C"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 13 sorts occupancies into Light, Ordinary (Groups 1 and 2), and Extra (Groups 1 and 2) hazard. Storage is handled separately by commodity classification. The class sets the design density, the design area, and the hose stream allowance.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-03",
+    "standard": "13",
+    "edition": 2025,
+    "question": "For a standard-spray sprinkler in a hydraulically calculated Light Hazard area, what is the usual maximum area of coverage per sprinkler?",
+    "options": [
+      "130 square feet",
+      "225 square feet",
+      "100 square feet",
+      "400 square feet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Light Hazard allows the largest coverage per sprinkler, 225 sq ft. Ordinary Hazard is limited to 130 sq ft, and Extra Hazard and high-piled storage to 100 sq ft.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-04",
+    "standard": "13",
+    "edition": 2025,
+    "question": "For a standard-spray sprinkler in an Ordinary Hazard area, what is the usual maximum area of coverage per sprinkler?",
+    "options": [
+      "225 square feet",
+      "130 square feet",
+      "200 square feet",
+      "80 square feet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Ordinary Hazard allows up to 130 sq ft per standard-spray sprinkler. Light Hazard allows more (225 sq ft) and Extra Hazard allows less (100 sq ft).",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-05",
+    "standard": "13",
+    "edition": 2025,
+    "question": "What is the usual minimum distance between standard-spray sprinklers on a branch line?",
+    "options": [
+      "2 feet",
+      "6 feet",
+      "4 feet",
+      "10 feet"
+    ],
+    "correctIndex": 1,
+    "explanation": "Sprinklers are kept at least 6 ft apart so one sprinkler does not wet its neighbor and delay its operation (cold soldering). Listed exceptions exist for some sprinkler types.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-06",
+    "standard": "13",
+    "edition": 2025,
+    "question": "How far below the ceiling may the deflector of a standard pendent or upright sprinkler usually be located in unobstructed construction?",
+    "options": [
+      "Between 12 inches and 24 inches",
+      "Between 1 inch and 12 inches",
+      "Directly against the ceiling with no gap",
+      "Between 18 inches and 36 inches"
+    ],
+    "correctIndex": 1,
+    "explanation": "Standard pendent and upright sprinklers need to sit close to the ceiling so heat reaches them quickly, generally 1 to 12 inches below it. Special construction and listed sprinklers have their own rules.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-07",
+    "standard": "13",
+    "edition": 2025,
+    "question": "A sprinkler with a red glass bulb is rated for about what temperature?",
+    "options": [
+      "135°F (57°C)",
+      "155°F (68°C)",
+      "175°F (79°C)",
+      "286°F (141°C)"
+    ],
+    "correctIndex": 1,
+    "explanation": "The liquid-bulb color code is orange 135°F, red 155°F, yellow 175°F, green 200°F, and blue 286°F. Red is the common ordinary-temperature rating.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-08",
+    "standard": "13",
+    "edition": 2025,
+    "question": "A sprinkler system has fewer than 300 sprinklers. What is the minimum number of spare sprinklers the standard requires in the spare sprinkler cabinet?",
+    "options": [
+      "2",
+      "6",
+      "12",
+      "24"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 13 requires at least 6 spares for systems with fewer than 300 sprinklers, 12 for 300 to 1,000, and 24 for more than 1,000. A sprinkler wrench for each type is also kept with them.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-09",
+    "standard": "13",
+    "edition": 2025,
+    "question": "Which formula does NFPA 13 require for the friction loss calculation in hydraulically calculated sprinkler systems?",
+    "options": [
+      "Manning",
+      "Hazen-Williams",
+      "Bernoulli alone",
+      "Reynolds"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 13 hydraulic calculations use the Hazen-Williams formula for friction loss in piping, with C-factors that depend on pipe material.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-10",
+    "standard": "13",
+    "edition": 2025,
+    "question": "What is the standard hydrostatic acceptance test for new sprinkler piping?",
+    "options": [
+      "50 psi for 30 minutes",
+      "200 psi for 2 hours, or 50 psi above the maximum static pressure when that pressure is above 150 psi",
+      "100 psi for 1 hour",
+      "Twice the working pressure for 24 hours"
+    ],
+    "correctIndex": 1,
+    "explanation": "New piping is generally tested at 200 psi for 2 hours, or at 50 psi above the maximum static pressure when the static pressure is more than 150 psi. There should be no leakage.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-11",
+    "standard": "13",
+    "edition": 2025,
+    "question": "How must sprinkler system control valves be kept?",
+    "options": [
+      "Closed when the building is vacant",
+      "Open and supervised, by locking, electrical tamper switches, or central station supervision",
+      "Open, with no supervision needed",
+      "Throttled to reduce water use"
+    ],
+    "correctIndex": 1,
+    "explanation": "A closed or partly closed control valve is a leading cause of sprinkler failure. NFPA 13 requires valves to be kept open and supervised (locked, tamper-switched, or supervised in another approved way).",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-12",
+    "standard": "13",
+    "edition": 2025,
+    "question": "What information must be permanently posted at the riser of a hydraulically calculated sprinkler system?",
+    "options": [
+      "The name of the building owner",
+      "A hydraulic design information sign showing the design criteria",
+      "The date of the last inspection only",
+      "A copy of the fire department pre-incident plan"
+    ],
+    "correctIndex": 1,
+    "explanation": "The hydraulic placard records the design area, density, flow, and pressure so later reviewers and inspectors can check that the system still matches the hazard.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-13",
+    "standard": "13",
+    "edition": 2025,
+    "question": "Under the 2025 edition of NFPA 13, which piping layout is not permitted for dry pipe systems?",
+    "options": [
+      "Tree-type piping",
+      "Gridded piping",
+      "Looped piping with a single main",
+      "Piping with drain trapping where drains are provided"
+    ],
+    "correctIndex": 1,
+    "explanation": "The 2025 edition prohibits gridded layouts in dry systems because water would be slow to reach the open sprinkler. Tree layouts are still allowed.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-14",
+    "standard": "13",
+    "edition": 2025,
+    "question": "In a double interlock preaction system, what must happen before water enters the piping?",
+    "options": [
+      "Only the detection system must operate",
+      "Both the detection system and sprinklers must operate",
+      "Only a sprinkler must open",
+      "The fire department must open the main valve"
+    ],
+    "correctIndex": 1,
+    "explanation": "A double interlock preaction system needs both the detection system to activate and one or more sprinklers to open, with air pressure lost, before water is released. It suits spaces where accidental discharge would be costly.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13-15",
+    "standard": "13",
+    "edition": 2025,
+    "question": "What does the maximum water delivery time requirement for a dry pipe system limit?",
+    "options": [
+      "How long the compressor may run each day",
+      "How long water may take to reach the inspector's test connection after the valve trips",
+      "How long the system may be out of service",
+      "How long the system may stay filled with water after a test"
+    ],
+    "correctIndex": 1,
+    "explanation": "Dry systems delay water delivery. NFPA 13 limits the time to deliver water to the most remote test connection, generally 60 seconds, with shorter limits in some cases.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-01",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "NFPA 13R is written for residential buildings up to how many stories?",
+    "options": [
+      "Up to two stories",
+      "Up to six stories",
+      "Up to and including four stories",
+      "Up to twelve stories"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 13R covers low-rise residential occupancies up to and including four stories above grade. Taller residential buildings use NFPA 13.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-02",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "What is the main design goal of an NFPA 13R sprinkler system?",
+    "options": [
+      "Complete protection of the building and contents",
+      "Protection of the water supply",
+      "Life safety: control the fire so occupants can escape",
+      "Smoke removal from corridors"
+    ],
+    "correctIndex": 2,
+    "explanation": "13R is aimed at life safety. It helps contain a fire in the room of origin so people can get out. It is not designed to protect the whole building or its contents.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-03",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "Which type of sprinkler is normally used in the living areas of dwelling units under NFPA 13R?",
+    "options": [
+      "ESFR sprinklers",
+      "Large-drop sprinklers",
+      "Listed residential sprinklers",
+      "Standard-response upright sprinklers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Residential sprinklers are fast-response sprinklers listed for the residential spray pattern and flow. 13R and 13D rely on them in living areas.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-04",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "A new five-story apartment building most likely needs a sprinkler system designed to which standard?",
+    "options": [
+      "NFPA 13R",
+      "NFPA 13D",
+      "NFPA 13",
+      "NFPA 25"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 13R stops at four stories. A five-story apartment building generally needs a full NFPA 13 system (or the system the adopted building code requires).",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-05",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "How many sprinklers does an NFPA 13R design assume operate in the design area, at most?",
+    "options": [
+      "Two",
+      "Eight",
+      "Four",
+      "Twelve"
+    ],
+    "correctIndex": 2,
+    "explanation": "13R uses a small design area: up to the four most hydraulically demanding sprinklers in a compartment. NFPA 13D uses two.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-06",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "How long must the water supply last in an NFPA 13R system?",
+    "options": [
+      "10 minutes",
+      "60 minutes",
+      "30 minutes",
+      "90 minutes"
+    ],
+    "correctIndex": 2,
+    "explanation": "13R requires a supply for the design flow for 30 minutes. That is shorter than most NFPA 13 occupancies, but longer than NFPA 13D.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-07",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "What does NFPA 13R call a \"compartment\"?",
+    "options": [
+      "Any room that has a door",
+      "An entire floor of a building",
+      "A space completely enclosed by walls and a ceiling, with openings only within set limits",
+      "The space above a ceiling"
+    ],
+    "correctIndex": 2,
+    "explanation": "The compartment is the unit used to decide how many sprinklers operate in the design. Wall openings are allowed only within limits set by the definition.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-08",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "Which space may NFPA 13R generally allow to be left without sprinklers?",
+    "options": [
+      "Bedrooms",
+      "Interior corridors serving dwelling units",
+      "Concealed spaces not used for living or storage that contain no fuel-fired equipment",
+      "Kitchens"
+    ],
+    "correctIndex": 2,
+    "explanation": "13R allows some utility and concealed spaces to go unsprinklered when they are not used for living or storage and contain no fuel-fired equipment. Living spaces and common corridors are protected.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-09",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "Which NFPA standard covers inspection, testing, and maintenance of an NFPA 13R system after it is installed?",
+    "options": [
+      "NFPA 13R again",
+      "NFPA 14",
+      "NFPA 25",
+      "NFPA 72"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 13R is an installation standard. After the system is in service, NFPA 25 sets the inspection, testing, and maintenance requirements.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-10",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "Where does the required discharge for each residential sprinkler in an NFPA 13R design come from?",
+    "options": [
+      "A fixed value of 0.1 gpm per square foot for every sprinkler",
+      "The pipe size at the riser",
+      "The sprinkler's listing, which gives the minimum flow or pressure for its coverage area",
+      "The fire department hose demand"
+    ],
+    "correctIndex": 2,
+    "explanation": "Residential sprinklers are tested and listed for a coverage area and minimum flow. The designer must meet at least the listed flow for the sprinklers that operate.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-11",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "How do residential sprinklers differ from standard-response sprinklers?",
+    "options": [
+      "They respond more slowly to save water",
+      "They only work with dry pipe systems",
+      "They are fast-response, made to react quickly to a developing fire in a dwelling",
+      "They have no temperature rating"
+    ],
+    "correctIndex": 2,
+    "explanation": "Residential sprinklers use fast-response elements and a wide spray pattern so they can control a room fire early and give occupants time to escape.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-12",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "What is a typical building for which NFPA 13R is used?",
+    "options": [
+      "A one-family house",
+      "A 20-story condominium tower",
+      "A three-story garden apartment building",
+      "A warehouse with rack storage"
+    ],
+    "correctIndex": 2,
+    "explanation": "13R fits low-rise multifamily buildings such as garden apartments. Single-family homes use 13D, towers use 13, and rack storage uses NFPA 13 storage rules.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13r-13",
+    "standard": "13R",
+    "edition": 2025,
+    "question": "NFPA 13R is a sprinkler design standard. What is its relationship to the fire pump standard NFPA 20?",
+    "options": [
+      "NFPA 13R forbids fire pumps",
+      "NFPA 20 replaces NFPA 13R for all pumps",
+      "NFPA 20 applies only if a fire pump is installed to supply the system",
+      "The two are unrelated and never used together"
+    ],
+    "correctIndex": 2,
+    "explanation": "Where a pump is needed to provide the flow and pressure for the sprinklers, the pump itself is designed and installed under NFPA 20.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-01",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Which buildings are within the scope of NFPA 13D?",
+    "options": [
+      "Apartment buildings up to four stories",
+      "One- and two-family dwellings and manufactured homes",
+      "Hotels of any height",
+      "Warehouses"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 13D is the residential sprinkler standard for one- and two-family dwellings and manufactured homes. Apartments use 13R or 13.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-02",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "What is the main design goal of NFPA 13D?",
+    "options": [
+      "Protect the building structure from every fire",
+      "Life safety: prevent flashover in the room of origin so occupants can escape",
+      "Protect the contents of the home",
+      "Protect against explosions"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D aims to improve the chance of escape by controlling the fire in the room where it starts. It does not aim to save the structure or contents.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-03",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "How many sprinklers does an NFPA 13D design assume operate, at most?",
+    "options": [
+      "One",
+      "Two",
+      "Four",
+      "Eight"
+    ],
+    "correctIndex": 1,
+    "explanation": "A 13D design is based on the two most hydraulically demanding sprinklers in a compartment (or one if there is only one in it). 13R uses up to four.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-04",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "What is a multipurpose piping system under NFPA 13D?",
+    "options": [
+      "A system with sprinklers and a fire alarm on the same wire",
+      "One piping system that serves both the home's plumbing and the sprinklers",
+      "A dry system that also supplies a hose",
+      "A system that serves several houses"
+    ],
+    "correctIndex": 1,
+    "explanation": "In a multipurpose system, water flows through the same piping used for domestic plumbing, so the water is turned over daily. 13D permits it when designed as the standard requires.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-05",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Which water supplies can NFPA 13D accept?",
+    "options": [
+      "Only a municipal water main",
+      "The domestic water supply, a well with pressure tank, or a tank with pump",
+      "Only a fire pump on a dedicated main",
+      "Only a fire department connection"
+    ],
+    "correctIndex": 1,
+    "explanation": "Single-family homes often lack a large main. 13D allows several practical supplies, including the public supply, a well with a pressure tank, or a stored tank with a pump.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-06",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Is the water supply duration for NFPA 13D shorter or longer than the 30 minutes required for NFPA 13R?",
+    "options": [
+      "Longer",
+      "Shorter",
+      "The same",
+      "Not specified at all"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D designs for a short supply duration because the goal is escape time in one home. 13R, for multifamily buildings, requires 30 minutes.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-07",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Which kind of sprinkler is used in the living areas of a home under NFPA 13D?",
+    "options": [
+      "Standard-response upright sprinklers",
+      "Listed residential sprinklers",
+      "ESFR sprinklers",
+      "Open sprinklers on a deluge valve"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D uses residential sprinklers listed for the coverage areas and flows used in the design.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-08",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Which kinds of piping can NFPA 13D allow, when listed for the service?",
+    "options": [
+      "Only galvanized steel",
+      "Steel, copper, CPVC, and PEX",
+      "Only black iron",
+      "Any plastic pipe, listed or not"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D allows steel, copper, and listed plastics such as CPVC and PEX. The piping must be listed or approved for the use.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-09",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "A building with two dwelling units, side by side, with a common wall (a duplex) falls within which sprinkler standard?",
+    "options": [
+      "NFPA 13R",
+      "NFPA 13D",
+      "NFPA 14",
+      "NFPA 22"
+    ],
+    "correctIndex": 1,
+    "explanation": "A duplex is a two-family dwelling. NFPA 13D covers one- and two-family dwellings.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-10",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "What does the design discharge of the sprinklers in an NFPA 13D system depend on?",
+    "options": [
+      "The color of the sprinkler bulb",
+      "The listing of the residential sprinklers for the ceiling and coverage area",
+      "The age of the home",
+      "The type of floor covering"
+    ],
+    "correctIndex": 1,
+    "explanation": "Each listed residential sprinkler has a minimum flow for its coverage area. 13D uses those listed values for the sprinklers in the design.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-11",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Compared with NFPA 13, an NFPA 13D system is designed mainly to:",
+    "options": [
+      "Protect large commercial storage",
+      "Protect life in a single dwelling with a smaller, simpler design",
+      "Replace smoke alarms",
+      "Provide hose streams for firefighters"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D is intentionally simpler than 13 because its target is a single dwelling and escape time. It does not replace smoke alarms.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "13d-12",
+    "standard": "13D",
+    "edition": 2025,
+    "question": "Does NFPA 13D permit sprinklers to be omitted from some very small spaces?",
+    "options": [
+      "No, every space needs a sprinkler",
+      "Yes, under limits in the standard, such as small bathrooms",
+      "Yes, any room under 500 square feet",
+      "Yes, any room that is not a bedroom"
+    ],
+    "correctIndex": 1,
+    "explanation": "13D lists limited exceptions, such as small bathrooms and similar small spaces that meet the stated conditions. It is not a blanket exception for ordinary rooms.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-01",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What does NFPA 14 cover?",
+    "options": [
+      "Fire pump installation",
+      "The installation of standpipe and hose systems",
+      "Inspection and testing of sprinklers",
+      "Private hydrant flow testing"
+    ],
+    "correctIndex": 1,
+    "explanation": "NFPA 14 is the installation standard for standpipe and hose systems. Fire pumps are NFPA 20, and inspection and testing is NFPA 25.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-02",
+    "standard": "14",
+    "edition": 2024,
+    "question": "Which standpipe class provides 2 1/2-inch hose connections for fire department use?",
+    "options": [
+      "Class II",
+      "Class I",
+      "Class III only",
+      "Class IV"
+    ],
+    "correctIndex": 1,
+    "explanation": "Class I standpipes have 2 1/2-inch hose connections for the fire department and for trained industrial fire brigades.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-03",
+    "standard": "14",
+    "edition": 2024,
+    "question": "Which standpipe class provides 1 1/2-inch hose stations intended for trained personnel (and for the fire department's initial attack)?",
+    "options": [
+      "Class I",
+      "Class II",
+      "Class IV",
+      "Class V"
+    ],
+    "correctIndex": 1,
+    "explanation": "Class II systems have 1 1/2-inch hose connections with hose, meant for trained personnel or the fire department to make an early attack on a fire.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-04",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What does a Class III standpipe provide?",
+    "options": [
+      "Only 2 1/2-inch connections",
+      "Both 2 1/2-inch fire department connections and 1 1/2-inch hose stations",
+      "Only dry hydrants",
+      "Only roof outlets"
+    ],
+    "correctIndex": 1,
+    "explanation": "Class III combines Class I and Class II features, so both firefighters and trained occupants have a connection or hose station.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-05",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What is a manual dry standpipe?",
+    "options": [
+      "A standpipe permanently filled with water",
+      "A standpipe with no permanent water supply that depends on the fire department to supply water through the connection",
+      "A standpipe with its own fire pump",
+      "A standpipe that fills from a tank on the roof"
+    ],
+    "correctIndex": 1,
+    "explanation": "A manual dry standpipe is normally filled with air. The fire department supplies water through the fire department connection when it arrives.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-06",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What is the typical minimum flow rate required for the hydraulically most remote standpipe in a Class I or III system?",
+    "options": [
+      "100 gpm",
+      "500 gpm",
+      "250 gpm",
+      "1,500 gpm"
+    ],
+    "correctIndex": 1,
+    "explanation": "The most remote standpipe is designed for 500 gpm. Additional standpipes add flow, up to the maximum total in the standard.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-07",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What minimum residual pressure is required at the hydraulically most remote 2 1/2-inch hose connection?",
+    "options": [
+      "65 psi",
+      "100 psi",
+      "175 psi",
+      "20 psi"
+    ],
+    "correctIndex": 1,
+    "explanation": "The design requires 100 psi at the most remote 2 1/2-inch outlet. 1 1/2-inch hose stations require 65 psi.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-08",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What minimum residual pressure is required at the most remote 1 1/2-inch hose connection?",
+    "options": [
+      "100 psi",
+      "65 psi",
+      "20 psi",
+      "175 psi"
+    ],
+    "correctIndex": 1,
+    "explanation": "1 1/2-inch hose stations are designed for 65 psi at the most remote connection, versus 100 psi at 2 1/2-inch connections.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-09",
+    "standard": "14",
+    "edition": 2024,
+    "question": "Above about what pressure must NFPA 14 require pressure-regulating devices at 2 1/2-inch hose connections?",
+    "options": [
+      "75 psi",
+      "175 psi",
+      "100 psi",
+      "250 psi"
+    ],
+    "correctIndex": 1,
+    "explanation": "High pressure is dangerous for hose handlers. Above 175 psi at 2 1/2-inch connections, pressure control is required. The limit for 1 1/2-inch stations is lower.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-10",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What is the purpose of the fire department connection (FDC) on a standpipe system?",
+    "options": [
+      "It drains the system after a test",
+      "It lets fire department pumpers supply water to the system",
+      "It connects the system to the fire alarm panel",
+      "It supplies the domestic plumbing"
+    ],
+    "correctIndex": 1,
+    "explanation": "The FDC lets the fire department boost or supply the system with its pumpers.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-11",
+    "standard": "14",
+    "edition": 2024,
+    "question": "Where are Class I hose connections generally required in a building with exit stairs?",
+    "options": [
+      "Only on the roof",
+      "In every required exit stairway, at each floor level",
+      "Only in the lobby",
+      "Only in the basement"
+    ],
+    "correctIndex": 1,
+    "explanation": "Firefighters attack from the stairs, so Class I hose connections are located in the exit stairways. The standard gives exact placement and exceptions.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-12",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What must the thread of the hose connections match?",
+    "options": [
+      "The thread used in neighboring states",
+      "The threads used by the local fire department",
+      "Garden hose thread",
+      "Any thread, because adapters always exist"
+    ],
+    "correctIndex": 1,
+    "explanation": "Hose connections must match local fire department hose threads, or adapters are needed in an emergency. The local fire department tells the designer which thread to use.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-13",
+    "standard": "14",
+    "edition": 2024,
+    "question": "Which standard covers the periodic inspection, testing, and maintenance of an installed standpipe system?",
+    "options": [
+      "NFPA 14 again",
+      "NFPA 25",
+      "NFPA 101",
+      "NFPA 409"
+    ],
+    "correctIndex": 1,
+    "explanation": "After installation, NFPA 25 provides the inspection, testing, and maintenance requirements for standpipe systems, valves, and hose connections.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "14-14",
+    "standard": "14",
+    "edition": 2024,
+    "question": "What is the typical hydrostatic acceptance test for new standpipe piping?",
+    "options": [
+      "25 psi for 15 minutes",
+      "200 psi for 2 hours, or 50 psi above maximum pressure when pressure exceeds 150 psi",
+      "Static pressure for 1 hour",
+      "350 psi for 30 minutes"
+    ],
+    "correctIndex": 1,
+    "explanation": "New piping is generally tested at 200 psi for 2 hours, or at 50 psi above the maximum working pressure when that pressure is over 150 psi.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-01",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What does NFPA 20 cover?",
+    "options": [
+      "Portable fire extinguishers",
+      "Private fire hydrants",
+      "Smoke control systems",
+      "The installation of stationary pumps for fire protection"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 20 covers fire pump installation: the pump, driver, controller, and the accessories needed for a reliable supply.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-02",
+    "standard": "20",
+    "edition": 2025,
+    "question": "Which type of fire pump is most commonly used in buildings?",
+    "options": [
+      "Piston pump",
+      "Gear pump",
+      "Diaphragm pump",
+      "Horizontal split-case centrifugal pump"
+    ],
+    "correctIndex": 3,
+    "explanation": "Centrifugal pumps, especially horizontal split-case, are the most common type of fire pump. Vertical turbine and in-line pumps are used where the layout calls for them.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-03",
+    "standard": "20",
+    "edition": 2025,
+    "question": "At 150% of rated flow, a fire pump must deliver at least what share of its rated pressure?",
+    "options": [
+      "25%",
+      "90%",
+      "110%",
+      "65%"
+    ],
+    "correctIndex": 3,
+    "explanation": "A listed fire pump must produce at least 65% of its rated pressure at 150% of rated capacity.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-04",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What is the maximum churn (shutoff) pressure allowed for a fire pump as a percentage of rated pressure?",
+    "options": [
+      "100%",
+      "115%",
+      "200%",
+      "140%"
+    ],
+    "correctIndex": 3,
+    "explanation": "The churn pressure of a fire pump may not exceed 140% of rated pressure. This keeps the system pressure from rising above what piping and components can handle.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-05",
+    "standard": "20",
+    "edition": 2025,
+    "question": "At which flow points is a fire pump normally tested during acceptance?",
+    "options": [
+      "Only at no flow",
+      "Only at 100% flow",
+      "Only at 25% and 50% flow",
+      "Churn (no flow), 100% rated flow, and 150% rated flow"
+    ],
+    "correctIndex": 3,
+    "explanation": "The acceptance test draws the pump curve at no flow, rated flow, and 150% of rated flow to confirm it meets its listed performance.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-06",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What normally starts an automatic fire pump?",
+    "options": [
+      "The building's main alarm",
+      "The sprinkler flow switch only",
+      "A timer once a day",
+      "A drop in system pressure sensed by the controller's pressure sensing line"
+    ],
+    "correctIndex": 3,
+    "explanation": "The controller senses the pressure in the system. When a sprinkler opens and the pressure falls to the start setting, the pump starts automatically.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-07",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What is the job of a jockey pump?",
+    "options": [
+      "To act as the backup for the fire pump",
+      "To drain the system after a test",
+      "To supply the fire department connection",
+      "To keep the system pressure up so the main fire pump does not start for small leaks"
+    ],
+    "correctIndex": 3,
+    "explanation": "The small jockey pump makes up small pressure losses so the main fire pump runs only when there is real demand.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-08",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What does NFPA 20 require of a fire pump controller?",
+    "options": [
+      "It must be a general-purpose motor starter",
+      "It must shut the pump off on overload",
+      "It must be located in the main electrical room",
+      "It must be listed for fire pump service"
+    ],
+    "correctIndex": 3,
+    "explanation": "A fire pump controller is purpose-built and listed for fire pump service. It is designed so the pump keeps running during a fire.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-09",
+    "standard": "20",
+    "edition": 2025,
+    "question": "Why is a circulation relief valve provided on many electric fire pumps?",
+    "options": [
+      "To increase the pump's rated flow",
+      "To drain the pump house floor",
+      "To prevent the pump from starting automatically",
+      "To discharge a small amount of water at churn so the pump does not overheat"
+    ],
+    "correctIndex": 3,
+    "explanation": "At no flow the water inside the pump heats up. A small automatic discharge through the circulation relief valve carries away that heat.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-10",
+    "standard": "20",
+    "edition": 2025,
+    "question": "How much fuel must the tank of a diesel-driven fire pump hold?",
+    "options": [
+      "10 gallons total",
+      "Enough for 1 hour of testing",
+      "Half a gallon per horsepower",
+      "At least 1 gallon per horsepower, plus 5% for expansion and 5% for sump"
+    ],
+    "correctIndex": 3,
+    "explanation": "The standard requires 1 gallon per horsepower plus 5% volume for expansion and 5% for the sump, so the engine can run for hours during a long event.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-11",
+    "standard": "20",
+    "edition": 2025,
+    "question": "How should the power supply to an electric fire pump controller be connected?",
+    "options": [
+      "On the same breaker as the building lights",
+      "Through the elevator machine room panel",
+      "Through a switch accessible to all tenants",
+      "So the pump stays energized when the rest of the building power is shut off, such as on the supply side of the main disconnect"
+    ],
+    "correctIndex": 3,
+    "explanation": "The pump has to keep running when firefighters shut off building power. Its supply is therefore arranged separately, such as ahead of the building main disconnect.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-12",
+    "standard": "20",
+    "edition": 2025,
+    "question": "Where must an automatic transfer switch for a fire pump with an alternate power source be located?",
+    "options": [
+      "At the building main switchboard",
+      "On the roof",
+      "In the fire command center",
+      "Within or adjacent to the fire pump controller"
+    ],
+    "correctIndex": 3,
+    "explanation": "The fire pump transfer switch is kept next to the pump controller so the pump circuits are short and are not exposed to other building equipment.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "20-13",
+    "standard": "20",
+    "edition": 2025,
+    "question": "What condition must the fire pump room meet?",
+    "options": [
+      "It must be kept at 100°F",
+      "It may be unheated if it is indoors",
+      "It must be kept dark to avoid glare",
+      "It must be protected from freezing, with heat maintained to at least 40°F"
+    ],
+    "correctIndex": 3,
+    "explanation": "Freezing could take the pump out of service. The pump room is heated to keep the equipment above freezing, with a minimum of 40°F.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-01",
+    "standard": "25",
+    "edition": 2026,
+    "question": "What does NFPA 25 cover?",
+    "options": [
+      "Installation of sprinkler systems",
+      "Fire alarm system design",
+      "Inspection, testing, and maintenance of water-based fire protection systems",
+      "Smoke control design"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 25 covers the care of water-based systems after they are installed. Design and installation are covered by NFPA 13, 14, 20 and others.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-02",
+    "standard": "25",
+    "edition": 2026,
+    "question": "Who is responsible for seeing that inspection, testing, and maintenance is done under NFPA 25?",
+    "options": [
+      "The local fire department",
+      "The sprinkler manufacturer",
+      "The property owner or the owner's designated representative",
+      "The insurance company"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 25 places the responsibility for ITM on the owner or designated representative. The owner can hire a contractor but remains responsible.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-03",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often should the main drain test be performed on each water supply riser?",
+    "options": [
+      "Daily",
+      "Every 10 years",
+      "Annually",
+      "Only when the system is installed"
+    ],
+    "correctIndex": 2,
+    "explanation": "The annual main drain test shows whether valves are open and whether the water supply has changed. Compare the results to earlier tests.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-04",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often must the gauges on a sprinkler system be calibrated or replaced?",
+    "options": [
+      "Every year",
+      "Every 10 years",
+      "Every 5 years",
+      "Every 25 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "Gauges can drift. NFPA 25 requires them to be tested against a calibrated gauge or replaced every 5 years.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-05",
+    "standard": "25",
+    "edition": 2026,
+    "question": "At what age must a sample of standard-response sprinklers first be sent for testing?",
+    "options": [
+      "5 years",
+      "20 years",
+      "50 years",
+      "75 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "Standard-response sprinklers are first sampled at 50 years in service. Fast-response sprinklers are first sampled at 20 years.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-06",
+    "standard": "25",
+    "edition": 2026,
+    "question": "At what age must a sample of fast-response sprinklers first be sent for testing?",
+    "options": [
+      "5 years",
+      "10 years",
+      "20 years",
+      "50 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "Fast-response sprinklers are sampled at 20 years in service and at intervals after that. The standard sets the sampling method.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-07",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often must a sealed (not locked or supervised) sprinkler control valve be inspected?",
+    "options": [
+      "Monthly",
+      "Quarterly",
+      "Weekly",
+      "Annually"
+    ],
+    "correctIndex": 2,
+    "explanation": "Sealed valves are inspected weekly. Valves that are locked or electrically supervised are inspected monthly.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-08",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often is the dry pipe valve partial trip test performed?",
+    "options": [
+      "Weekly",
+      "Every 5 years",
+      "Annually",
+      "Never"
+    ],
+    "correctIndex": 2,
+    "explanation": "The dry pipe valve is partially tripped each year. A full flow trip test is also required, generally every three years.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-09",
+    "standard": "25",
+    "edition": 2026,
+    "question": "What is the purpose of the 5-year internal pipe inspection in NFPA 25?",
+    "options": [
+      "To check the building's fire resistance",
+      "To test the alarm panel",
+      "To look for obstructions inside the piping",
+      "To replace all hangers"
+    ],
+    "correctIndex": 2,
+    "explanation": "Scale, corrosion, and foreign material can block piping. An internal assessment every 5 years finds obstructions before they affect a fire.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-10",
+    "standard": "25",
+    "edition": 2026,
+    "question": "What should be done when a fire protection system must be taken out of service?",
+    "options": [
+      "Nothing, if the work is short",
+      "Remove the system label",
+      "Follow an impairment procedure, including tagging the impaired system and notifying those affected",
+      "Only notify the sprinkler manufacturer"
+    ],
+    "correctIndex": 2,
+    "explanation": "NFPA 25 requires an impairment program: a tag on the impaired system, notification of the fire department and others, and steps to limit risk until it is restored.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-11",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often should fire hydrants be operated and flushed under NFPA 25?",
+    "options": [
+      "Daily",
+      "Every 10 years",
+      "At least annually",
+      "Only after a fire"
+    ],
+    "correctIndex": 2,
+    "explanation": "Hydrants are operated and flushed at least yearly, and inspected after each use, so they are working and free of debris.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-12",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often must antifreeze solution in an antifreeze sprinkler system be tested?",
+    "options": [
+      "Every month",
+      "Every 10 years",
+      "Annually",
+      "Never"
+    ],
+    "correctIndex": 2,
+    "explanation": "The freeze point of the antifreeze solution is tested each year to be sure it still protects against the freezing temperatures expected.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-13",
+    "standard": "25",
+    "edition": 2026,
+    "question": "A manual dry standpipe system must be hydrostatically tested at what interval?",
+    "options": [
+      "Every month",
+      "Every 2 years",
+      "Every 5 years",
+      "Every 20 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "Manual standpipes are tested hydrostatically at 5-year intervals because they sit empty and are not otherwise stressed by use.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "25-14",
+    "standard": "25",
+    "edition": 2026,
+    "question": "How often is a fire pump flow test, covering churn, rated, and peak flow, normally required?",
+    "options": [
+      "Daily",
+      "Monthly",
+      "Annually",
+      "Every 10 years"
+    ],
+    "correctIndex": 2,
+    "explanation": "An annual full flow test compares the pump with its original performance curve. Smaller weekly or monthly churn tests are done in between.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-01",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What does NFPA 22 cover?",
+    "options": [
+      "Water tanks for private fire protection",
+      "Public water mains",
+      "Portable extinguishers",
+      "Fire alarm batteries"
+    ],
+    "correctIndex": 0,
+    "explanation": "NFPA 22 covers the design, construction, installation, and maintenance of water tanks that supply private fire protection, such as sprinkler systems and fire pumps.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-02",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What is a gravity tank?",
+    "options": [
+      "An elevated tank that supplies water by the force of gravity",
+      "A tank that stores compressed air only",
+      "A tank that is pressurized by a pump",
+      "A tank that is buried 10 feet below grade"
+    ],
+    "correctIndex": 0,
+    "explanation": "A gravity tank is raised so that the height of the water gives system pressure with no pump.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-03",
+    "standard": "22",
+    "edition": 2023,
+    "question": "In a pressure tank, how much of the volume is normally water and how much air?",
+    "options": [
+      "About two-thirds water and one-third compressed air",
+      "All water",
+      "All air",
+      "Half water and half air"
+    ],
+    "correctIndex": 0,
+    "explanation": "A pressure tank uses compressed air to push the water out. The standard arrangement is about two-thirds water and one-third air.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-04",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What should a tank storing water for fire protection be protected from?",
+    "options": [
+      "Freezing, because ice can block flow and damage the tank",
+      "Sunlight",
+      "Vibration from nearby buses",
+      "Light rain"
+    ],
+    "correctIndex": 0,
+    "explanation": "Freezing can stop the supply and damage piping and tank parts, so tanks are heated or insulated where cold weather is expected.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-05",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What determines the amount of water a fire protection tank must hold?",
+    "options": [
+      "The demand and duration set by the fire protection system it supplies",
+      "The color of the tank",
+      "The height of the building only",
+      "The age of the building"
+    ],
+    "correctIndex": 0,
+    "explanation": "Tank capacity comes from the system it serves, such as the NFPA 13 design flow and duration, plus any hose stream allowance.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-06",
+    "standard": "22",
+    "edition": 2023,
+    "question": "Which standard covers inspection, testing, and maintenance of an installed fire protection water tank?",
+    "options": [
+      "NFPA 25",
+      "NFPA 22 only",
+      "NFPA 101",
+      "NFPA 409"
+    ],
+    "correctIndex": 0,
+    "explanation": "NFPA 22 covers the tank design and installation. The ongoing inspection, testing, and maintenance of tanks is part of NFPA 25.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-07",
+    "standard": "22",
+    "edition": 2023,
+    "question": "Why is a vortex plate often used at a tank outlet?",
+    "options": [
+      "To stop a whirlpool from pulling air into the discharge pipe",
+      "To heat the water",
+      "To measure the water level",
+      "To reduce algae"
+    ],
+    "correctIndex": 0,
+    "explanation": "A vortex plate or similar device keeps a swirl from forming as the tank empties, so air is not drawn into the pump suction or discharge.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-08",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What type of tank holds water at the suction side of a fire pump?",
+    "options": [
+      "A suction tank",
+      "A surge tank",
+      "A gravity tank on a roof only",
+      "An expansion tank"
+    ],
+    "correctIndex": 0,
+    "explanation": "A suction tank stores water at ground level to feed the fire pump. The pump then raises the pressure.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-09",
+    "standard": "22",
+    "edition": 2023,
+    "question": "Which loads must a tank be designed to resist, in addition to the weight of the water?",
+    "options": [
+      "Wind, snow, and seismic loads, as applicable to the site",
+      "Only the weight of the empty tank",
+      "Only wind",
+      "No other loads"
+    ],
+    "correctIndex": 0,
+    "explanation": "Fire protection tanks must remain standing in severe weather and earthquakes, so they are designed for the environmental loads at the site.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-10",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What is the role of a level indicator on a fire protection tank?",
+    "options": [
+      "To show how much water is in the tank",
+      "To control the air pressure",
+      "To purify the water",
+      "To fill the tank automatically"
+    ],
+    "correctIndex": 0,
+    "explanation": "A level indicator lets the owner confirm that the tank is full and the required volume is available.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-11",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What is the purpose of an overflow pipe on a tank?",
+    "options": [
+      "To carry away water if the tank fills beyond its design level",
+      "To supply the sprinkler system",
+      "To protect against freezing",
+      "To vent air"
+    ],
+    "correctIndex": 0,
+    "explanation": "The overflow keeps the tank from over-pressurizing or flooding if the fill valve fails.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-12",
+    "standard": "22",
+    "edition": 2023,
+    "question": "Where does NFPA 22 tell the designer to look for the water demand the tank must satisfy?",
+    "options": [
+      "To the installation standard for the system being supplied, such as NFPA 13",
+      "To the local building inspector's opinion only",
+      "To the tank manufacturer's catalog only",
+      "To the water utility's annual report"
+    ],
+    "correctIndex": 0,
+    "explanation": "The tank is only as good as its duty. NFPA 22 relies on the standard for the supplied system to say how much water is needed and for how long.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "22-13",
+    "standard": "22",
+    "edition": 2023,
+    "question": "What is a frequent reason for a water tank to be protected with a coating or lining?",
+    "options": [
+      "To resist corrosion of steel surfaces in contact with water",
+      "To make the water cold",
+      "To reduce the tank weight",
+      "To increase the pressure"
+    ],
+    "correctIndex": 0,
+    "explanation": "Steel tanks corrode from the water and the air above it. Coatings and linings extend tank life and keep rust from entering the system.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-01",
+    "standard": "409",
+    "edition": 2026,
+    "question": "What does NFPA 409 cover?",
+    "options": [
+      "Airport runway lighting",
+      "Aircraft maintenance procedures",
+      "Fueling trucks",
+      "Fire protection and construction requirements for aircraft hangars"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 409 is the standard for aircraft hangars. It covers construction, fire protection, and hazard control.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-02",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Into how many groups does NFPA 409 classify hangars by size and construction?",
+    "options": [
+      "Two",
+      "Three",
+      "Six",
+      "Four, Groups I through IV"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 409 sorts hangars into Groups I, II, III, and IV. The protection required depends on the group.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-03",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Which fixed fire protection is a common solution for large aircraft hangars?",
+    "options": [
+      "Dry chemical extinguishers only",
+      "Smoke control fans only",
+      "Water mist only",
+      "Foam-water sprinkler systems"
+    ],
+    "correctIndex": 3,
+    "explanation": "A large fuel-fed fire needs more than water. Foam-water sprinkler systems are widely used in large hangars.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-04",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Which NFPA standard covers foam-water sprinkler and foam-water spray systems?",
+    "options": [
+      "NFPA 13R",
+      "NFPA 88A",
+      "NFPA 14",
+      "NFPA 16"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 16 covers foam-water sprinkler systems. NFPA 409 relies on it for the design of such systems in hangars.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-05",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Which NFPA standard covers low-, medium-, and high-expansion foam systems?",
+    "options": [
+      "NFPA 20",
+      "NFPA 22",
+      "NFPA 72",
+      "NFPA 11"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 11 is the standard for low-, medium-, and high-expansion foam systems, used with or in place of foam-water sprinklers where 409 allows.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-06",
+    "standard": "409",
+    "edition": 2026,
+    "question": "How is a foam-water deluge system in a hangar usually triggered?",
+    "options": [
+      "By a timer",
+      "By a wind sensor",
+      "By the aircraft landing gear",
+      "By automatic fire detection, such as flame detectors, or manual release"
+    ],
+    "correctIndex": 3,
+    "explanation": "Deluge systems have open nozzles. A detection system, often with flame detectors, or a manual release opens the valve.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-07",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Why are floors in aircraft hangars sloped to drains?",
+    "options": [
+      "To keep the floor cool",
+      "To make aircraft taxi faster",
+      "To collect snow",
+      "To handle fuel spills and the foam and water discharged by the fire system"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fuel spills and fire system discharge must be drained away from aircraft and from other areas. Drainage is a hangar hazard-control feature.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-08",
+    "standard": "409",
+    "edition": 2026,
+    "question": "How are a hangar's fire protection systems maintained?",
+    "options": [
+      "They are tested once at installation only",
+      "They are never maintained",
+      "Only the airline performs informal checks",
+      "Inspected, tested, and maintained as required by NFPA 25 and the foam standards"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hangar systems are only reliable if maintained. Water-based systems are covered by NFPA 25, and foam systems by the foam standards.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-09",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Why does NFPA 409 require separation between a hangar and other occupancies such as offices or shops?",
+    "options": [
+      "To reduce noise",
+      "To simplify taxes",
+      "To limit parking",
+      "To keep a hangar fire from spreading to other areas and vice versa"
+    ],
+    "correctIndex": 3,
+    "explanation": "A hangar fire can be intense, so fire-rated separation protects other occupancies and the people in them.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-10",
+    "standard": "409",
+    "edition": 2026,
+    "question": "What is required before hot work, such as welding, is done in a hangar?",
+    "options": [
+      "Nothing, if the hangar is empty",
+      "A verbal warning to the mechanic",
+      "Only a sprinkler test",
+      "A hot work permit and fire precautions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hot work creates ignition sources near fuel and aircraft. A permit and precautions such as a fire watch are standard practice.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-11",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Which is a hazard that NFPA 409 helps control in hangars?",
+    "options": [
+      "Radio interference",
+      "Cabin pressure",
+      "Weather forecasts",
+      "Fuel spills and ignition sources"
+    ],
+    "correctIndex": 3,
+    "explanation": "Hangars store aircraft containing fuel, so spill control and ignition source control are at the core of the standard.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "409-12",
+    "standard": "409",
+    "edition": 2026,
+    "question": "Which standard governs egress from a hangar, such as exit paths and doors?",
+    "options": [
+      "NFPA 88A only",
+      "NFPA 22 only",
+      "NFPA 20 only",
+      "NFPA 101 or the adopted building code"
+    ],
+    "correctIndex": 3,
+    "explanation": "Egress is governed by the Life Safety Code or the building code in use. NFPA 409 deals with the hangar-specific hazards.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-01",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "What does NFPA 88A cover?",
+    "options": [
+      "Fuel tanks",
+      "Aircraft hangars",
+      "Residential garages for one family only",
+      "Parking structures, both open and enclosed"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 88A covers the construction and protection of parking structures, including open, enclosed, and automated types. One- and two-family dwelling garages are outside its scope.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-02",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "What is a typical natural-ventilation criterion for an open parking structure under NFPA 88A?",
+    "options": [
+      "No openings are needed",
+      "At least 90 percent of the walls are open",
+      "Only the roof must be open",
+      "At least 20 percent of the total perimeter wall area of each tier is open"
+    ],
+    "correctIndex": 3,
+    "explanation": "A parking structure counts as open when it has enough permanent openings on its perimeter for smoke and heat to vent. The standard gives the details.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-03",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "What is an enclosed parking structure?",
+    "options": [
+      "Any structure with a roof",
+      "Any structure with a fence",
+      "A garage with only one car",
+      "A parking structure that does not meet the open structure criteria"
+    ],
+    "correctIndex": 3,
+    "explanation": "Enclosed structures lack enough openings to vent smoke and heat naturally, so they need more protection, such as sprinklers and mechanical ventilation.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-04",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Why do enclosed parking structures generally need more protection than open ones?",
+    "options": [
+      "Cars are heavier inside",
+      "Fire cannot spread",
+      "Water pressure is lower",
+      "Heat and smoke cannot vent as easily"
+    ],
+    "correctIndex": 3,
+    "explanation": "In an enclosed structure smoke and heat build up. Sprinklers and mechanical ventilation are used to manage the hazard.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-05",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Is fueling vehicles allowed inside a parking structure under NFPA 88A?",
+    "options": [
+      "Yes, anytime",
+      "Only on weekends",
+      "Only with diesel",
+      "No, fuel dispensing is prohibited in parking structures except as the standard permits"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fueling creates a large fuel hazard. 88A prohibits routine fuel dispensing in parking structures.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-06",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "For sprinkler design, how does NFPA 13 classify a typical parking garage?",
+    "options": [
+      "Light Hazard",
+      "Extra Hazard Group 2",
+      "Special occupancy with no design criteria",
+      "Ordinary Hazard Group 1"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 13 lists parking garages in Ordinary Hazard Group 1, which sets the density and area used for the sprinkler design.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-07",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Which standard generally governs the exits and egress for people leaving a parking structure?",
+    "options": [
+      "NFPA 22",
+      "NFPA 409",
+      "NFPA 20",
+      "NFPA 101 or the adopted building code"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 88A covers the structure and hazards. Egress is set by the Life Safety Code or the adopted building code.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-08",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "What is an automated parking structure?",
+    "options": [
+      "A garage with a gate arm",
+      "A garage with security cameras",
+      "A garage with elevators",
+      "A structure where vehicles are moved by mechanical equipment, without the driver parking the car"
+    ],
+    "correctIndex": 3,
+    "explanation": "In an automated parking system, mechanical equipment moves and stores the vehicles. NFPA 88A includes provisions for these special structures.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-09",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Why might a parking structure need fire separation from other occupancies, such as retail space?",
+    "options": [
+      "To give cars more space",
+      "To reduce parking fees",
+      "To cut down on noise",
+      "To keep a vehicle fire from spreading into the other occupancy"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vehicle fires can be intense, so fire-rated separation protects people in the attached occupancy.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-10",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Which hazard is a major concern in parking structures that NFPA 88A addresses?",
+    "options": [
+      "Earthquake only",
+      "Snow loading only",
+      "Tire wear",
+      "Vehicle fires, with fuel and combustible materials"
+    ],
+    "correctIndex": 3,
+    "explanation": "Vehicles carry fuel, batteries, and plastics. Controlling the hazard and limiting spread are central to the standard.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-11",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "Which NFPA standard would provide the sprinkler installation requirements for an enclosed parking structure that must be sprinklered?",
+    "options": [
+      "NFPA 13D",
+      "NFPA 20 only",
+      "NFPA 25 only",
+      "NFPA 13"
+    ],
+    "correctIndex": 3,
+    "explanation": "The installation of the required sprinklers follows NFPA 13. NFPA 25 covers maintenance afterward.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "88a-12",
+    "standard": "88A",
+    "edition": 2027,
+    "question": "If a parking structure needs standpipes because of its height, which standard covers their installation?",
+    "options": [
+      "NFPA 409",
+      "NFPA 22",
+      "NFPA 72",
+      "NFPA 14"
+    ],
+    "correctIndex": 3,
+    "explanation": "Standpipes are designed and installed under NFPA 14. The building code or NFPA 88A says when they are required.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-01",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What is NFPA 1?",
+    "options": [
+      "A standard for fire sprinkler installation only",
+      "A standard for fire hose threads only",
+      "A guide for fire department staffing",
+      "The Fire Code, a comprehensive code for fire prevention and fire protection"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 1 is the Fire Code. It covers fire prevention, fire protection systems, occupancy hazards, and fire department access.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-02",
+    "standard": "1",
+    "edition": 2027,
+    "question": "Which two NFPA documents are the basis of the Florida Fire Prevention Code?",
+    "options": [
+      "NFPA 13 and NFPA 25",
+      "NFPA 70 and NFPA 72",
+      "NFPA 20 and NFPA 22",
+      "NFPA 1 and NFPA 101"
+    ],
+    "correctIndex": 3,
+    "explanation": "Florida adopts NFPA 1 (Fire Code) and NFPA 101 (Life Safety Code), with Florida amendments, as the Florida Fire Prevention Code.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-03",
+    "standard": "1",
+    "edition": 2027,
+    "question": "Which NFPA document is called the Life Safety Code?",
+    "options": [
+      "NFPA 1",
+      "NFPA 13",
+      "NFPA 72",
+      "NFPA 101"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 101 is the Life Safety Code. It focuses on egress and other features that protect people in buildings.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-04",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What does AHJ mean?",
+    "options": [
+      "Authorized hazard judge",
+      "Alarm and heating joint",
+      "Automatic hose joint",
+      "Authority having jurisdiction"
+    ],
+    "correctIndex": 3,
+    "explanation": "The AHJ is the organization or person that enforces the code or approves the installation. Examples include the fire marshal and the building official.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-05",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What minimum unobstructed width is generally required for a fire department access road?",
+    "options": [
+      "10 feet",
+      "15 feet",
+      "30 feet",
+      "20 feet"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fire apparatus access roads are generally at least 20 ft wide, and the AHJ may require more. The vertical clearance is 13 ft 6 in.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-06",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What minimum vertical clearance is generally required over a fire apparatus access road?",
+    "options": [
+      "8 feet",
+      "10 feet",
+      "20 feet",
+      "13 feet 6 inches"
+    ],
+    "correctIndex": 3,
+    "explanation": "Fire apparatus need 13 ft 6 in of vertical clearance. Low branches, canopies, and wires can block a truck.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-07",
+    "standard": "1",
+    "edition": 2027,
+    "question": "NFPA 1 and NFPA 101 define an assembly occupancy as a place where at least how many people gather for worship, dining, or entertainment?",
+    "options": [
+      "10",
+      "25",
+      "200",
+      "50"
+    ],
+    "correctIndex": 3,
+    "explanation": "Assembly occupancies are those used for gathering of 50 or more persons. Larger crowds have stricter egress and protection requirements.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-08",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What is a fire watch?",
+    "options": [
+      "A clock used by firefighters",
+      "A sprinkler gauge",
+      "A type of smoke alarm",
+      "Personnel assigned to patrol and watch for fire when protection systems are out of service"
+    ],
+    "correctIndex": 3,
+    "explanation": "When a sprinkler or alarm system is impaired, trained people patrol the area and can call for help immediately. The AHJ may require a fire watch.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-09",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What type of sprinkler system installation does NFPA 1 require when a sprinkler system is needed?",
+    "options": [
+      "One with no standard at all",
+      "One installed under NFPA 25",
+      "One installed under NFPA 72",
+      "One installed under NFPA 13, 13R, or 13D as applicable"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 1 says when a system is needed and refers to the installation standards for how. NFPA 13, 13R, and 13D are the sprinkler installation standards.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-10",
+    "standard": "1",
+    "edition": 2027,
+    "question": "Why do codes such as NFPA 1 require permits for certain operations like hot work?",
+    "options": [
+      "To raise revenue only",
+      "To avoid inspections",
+      "To limit the number of employees",
+      "So the AHJ can review the hazard and require precautions"
+    ],
+    "correctIndex": 3,
+    "explanation": "Permits let the fire official check that the hazard is controlled, for example by fire watch and extinguishers for hot work.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-11",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What do the referenced publications in NFPA 1, such as NFPA 13 and NFPA 72, mean for a project?",
+    "options": [
+      "They are optional reading",
+      "They apply only to hospitals",
+      "They apply only to new fire stations",
+      "They become enforceable requirements when the code is adopted"
+    ],
+    "correctIndex": 3,
+    "explanation": "Referenced standards are part of the code requirements once NFPA 1 is adopted, so the installation must meet them.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-12",
+    "standard": "1",
+    "edition": 2027,
+    "question": "Which part of a fire code deals with fire department water supply and hydrants?",
+    "options": [
+      "The elevator requirements",
+      "The plumbing requirements",
+      "The heating requirements",
+      "The fire department access and water supply requirements"
+    ],
+    "correctIndex": 3,
+    "explanation": "NFPA 1 includes requirements for fire department access and for water supplies, so firefighters have access and water.",
+    "active": true,
+    "months": []
+  },
+  {
+    "id": "1-13",
+    "standard": "1",
+    "edition": 2027,
+    "question": "What should an owner do when a required fire protection system is impaired for a period of time?",
+    "options": [
+      "Do nothing",
+      "Remove the system",
+      "Change the occupancy",
+      "Notify the AHJ and others as required, and put interim safeguards in place"
+    ],
+    "correctIndex": 3,
+    "explanation": "Impairments must be managed. Tell the people required, tag the system, and use a fire watch or other safeguards until it is restored.",
+    "active": true,
+    "months": []
+  }
+]
