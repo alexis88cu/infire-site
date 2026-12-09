@@ -104,3 +104,11 @@ export function sessionCookieOptions(maxAge = 60 * 60 * 24 * 7) {
     maxAge,
   };
 }
+
+/** Share the member cookie across infireinc.com and www so the apex redirect cannot drop the session. */
+export function memberCookieOptions(hostname: string, maxAge = 60 * 60 * 24 * 30) {
+  const host = hostname.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
+  const base = sessionCookieOptions(maxAge);
+  if (host === 'infireinc.com' || host === 'www.infireinc.com') return { ...base, domain: '.infireinc.com' };
+  return base;
+}

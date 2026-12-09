@@ -3,7 +3,7 @@ import { cleanEmail } from '@/lib/content-store';
 import { PersistenceError } from '@/lib/errors';
 import { readBody, routeError } from '@/lib/guard';
 import { SIGN_IN_MESSAGE, issueMagicLink } from '@/lib/member';
-import { signInBaseUrl } from '@/lib/site';
+import { safeNextPath, signInBaseUrl } from '@/lib/site';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
@@ -13,9 +13,11 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Too many attempts. Try again later.' }, { status: 429 });
   }
   let email = '';
+  let next = '/training';
   try {
     const body = await readBody(req);
     email = cleanEmail(body.email);
+    next = safeNextPath(body.next);
   } catch {
     return NextResponse.json({ message: SIGN_IN_MESSAGE });
   }
@@ -23,7 +25,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ message: 'Too many attempts. Try again later.' }, { status: 429 });
   }
   try {
-    await issueMagicLink(email, signInBaseUrl(req.headers, req.nextUrl.host));
+    await issueMagicLink(email, signInBaseUrl(req.headers, req.nextUrl.host), next);
   } catch (error) {
     if (error instanceof PersistenceError) return routeError(error);
     console.error('[infire] sign-in link');
