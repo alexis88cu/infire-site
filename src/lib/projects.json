@@ -13,7 +13,7 @@
     "description": "Multi-story residential tower requiring full wet-pipe sprinkler coverage, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Legends - DO represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 371,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-legends-at-biscayne.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1430285561322-7808604715df?auto=format&fit=crop&w=900&q=80",
@@ -49,7 +49,7 @@
     "description": "Mid-rise multifamily development calling for NFPA 13 wet-pipe protection, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "1210 Brickell Fire Protection - DO represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 1005,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-1210-brickell.jpeg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -85,7 +85,7 @@
     "description": "High-rise ultra-luxury residential tower requiring engineered fire suppression, including concealed sprinkler heads throughout branded amenity decks, standpipe risers, and high-pressure fire pump design for the full vertical rise.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Miami River Residence (FAENA) - DO represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 179,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-faena.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -199,7 +199,7 @@
     "description": "Urban multifamily project with comprehensive sprinkler and standpipe integration, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Tower 36 - Miami - DO represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 538,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-tower36.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -238,7 +238,7 @@
     "description": "Multi-story residential tower requiring full wet-pipe sprinkler coverage, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "PMG Sentral - DO represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 750,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-sentral.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -501,7 +501,7 @@
     "description": "Urban multifamily project with comprehensive sprinkler and standpipe integration, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Brisas Del Este-Ph. I Res represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 43,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-brisas-del-este-phase-i.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -537,7 +537,7 @@
     "description": "Commercial facility project with NFPA 13 wet-pipe fire suppression throughout, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Heron Estates Townhomes - represents a focused fire protection engagement in Riviera Beach. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 353,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-heron-estates.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80",
@@ -686,7 +686,7 @@
     "description": "Residential apartment community served by a complete fire suppression system, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "DR. Geoff Sas - Atlantic Village represents a focused fire protection engagement in Hallandale. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 49,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-atlantic-village.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -1727,7 +1727,7 @@
     "description": "Multi-story residential tower requiring full wet-pipe sprinkler coverage, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sonata CRA Space represents a focused fire protection engagement in Pompano Beach. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 68,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-sonata-apartment.png",
     "gallery": [
       "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80",
@@ -1762,7 +1762,7 @@
     "description": "Mid-rise multifamily development calling for NFPA 13 wet-pipe protection, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Society Wynwood Retail Buildout represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 72,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-society-wynwood-new.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1469478710122-4e78e658e4aa?auto=format&fit=crop&w=900&q=80",
@@ -3023,7 +3023,7 @@
     "description": "Mixed-use residential development with NFPA 13 coverage across all occupied floors, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe system across all occupancy areas | Dry-pipe coverage for parking podium and outdoor amenity zones | Supervised valve assembly with tamper and flow monitoring",
     "narrative": "Thomas Bravo - 830 Brickell represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 1094,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-830brickell.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=900&q=80",
@@ -3101,7 +3101,7 @@
     "description": "Campus-wide life-safety modernization for an active educational facility, including wet-pipe sprinkler upgrades across classrooms, auditorium, labs, and athletic buildings with phased hot-work sequencing.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Coral Springs High School represents a focused fire protection engagement in Coral Springs. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 25,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-coral-springs-high-school.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
@@ -3173,7 +3173,7 @@
     "description": "Multi-story residential tower requiring full wet-pipe sprinkler coverage, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "ORL - City Of Port Orange represents a focused fire protection engagement in Port Orange. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 176,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-city-of-port-orange.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -3208,7 +3208,7 @@
     "description": "Turnkey NFPA 13 fire protection system for a Class-A office building in Orlando, covering open floor plates, server rooms, and common areas with concealed and recessed heads.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "ORL - MEC Rawls Office Building represents a focused fire protection engagement in Orlando. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 103,
+    "estimatedSprinklers": 1100,
     "featuredImage": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&q=90&auto=format&fit=crop",
     "gallery": [
       "https://images.unsplash.com/photo-1496619684348-0c7f4f01b4c8?auto=format&fit=crop&w=900&q=80",
@@ -3246,7 +3246,7 @@
     "description": "Mid-rise multifamily development calling for NFPA 13 wet-pipe protection, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Coba Residence represents a focused fire protection engagement in Sunny Isles. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 93,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-coba-residence.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=900&q=80",
@@ -3319,7 +3319,7 @@
     "description": "Specialized fire suppression coverage for a rehabilitation and acute care facility in Tavares, coordinating with medical gas zones and NFPA 101 occupancy classifications.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation | Coordination with medical gas zones and NFPA 101 healthcare occupancy requirements",
     "narrative": "ORL - PAM Rehab Hospital represents a focused fire protection engagement in Tavares. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 304,
+    "estimatedSprinklers": 1100,
     "featuredImage": "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=1200&q=90&auto=format&fit=crop",
     "gallery": [
       "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
@@ -3356,7 +3356,7 @@
     "description": "NFPA 13 wet-pipe fire protection system for a commercial mixed-use development in Sunrise, with concealed heads in tenant spaces and exposed heads in service and parking areas.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sunrise Corporate Complex - FP Replacement represents a focused fire protection engagement in Sunrise. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 102,
+    "estimatedSprinklers": 1100,
     "featuredImage": "https://images.unsplash.com/photo-1497366754035-f200581374c7?w=1200&q=90&auto=format&fit=crop",
     "gallery": [
       "https://images.unsplash.com/photo-1469478710122-4e78e658e4aa?auto=format&fit=crop&w=900&q=80",
@@ -3393,7 +3393,7 @@
     "description": "Mixed-use residential development with NFPA 13 coverage across all occupied floors, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Puttshack represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 222,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-puttshack.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -3431,7 +3431,7 @@
     "description": "Complete NFPA 13 wet-pipe sprinkler system for an upscale restaurant and entertainment venue in Ft. Lauderdale, with concealed heads and coordinated ceiling layout per interior design.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Moxie's Ft Lauderdale represents a focused fire protection engagement in Ft. Lauderdale. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 160,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/spm-201-East-Las-Olas.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1451976426598-a7593bd6d0b2?auto=format&fit=crop&w=900&q=80",
@@ -3686,7 +3686,7 @@
     "description": "Urban multifamily project with comprehensive sprinkler and standpipe integration, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sunset Harbour North Condo represents a focused fire protection engagement in Miami Beach. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 769,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-sunset-harbour.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -3724,7 +3724,7 @@
     "description": "Multi-story residential tower requiring full wet-pipe sprinkler coverage, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Beacon Centre 5 represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 684,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-beacon-centre-5.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1496619684348-0c7f4f01b4c8?auto=format&fit=crop&w=900&q=80",
@@ -3760,7 +3760,7 @@
     "description": "Mid-rise multifamily development calling for NFPA 13 wet-pipe protection, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Solimar Apts Florida City represents a focused fire protection engagement in Florida City. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 768,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-solimar-apartment-florida-city.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -3795,7 +3795,7 @@
     "description": "Residential apartment community served by a complete fire suppression system, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "JAX - Embassy Suites Exp represents a focused fire protection engagement in St. Augustine. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 461,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-embassy-jax.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=900&q=80",
@@ -3868,7 +3868,7 @@
     "description": "Urban multifamily project with comprehensive sprinkler and standpipe integration, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Old Palm Golf Club Reno represents a focused fire protection engagement in Palm Beach Gardens. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 149,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-old-palm-golf.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1430285561322-7808604715df?auto=format&fit=crop&w=900&q=80",
@@ -3944,7 +3944,7 @@
     "description": "Mid-rise multifamily development calling for NFPA 13 wet-pipe protection, covering all residential floors, parking structure, amenity deck, and ground-floor retail where applicable.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Santander, Brickell - FPC represents a focused fire protection engagement in Miami. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
-    "estimatedSprinklers": 107,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/spm-1401-Brickell.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
