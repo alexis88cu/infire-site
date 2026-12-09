@@ -65,7 +65,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       {/* Stats row */}
       <div style={{
-        display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+        display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 150px), 1fr))',
         gap: '1px', background: 'var(--border)', borderRadius: '10px', overflow: 'hidden',
         marginBottom: '2.5rem',
       }}>
@@ -97,7 +97,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       {specs.length > 0 && (
         <div style={{ marginBottom: '2.5rem' }}>
           <h2 style={{ fontWeight: 800, fontSize: '1rem', marginBottom: '1rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--orange)' }}>System Specifications</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(260px,1fr))', gap: '0.75rem' }}>
+          <div className="card-grid">
             {specs.map((s: string, i: number) => (
               <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem', padding: '0.75rem', background: 'rgba(255,255,255,0.03)', border: '1px solid var(--border)', borderRadius: '8px' }}>
                 <span style={{ color: 'var(--orange)', fontSize: '0.9rem', flexShrink: 0, marginTop: '1px' }}>▸</span>

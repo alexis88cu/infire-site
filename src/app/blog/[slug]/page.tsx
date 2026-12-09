@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 function HeroFull({ img, alt, title, subtitle }: any) {
   return (
     <div style={{ marginBottom: '2.5rem' }}>
-      <div style={{
+      <div className="hero-full" style={{
         borderRadius: '12px', overflow: 'hidden',
         boxShadow: '0 4px 32px rgba(0,0,0,0.5)',
         marginLeft: 'calc(-1rem)', marginRight: 'calc(-1rem)',
@@ -51,12 +51,7 @@ function HeroFull({ img, alt, title, subtitle }: any) {
 // Title left, image right — side by side above body
 function HeroSplit({ img, alt, title, subtitle }: any) {
   return (
-    <div style={{
-      display: 'grid', gridTemplateColumns: '1fr 1fr',
-      gap: '2rem', alignItems: 'center',
-      marginBottom: '3rem',
-      '@media(max-width:600px)': { gridTemplateColumns: '1fr' },
-    } as any}>
+    <div className="hero-split">
       <div>
         <div style={{
           width: '40px', height: '3px', background: 'var(--orange)',
@@ -75,9 +70,8 @@ function HeroSplit({ img, alt, title, subtitle }: any) {
 // Narrow tall image floated right, text wraps left
 function HeroTall({ img, alt, title }: any) {
   return (
-    <div style={{ marginBottom: '2rem', overflow: 'hidden' }}>
-      <div style={{
-        float: 'right', width: '42%', marginLeft: '1.75rem', marginBottom: '1rem',
+    <div className="hero-tall" style={{ marginBottom: '2rem', overflow: 'hidden' }}>
+      <div className="float-media" style={{
         borderRadius: '10px', overflow: 'hidden',
         boxShadow: '0 4px 24px rgba(0,0,0,0.45)',
         border: '1px solid rgba(255,255,255,0.06)',
@@ -99,7 +93,7 @@ function HeroOffset({ img, alt, title, category }: any) {
         background: 'linear-gradient(to bottom, var(--orange), transparent)',
         borderRadius: '2px',
       }} />
-      <div style={{
+      <div className="hero-offset" style={{
         borderRadius: '10px', overflow: 'hidden',
         boxShadow: '0 8px 40px rgba(0,0,0,0.55)',
         position: 'relative',
@@ -215,7 +209,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       {related.length > 0 && (
         <div style={{ marginBottom: '2.5rem' }}>
           <h3 style={{ fontWeight: 700, marginBottom: '1.25rem', fontSize: '1rem' }}>Related Articles</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(280px,1fr))', gap: '1rem' }}>
+          <div className="card-grid">
             {related.map(r => (
               <a key={r.slug} href={`/blog/${r.slug}`} className="card-flat">
                 {(r as any).featuredImage && (

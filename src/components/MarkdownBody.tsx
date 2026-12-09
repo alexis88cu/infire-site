@@ -27,7 +27,7 @@ function renderInline(text: string): ReactNode[] {
 
 function InlineImage({ src, alt, side }: { src: string; alt: string; side: 'left' | 'right' }) {
   return (
-    <div style={{
+    <div className={side === 'left' ? 'float-media left' : 'float-media'} style={{
       float: side, width: '44%',
       marginLeft: side === 'right' ? '1.75rem' : 0,
       marginRight: side === 'left' ? '1.75rem' : 0,
