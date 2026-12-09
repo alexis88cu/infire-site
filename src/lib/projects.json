@@ -13,7 +13,7 @@
     "description": "Legends is a planned two-tower mixed-use development by Crescent Heights on a 2.6-acre block in Edgewater, designed by RSP Architects under Florida's Live Local Act. Plans filed in January 2026 call for 49- and 27-story towers with 1,307 residences (527 workforce units), about 98,700 sq ft of commercial space and 1,163 parking spaces.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Legends at Biscayne is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 371,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-legends-at-biscayne.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1430285561322-7808604715df?auto=format&fit=crop&w=900&q=80",
@@ -60,7 +60,7 @@
     "description": "ORA by Casa Tua is a 77-story, 533-residence branded condominium tower planned at 1210 Brickell Avenue by Fortune International Group with Casa Tua. Designed by Arquitectonica with interiors by m2atelier, the roughly 957-foot tower combines fully furnished residences with restaurants, office and wellness space; construction is expected to begin in 2027.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "1210 Brickell is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 1005,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-1210-brickell.jpeg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -111,7 +111,7 @@
     "description": "Faena Residences Miami is a pair of 68-story riverfront towers with 434 condominium residences on the Miami River, linked near the top by a three-level, 45,000 sq ft sky bridge. Developed by Fortune International Group and KAR Properties with Faena and designed by Rafael Viñoly Architects, the project broke ground in November 2026 with completion expected in 2030.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Miami River Residence — Faena is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 179,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-faena.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -254,7 +254,7 @@
     "description": "The Tower 36 site at 3601 Biscayne Boulevard is being developed as Anantara Miami Resort & Residences, a 50-story branded tower with 200 owner residences (resort and private collections) and 50 hotel suites in Miami's Edgewater area.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Tower 36 is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 538,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-tower36.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -300,7 +300,7 @@
     "description": "One Twenty Brickell Residences at 120 SW 8th Street is a PMG luxury rental tower in Miami's Brickell district, planned as a 41-story building with 537 units to be operated under PMG's Sentral brand. PMG secured $413 million in construction financing, and Juneau Construction Company is the builder.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sentral Miami is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 750,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-sentral.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -630,7 +630,7 @@
     "description": "Brisas del Este is a Related Group affordable and workforce apartment community on NW 18th Avenue in Miami's Allapattah neighborhood; its residential building offers 161 income-restricted one- and two-bedroom apartments.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Brisas Del Este Phase I is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 43,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-brisas-del-este-phase-i.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -681,7 +681,7 @@
     "description": "Heron Estates Family is an affordable two-story townhome community by HTG in Riviera Beach, offering one- to three-bedroom homes.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Heron Estates Townhomes is one of the residential projects in Infire Inc.'s Florida portfolio, located in Riviera Beach. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 353,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-heron-estates.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80",
@@ -862,7 +862,7 @@
     "description": "Tenant space in Atlantic Village Phase IV, a 12-story Class A office-condominium building with ground-floor retail at 800 N Federal Highway in Hallandale Beach. Completed in 2025, it is the final phase of Grupo Eco's Atlantic Village mixed-use development.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "DR. Geoff Sas - Atlantic Village is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Hallandale. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 49,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-atlantic-village.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -2151,7 +2151,7 @@
     "description": "Commercial (CRA) space within Sonata, the 121-unit mixed-income apartment community at 100 NW 8th Street on Dixie Highway in Pompano Beach.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sonata CRA Space is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Pompano Beach. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 68,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-sonata-apartment.png",
     "gallery": [
       "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=900&q=80",
@@ -2197,7 +2197,7 @@
     "description": "Ground-floor retail space within Society Wynwood, the 318-unit rental community at NW 2nd Avenue and NW 25th Street in Wynwood, now operated as Flow Wynwood.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Society Wynwood Retail Buildout is one of the retail and restaurant projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 72,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-society-wynwood-new.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1469478710122-4e78e658e4aa?auto=format&fit=crop&w=900&q=80",
@@ -3778,7 +3778,7 @@
     "description": "Thoma Bravo's Miami office occupies the top two floors (levels 51 and 52, about 37,000 sq ft) of 830 Brickell, a Class A office tower in Miami's Brickell financial district.",
     "systemsScope": "NFPA 13 wet-pipe system across all occupancy areas | Dry-pipe coverage for parking podium and outdoor amenity zones | Supervised valve assembly with tamper and flow monitoring",
     "narrative": "Thomas Bravo - 830 Brickell is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 1094,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-830brickell.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=900&q=80",
@@ -3871,7 +3871,7 @@
     "description": "Coral Springs High School is a Broward County public high school on W Sample Road; its SMART bond renovation program covers building-envelope, electrical, fire sprinkler, HVAC, media center, STEM lab and restroom upgrades.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Coral Springs High School is one of the education projects in Infire Inc.'s Florida portfolio, located in Coral Springs. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 25,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-coral-springs-high-school.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
@@ -3957,7 +3957,7 @@
     "description": "The REC is the City of Port Orange's renovated and expanded recreation center at 4655 City Center Circle, adding more than 10,000 sq ft with an indoor playground, basketball courts, esports lounge, skate park, offices and art space. Construction began in 2021 and the center opened in April 2023.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "ORL - City Of Port Orange is one of the civic projects in Infire Inc.'s Florida portfolio, located in Port Orange. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 176,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-city-of-port-orange.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -4004,7 +4004,7 @@
     "description": "Office building at 1700 W Colonial Drive in Orlando associated with The Rawls Company, built by MEC General Contractors.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "ORL - MEC Rawls Office Building is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Orlando. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 103,
+    "estimatedSprinklers": 1100,
     "featuredImage": "",
     "gallery": [
       "https://images.unsplash.com/photo-1496619684348-0c7f4f01b4c8?auto=format&fit=crop&w=900&q=80",
@@ -4046,7 +4046,7 @@
     "description": "Private residence within the Estates at Acqualina South Tower, the 52-story oceanfront condominium at 17901 Collins Avenue in Sunny Isles Beach completed in 2022.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Coba Residence is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Sunny Isles. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 93,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-coba-residence.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505692952047-1a78307da8f2?auto=format&fit=crop&w=900&q=80",
@@ -4138,7 +4138,7 @@
     "description": "PAM Health Rehabilitation Hospital of Tavares is a 42-bed inpatient rehabilitation hospital in Lake County, developed by Catalyst Healthcare Real Estate for PAM Health and opened in January 2023.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation | Coordination with medical gas zones and NFPA 101 healthcare occupancy requirements",
     "narrative": "ORL - PAM Rehab Hospital is one of the healthcare projects in Infire Inc.'s Florida portfolio, located in Tavares. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 304,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/orl-pam-rehab-hospital-r1.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
@@ -4193,7 +4193,7 @@
     "description": "Sunrise Corporate Plaza I at 1300 Sawgrass Corporate Parkway is a three-story Class A office building of roughly 107,000 sq ft in Sunrise, built in 1999 and owned and managed by Stiles.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sunrise Corporate Complex - FP Replacement is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Sunrise. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 102,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/sunrise-corporate-complex-fp-replacement-r1.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1469478710122-4e78e658e4aa?auto=format&fit=crop&w=900&q=80",
@@ -4240,7 +4240,7 @@
     "description": "Puttshack Miami is a tech-enabled indoor mini-golf, restaurant and bar venue at Brickell City Centre, opened on October 24, 2022.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Puttshack is one of the entertainment projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 222,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-puttshack.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1495314736024-fa5e4b37b979?auto=format&fit=crop&w=900&q=80",
@@ -4286,7 +4286,7 @@
     "description": "Moxies Fort Lauderdale is a full-service restaurant and bar at 201 East Las Olas Boulevard in downtown Fort Lauderdale, opened on March 1, 2023.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Moxie's Ft Lauderdale is one of the retail and restaurant projects in Infire Inc.'s Florida portfolio, located in Fort Lauderdale. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 160,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/spm-201-East-Las-Olas.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1451976426598-a7593bd6d0b2?auto=format&fit=crop&w=900&q=80",
@@ -4597,7 +4597,7 @@
     "description": "Sunset Harbour North is a 26-story, 218-unit bayfront condominium tower built in 1996 on Purdy Avenue in Miami Beach's Sunset Harbour neighborhood, with bayfront pools, a fitness center and a boat dock.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sunset Harbour North Condo is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Miami Beach. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 769,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-sunset-harbour.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1515263487990-61b07816b324?auto=format&fit=crop&w=900&q=80",
@@ -4642,7 +4642,7 @@
     "description": "Beacon Centre 5 is a Prologis warehouse and distribution building of about 114,000 sq ft at 2000 NW 84th Avenue in Doral's Beacon Centre industrial park, built in 1989 and renovated in 2002.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Beacon Centre 5 is one of the industrial projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 684,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-beacon-centre-5.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1496619684348-0c7f4f01b4c8?auto=format&fit=crop&w=900&q=80",
@@ -4689,7 +4689,7 @@
     "description": "Solimar is a 180-unit affordable rental community on NW 5th Avenue in Florida City, with income-restricted one- to three-bedroom apartments and affordability restrictions running through 2070.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Solimar Apts Florida City is one of the multifamily residential projects in Infire Inc.'s Florida portfolio, located in Florida City. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 768,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/gdrive-solimar-apartment-florida-city.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=900&q=80",
@@ -4735,7 +4735,7 @@
     "description": "Expansion of the Embassy Suites by Hilton St. Augustine Beach Oceanfront Resort: a new three-story wing added 42 suites, taking the hotel from 175 to 217 rooms, along with expanded event space and an extended oceanfront pool deck. The expansion was completed in early 2022.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "JAX - Embassy Suites Exp is one of the hospitality projects in Infire Inc.'s Florida portfolio, located in St. Augustine. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 461,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-embassy-jax.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1500048993953-d23a436266cf?auto=format&fit=crop&w=900&q=80",
@@ -4827,7 +4827,7 @@
     "description": "Old Palm Golf Club is a private golf community in Palm Beach Gardens whose $56 million renovation, completed in December 2023, refreshed the clubhouse and lounges and added a lifestyle and wellness center with spa, fitness and pool amenities.",
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Old Palm Golf Club Reno is one of the sports and recreation projects in Infire Inc.'s Florida portfolio, located in Palm Beach Gardens. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 149,
+    "estimatedSprinklers": 1100,
     "featuredImage": "/images/projects/real-old-palm-golf.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1430285561322-7808604715df?auto=format&fit=crop&w=900&q=80",
@@ -5318,7 +5318,7 @@
     "description": "Planned 50-story, 163-residence luxury condominium tower of roughly 540 feet in downtown St. Petersburg, developed by Property Markets Group. Infire's engagement is recorded as design-only.",
     "systemsScope": "",
     "narrative": "Waldorf Astoria Residences St. Petersburg is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in St. Petersburg. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 318,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Residential",
@@ -5369,7 +5369,7 @@
     "description": "Planned 90-story, 421-unit Delano-branded residential and hotel tower in downtown Miami, developed by Property Markets Group with Ennismore. The project was still pre-construction as of November 2026, with groundbreaking expected in summer 2027. Infire's engagement is recorded as design-only.",
     "systemsScope": "",
     "narrative": "Delano Residences & Hotel Miami is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 368,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Residential",
@@ -6080,7 +6080,7 @@
     "description": "Approved 81-story, 259-residence Dolce&Gabbana-branded tower on Brickell Avenue developed by Michael Stern; marketing materials once described 90 stories but county filings specify 81. Infire's engagement is recorded as design-only.",
     "systemsScope": "",
     "narrative": "888 Brickell (Dolce & Gabbana) is one of the high-rise residential projects in Infire Inc.'s Florida portfolio, located in Miami. Infire's engagement on this project was fire sprinkler design (design-only), prepared for the project team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 0,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Residential",
@@ -6127,7 +6127,7 @@
     "description": "Sales and design center for EDITION Residences Miami Edgewater, part of Two Roads Development's Biscayne 21 redevelopment on North Bayshore Drive. The 2023 gallery was reported as a $10 million build.",
     "systemsScope": "",
     "narrative": "Biscayne 21 Sales Center (EDITION Residences) is one of the hospitality projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 113,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
@@ -6178,7 +6178,7 @@
     "description": "Bagel and deli cafe in downtown Fort Lauderdale at the base of the Motif building.",
     "systemsScope": "",
     "narrative": "Mitch's Downtown Bagel Cafe is one of the retail and restaurant projects in Infire Inc.'s Florida portfolio, located in Fort Lauderdale. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 32,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
@@ -6215,7 +6215,7 @@
     "description": "Executive office suite for dairy company Saputo on a full floor of 1450 Brickell Avenue in Miami, opened in June 2021.",
     "systemsScope": "",
     "narrative": "Saputo - Miami Office is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 70,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
@@ -6263,7 +6263,7 @@
     "description": "Tenant suite on the third level of Brickell City Centre, the mixed-use retail and office complex at 701 S Miami Avenue in Miami.",
     "systemsScope": "",
     "narrative": "Brickell City Centre - Suite 322 is one of the retail and restaurant projects in Infire Inc.'s Florida portfolio, located in Miami. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 20,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
@@ -6306,7 +6306,7 @@
     "description": "Office suite within Prologis Seneca Park Building 800 at 2500 Commerce Center Way, a warehouse and office building in the Seneca Park industrial park.",
     "systemsScope": "",
     "narrative": "Seneca Park Building 800 - Office Suite is one of the commercial office projects in Infire Inc.'s Florida portfolio, located in Pembroke Pines. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 26,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
@@ -6347,7 +6347,7 @@
     "description": "Sales center for 1 Hotel & Homes South Beach, the LeFrak, Starwood Capital and Invesco hotel and residences project on Collins Avenue in Miami Beach.",
     "systemsScope": "",
     "narrative": "Collins Sales Center - 1 Hotel & Homes is one of the hospitality projects in Infire Inc.'s Florida portfolio, located in Miami Beach. Infire Inc. carried out fire sprinkler work on the project as part of its construction team.\n\nProject-specific details of Infire's fire protection scope are available on request.",
-    "estimatedSprinklers": 36,
+    "estimatedSprinklers": 1100,
     "featured": false,
     "tags": [
       "Commercial",
