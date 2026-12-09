@@ -4,12 +4,14 @@ import { commitFiles, readText, type RepoFile, withStoreLock } from './github';
 import { decodeImageBase64, downloadImage } from './images';
 import { decryptJson, encryptJson } from './secrets';
 import { isSlug, slugify, uniqueSlug } from './slug';
-import type { Article, Project, PublishStatus, SourceRef, Subscriber, SubscriberStatus } from './types';
+import type { Article, Project, PublishStatus, SourceRef, Subscriber, SubscriberStatus, TrainingQuestion } from './types';
+import { MONTH_RE, cleanQuestionInput } from './training';
 import type { ImportedProject } from './spreadsheet';
 
 const PROJECTS_PATH = 'src/lib/projects.json';
 const BLOG_PATH = 'src/lib/blog.json';
 const SUBSCRIBERS_PATH = 'src/lib/subscribers.json';
+const TRAINING_PATH = 'src/lib/training-questions.json';
 
 const ACTIVE_SEND: SubscriberStatus[] = ['active'];
 
@@ -361,6 +363,17 @@ async function coverFile(slug: string, cover: unknown): Promise<{ image: string;
   return { image: `/${path.slice('public/'.length)}`, file: { path, bytes: decoded.bytes } };
 }
 
+function parseDate(value: unknown): string | undefined {
+  if (value === undefined || value === null || value === '') return undefined;
+  const raw = String(value).trim();
+  const iso = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T08:00:00.000Z` : raw;
+  const time = new Date(iso);
+  if (Number.isNaN(time.getTime()) || time.getUTCFullYear() < 2000 || time.getUTCFullYear() > 2100) {
+    throw new HttpError(400, 'La fecha no es válida. Usa AAAA-MM-DD.');
+  }
+  return time.toISOString();
+}
+
 function articleFromInput(input: Record<string, unknown>, slug: string, image: string, existing?: Article): Article {
   const title = text(input.title, 140) || existing?.title;
   const summary = text(input.summary ?? input.hook, 600) ?? existing?.summary ?? existing?.hook;
@@ -384,7 +397,7 @@ function articleFromInput(input: Record<string, unknown>, slug: string, image: s
     subtitle: text(input.subtitle, 180) || summary.slice(0, 140),
     summary,
     author: existing?.author || 'Infire Inc.',
-    publishDate: status === 'published' ? (existing?.publishDate || nowIso()) : existing?.publishDate,
+    publishDate: parseDate(input.publishDate) || (status === 'published' ? (existing?.publishDate || nowIso()) : existing?.publishDate),
     category: text(input.category, 60) || existing?.category || 'Engineering Insight',
     tags: input.tags !== undefined ? cleanTags(input.tags) : (Array.isArray(existing?.tags) ? existing?.tags : cleanTags(existing?.tags)),
     readTime: Math.max(1, Math.ceil(words / 200)),
@@ -461,8 +474,15 @@ export async function listSubscribers(): Promise<Subscriber[]> {
   return readSubscribers();
 }
 
+export function subscriberPlan(subscriber: Subscriber): 'paid' | 'free' {
+  if (subscriber.paypalSubscriptionId) return 'paid';
+  return subscriber.status === 'free' || subscriber.status === 'unsubscribed' ? 'free' : 'paid';
+}
+
 export function subscriberView(subscriber: Subscriber) {
   return {
+    plan: subscriberPlan(subscriber),
+    paypalPlanId: subscriber.paypalPlanId || '',
     id: subscriber.id,
     email: subscriber.email,
     name: subscriber.name,
@@ -508,13 +528,15 @@ export function receivesNewsletter(subscriber: Subscriber): boolean {
 
 export async function subscribersCsv(): Promise<string> {
   const rows = await listSubscribers();
-  const header = ['email', 'name', 'industry', 'status', 'paypalSubscriptionId', 'createdAt', 'updatedAt'];
+  const header = ['email', 'name', 'industry', 'plan', 'status', 'paypalSubscriptionId', 'paypalPlanId', 'createdAt', 'updatedAt'];
   const lines = rows.map(subscriber => [
     subscriber.email,
     subscriber.name,
     subscriber.industry || '',
+    subscriberPlan(subscriber),
     subscriber.status,
     subscriber.paypalSubscriptionId || '',
+    subscriber.paypalPlanId || '',
     subscriber.createdAt,
     subscriber.updatedAt,
   ].map(csvCell).join(','));
@@ -525,3 +547,89 @@ function csvCell(value: string): string {
   if (/[",\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
   return value;
 }
+
+// ── Training quiz bank ──────────────────────────────────────────────────────
+
+export async function listQuestions(): Promise<TrainingQuestion[]> {
+  return readJson<TrainingQuestion[]>(TRAINING_PATH, []);
+}
+
+function cleanMonths(value: unknown): string[] {
+  const list = Array.isArray(value) ? value : value ? [value] : [];
+  const months = list.map(item => String(item).trim());
+  for (const month of months) if (!MONTH_RE.test(month)) throw new HttpError(400, `El mes "${month}" no es válido. Usa AAAA-MM, por ejemplo 2027-01.`);
+  return Array.from(new Set(months));
+}
+
+function sameQuestion(a: string, b: string): boolean {
+  const norm = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  return norm(a) === norm(b);
+}
+
+/** Add a batch of questions (assistant API or admin). Duplicates (same question text) are skipped and reported. */
+export async function addQuestions(items: unknown[], month?: string) {
+  if (month !== undefined && !MONTH_RE.test(month)) throw new HttpError(400, 'month must look like YYYY-MM, for example 2027-01.');
+  if (!Array.isArray(items) || items.length === 0) throw new HttpError(400, 'questions must be a non-empty list.');
+  if (items.length > 60) throw new HttpError(400, 'Send at most 60 questions per request.');
+  const parsed = items.map((item, index) => {
+    if (!item || typeof item !== 'object') throw new HttpError(400, `Question ${index + 1} is not an object.`);
+    const record = item as Record<string, unknown>;
+    const result = cleanQuestionInput(record);
+    if (result.error) throw new HttpError(400, `Question ${index + 1}: ${result.error}`);
+    const months = month ? [month] : cleanMonths(record.months);
+    return { ...result.value, months, monthOnly: month ? true : (months.length > 0 && record.monthOnly !== false), active: record.active === false ? false : true };
+  });
+  return mutate(async () => {
+    const bank = await listQuestions();
+    const created: TrainingQuestion[] = [];
+    const skipped: { index: number; reason: string }[] = [];
+    parsed.forEach((q, index) => {
+      const dup = [...bank, ...created].find(existing => existing.standard === q.standard && sameQuestion(existing.question, q.question));
+      if (dup) { skipped.push({ index, reason: `Duplicate of existing question ${dup.id}.` }); return; }
+      const stamp = nowIso();
+      created.push({ id: `${q.standard.toLowerCase()}-${randomUUID().slice(0, 8)}`, ...q, createdAt: stamp, updatedAt: stamp });
+    });
+    if (created.length === 0) throw new HttpError(409, skipped[0]?.reason || 'No questions were added.');
+    return {
+      files: [jsonFile(TRAINING_PATH, [...bank, ...created])],
+      message: `Add ${created.length} training questions${month ? ` for ${month}` : ''}`,
+      result: { created, skipped },
+    };
+  });
+}
+
+export async function updateQuestion(id: string, input: Record<string, unknown>): Promise<TrainingQuestion> {
+  return mutate(async () => {
+    const bank = await listQuestions();
+    const existing = bank.find(q => q.id === id);
+    if (!existing) throw new HttpError(404, 'Pregunta no encontrada.');
+    const merged = { ...existing, ...input, standard: input.standard ?? existing.standard, edition: input.edition ?? existing.edition, options: input.options ?? existing.options };
+    const result = cleanQuestionInput(merged as Record<string, unknown>);
+    if (result.error) throw new HttpError(400, result.error);
+    const next: TrainingQuestion = {
+      ...existing,
+      ...result.value,
+      section: result.value.section || undefined,
+      active: input.active === undefined ? existing.active !== false : Boolean(input.active),
+      months: input.months === undefined ? (existing.months || []) : cleanMonths(input.months),
+      monthOnly: input.monthOnly === undefined ? Boolean(existing.monthOnly) : Boolean(input.monthOnly),
+      updatedAt: nowIso(),
+    };
+    if (!next.section) delete next.section;
+    return {
+      files: [jsonFile(TRAINING_PATH, bank.map(q => q.id === id ? next : q))],
+      message: `Update training question ${id}`,
+      result: next,
+    };
+  });
+}
+
+export async function deleteQuestion(id: string): Promise<void> {
+  await mutate(async () => {
+    const bank = await listQuestions();
+    const next = bank.filter(q => q.id !== id);
+    if (next.length === bank.length) throw new HttpError(404, 'Pregunta no encontrada.');
+    return { files: [jsonFile(TRAINING_PATH, next)], message: `Delete training question ${id}`, result: undefined };
+  });
+}
+

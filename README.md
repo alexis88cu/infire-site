@@ -21,6 +21,8 @@ Publishing writes to GitHub and Vercel redeploys. The public page updates when t
 
 An outside assistant fills draft projects and creates the weekly post. The site does not call an LLM. Requests use `Authorization: Bearer $ASSISTANT_API_TOKEN`.
 
+The assistant must cite the current NFPA editions from nfpa.org in every post (see "Blog content rules" in docs/SETUP.md).
+
 See [docs/SETUP.md](docs/SETUP.md) for every environment variable and for copy-paste curl examples.
 
 ## Local development

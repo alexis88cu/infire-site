@@ -88,3 +88,24 @@ export function isPublicArticle(article: { publishStatus?: string; publishedOnSi
   if (article.publishedOnSite === false) return false;
   return true;
 }
+
+export interface TrainingQuestion {
+  id: string;
+  /** NFPA standard id, for example "13", "13R", "88A". */
+  standard: string;
+  /** Edition year the question and explanation are based on. */
+  edition: number;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  /** Optional. Only when it was checked in that edition. */
+  section?: string;
+  active: boolean;
+  /** Months ("YYYY-MM") this question is assigned to. Questions without monthOnly are also part of the general bank used by the automatic monthly selection. */
+  months: string[];
+  /** true = only used in the months listed in `months` (never in the automatic selection). */
+  monthOnly?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}

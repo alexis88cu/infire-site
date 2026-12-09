@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { parsePrice, priceTagline } from '@/lib/site';
 
 declare global { interface Window { paypal: any; } }
 
@@ -13,7 +14,8 @@ const INDUSTRIES = [
 type Step = 'form' | 'payment' | 'success';
 type Plan = 'free' | 'newsletter';
 
-const PRICE = process.env.NEXT_PUBLIC_NEWSLETTER_PRICE || '5';
+const PRICE = parsePrice(process.env.NEXT_PUBLIC_NEWSLETTER_PRICE);
+const PRICE_COPY = priceTagline(PRICE);
 
 export default function SubscribePage() {
   const [step, setStep] = useState<Step>('form');
@@ -167,7 +169,7 @@ export default function SubscribePage() {
           <span style={{ color: '#e6edf3', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
           <span style={{ color: 'var(--orange)', fontWeight: 900, fontSize: '1.2rem' }}>${PRICE}</span>
         </div>
-        <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · $0.01/day · Renews annually</div>
+        <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · {PRICE_COPY.perIssue} · Renews yearly</div>
         <div style={{ height: '1px', background: 'var(--border)', margin: '0.75rem 0' }} />
         <div style={{ fontSize: '0.8rem', color: '#8a94a6' }}>
           Subscriber: <strong style={{ color: '#e6edf3' }}>{form.name}</strong> · {form.email}
@@ -242,7 +244,7 @@ export default function SubscribePage() {
             <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>${PRICE}</span>
             <span style={{ fontSize: '0.85rem', color: '#adb5bd', paddingBottom: '4px' }}>/year</span>
           </div>
-          <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>= $0.01 per day</div>
+          <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>{PRICE_COPY.perMonth} · billed once a year</div>
           <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
             {['Access to all blog articles', 'Part of the Infire community', 'Weekly email every Monday'].map(t => (
               <li key={t} style={{ fontSize: '0.78rem', color: '#adb5bd', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>

@@ -42,18 +42,18 @@ Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and
 
 ### PayPal
 
-The displayed price is configurable. The amount PayPal charges is the price of the plan.
+The paid newsletter costs **$9.99 per year** (one payment a year, 52 weekly issues). The displayed price is configurable. The amount PayPal charges is the price of the plan, so the plan must be billed once a year at the same amount.
 
 | Name | Where to get it |
 | --- | --- |
 | `NEXT_PUBLIC_PAYPAL_CLIENT_ID` | PayPal Developer → Apps & Credentials → Live app → Client ID. The browser uses this. |
 | `PAYPAL_CLIENT_ID` | Same Client ID. The server uses it. If you set only the public one, the server falls back to it. |
 | `PAYPAL_CLIENT_SECRET` | Same app → Secret. Server only. Never prefix it with `NEXT_PUBLIC_`. |
-| `NEXT_PUBLIC_PAYPAL_PLAN_ID` | PayPal → create a Product, then a Plan billed once a year. Copy the Plan ID (`P-…`). |
+| `NEXT_PUBLIC_PAYPAL_PLAN_ID` | PayPal → create a Product, then a Plan billed once a year at $9.99 (interval unit `YEAR`, count 1). Copy the Plan ID (`P-…`). No plan ID is hardcoded in the code. |
 | `PAYPAL_PLAN_ID` | Same Plan ID. The server rejects subscriptions for a different plan. |
 | `PAYPAL_WEBHOOK_ID` | PayPal → Webhooks → add `https://infireinc.com/api/paypal/webhook`. Events: `BILLING.SUBSCRIPTION.ACTIVATED`, `BILLING.SUBSCRIPTION.CANCELLED`, `BILLING.SUBSCRIPTION.EXPIRED`, `BILLING.SUBSCRIPTION.SUSPENDED`. Copy the Webhook ID. |
 | `PAYPAL_ENV` | `live` or `sandbox`. Defaults to `live`. Sandbox credentials only work with `sandbox`. |
-| `NEXT_PUBLIC_NEWSLETTER_PRICE` | Optional. Number shown on the subscribe page. Defaults to `5`. Match it to the PayPal plan. |
+| `NEXT_PUBLIC_NEWSLETTER_PRICE` | Optional. Yearly price in dollars shown on the subscribe page. Defaults to `9.99`. Match it to the PayPal plan. The "less than $1 a month · about 19¢ per weekly issue" tagline is computed from this number. |
 
 A person is marked as a paid subscriber only after the server asks PayPal for that subscription and PayPal says `ACTIVE`, and the plan id matches. Cancellation, expiry, and suspension arrive through the webhook. The newsletter send checks PayPal again before emailing anyone who has a subscription id.
 
@@ -165,7 +165,7 @@ curl -sS -X POST https://infireinc.com/api/assistant/posts \
     "coverImage": "https://example.com/cover.jpg",
     "tags": ["NFPA 13", "riser room"],
     "sources": [
-      { "title": "NFPA 13", "url": "https://www.nfpa.org/codes-and-standards/nfpa-13" }
+      { "title": "NFPA 13", "url": "https://www.nfpa.org/codes-and-standards/nfpa-13-standard-development/13" }
     ],
     "category": "Engineering Insight",
     "status": "draft",
@@ -190,7 +190,7 @@ curl -sS -X POST https://infireinc.com/api/assistant/posts \
 curl -sS -X PATCH https://infireinc.com/api/assistant/posts/riser-room-coordination \
   -H "Authorization: Bearer $ASSISTANT_API_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{ "status": "published", "sources": [{ "title": "NFPA 13", "url": "https://www.nfpa.org/codes-and-standards/nfpa-13" }] }'
+  -d '{ "status": "published", "sources": [{ "title": "NFPA 13", "url": "https://www.nfpa.org/codes-and-standards/nfpa-13-standard-development/13" }] }'
 ```
 
 ### List posts
@@ -201,6 +201,61 @@ curl -sS https://infireinc.com/api/assistant/posts \
 ```
 
 Missing or wrong tokens return `401` and `{ "error": "Unauthorized" }`.
+
+### List training questions
+
+```bash
+# everything, with a count per standard
+curl -sS https://www.infireinc.com/api/assistant/training \
+  -H "Authorization: Bearer $ASSISTANT_API_TOKEN"
+
+# what is assigned to one month, and where that month's quiz pool comes from
+curl -sS "https://www.infireinc.com/api/assistant/training?month=2027-01" \
+  -H "Authorization: Bearer $ASSISTANT_API_TOKEN"
+```
+
+`?month=YYYY-MM` returns `source` (`assigned`, `mixed` or `auto`), `assignedCount`, the questions `assigned` to that month, and `poolSize`.
+
+### Add a month's training questions (monthly routine)
+
+```bash
+curl -sS -X POST https://www.infireinc.com/api/assistant/training \
+  -H "Authorization: Bearer $ASSISTANT_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "month": "2027-01",
+    "questions": [
+      {
+        "standard": "13",
+        "edition": 2025,
+        "question": "What is the main purpose of NFPA 13?",
+        "options": ["Design and installation of sprinkler systems", "Fire pump installation", "Standpipe installation", "Alarm design"],
+        "correctIndex": 0,
+        "explanation": "NFPA 13 is the installation standard for automatic sprinkler systems.",
+        "section": "optional, only if you read it in that edition"
+      }
+    ]
+  }'
+```
+
+- `month` is required, `YYYY-MM`. All questions in the request are assigned to that month and are used **only** in that month (they never enter the automatic rotation).
+- Each question needs `standard` (one of `1, 13, 13R, 13D, 14, 20, 22, 25, 88A, 409`), `edition` (year), `question`, exactly 4 different `options`, `correctIndex` (0 to 3), and `explanation`. `section` is optional; include it only when verified.
+- Up to 60 questions per request. A question whose text already exists for that standard is skipped and listed in `skipped`. If `edition` is not the current edition on nfpa.org (see `src/lib/nfpa.ts`), the question is still saved and a message is added to `warnings`.
+- Response (HTTP 201): `{ month, created, skipped, warnings, pool: { source, assignedCount, size }, questions }`.
+- **How /training uses it:** if a month has 10 or more assigned active questions, the quiz draws only from them. With 1 to 9 assigned, they are used together with the automatic selection. With none, the quiz uses the automatic selection (3 questions per standard from the general bank, rotating month by month). Each attempt picks 10 questions, spread across as many standards as the pool has, in random order. Aim for at least 30 questions (3 per standard, so each attempt covers all ten).
+- The change is committed to `src/lib/training-questions.json`; the site updates after the Vercel deploy.
+
+## Blog content rules (for the weekly assistant)
+
+- **Always cite the current NFPA edition published on nfpa.org.** Before writing, open each standard's page (for example https://www.nfpa.org/codes-and-standards/nfpa-13-standard-development/13), read its "Current Edition" line, and cite that edition. The editions the site knows are in `src/lib/nfpa.ts` (verified 2026-12-08). If NFPA has issued a newer edition, use it and update that file.
+- Cite a section number only when you have read it in that edition. If you are not sure, cite the standard without a section.
+- Florida enforcement: say which Florida Fire Prevention Code edition applies, but name the current NFPA edition as the primary citation.
+- Sources: link every NFPA standard you mention to its official nfpa.org page. The site also adds the official link and edition under every article automatically.
+- Posts are always listed newest first by `publishDate`, and the blog can be filtered by year and month.
+
+## Training quiz
+
+`/training` is free. Questions live in `src/lib/training-questions.json` (131 questions, 12 to 15 per standard). Manage them in `/admin` → Training (add, edit, delete, turn on or off, assign to months, preview a month's pool), or through the assistant API above. The month's pool is chosen from the calendar month, so it changes on the 1st. Only include a section number when you have checked it in the current edition.
 
 ## What Alexis does each week
 

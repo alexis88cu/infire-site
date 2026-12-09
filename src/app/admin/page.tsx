@@ -4,11 +4,13 @@ import { useEffect, useState } from 'react';
 import ProjectsPanel from '@/components/admin/ProjectsPanel';
 import BlogPanel from '@/components/admin/BlogPanel';
 import SubscribersPanel from '@/components/admin/SubscribersPanel';
+import TrainingPanel from '@/components/admin/TrainingPanel';
 import StatusPanel from '@/components/admin/StatusPanel';
 
 const tabs = [
   ['projects', 'Proyectos'],
   ['blog', 'Blog'],
+  ['training', 'Training'],
   ['subscribers', 'Suscriptores'],
   ['status', 'Estado'],
 ] as const;
@@ -89,6 +91,7 @@ export default function AdminPage() {
       </div>
       {tab === 'projects' && <ProjectsPanel onAuthError={() => setAuthed(false)} />}
       {tab === 'blog' && <BlogPanel onAuthError={() => setAuthed(false)} />}
+      {tab === 'training' && <TrainingPanel onAuthError={() => setAuthed(false)} />}
       {tab === 'subscribers' && <SubscribersPanel onAuthError={() => setAuthed(false)} />}
       {tab === 'status' && <StatusPanel onAuthError={() => setAuthed(false)} />}
     </div>

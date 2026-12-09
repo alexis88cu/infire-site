@@ -5,6 +5,7 @@ import BlogInteractions from '@/components/BlogInteractions';
 import MarkdownBody from '@/components/MarkdownBody';
 import SourcesList from '@/components/SourcesList';
 import type { Article } from '@/lib/types';
+import { articleSources } from '@/lib/nfpa';
 
 function ImageCredit({ article }: { article: Article }) {
   if (!article.imageCredit) return null;
@@ -203,7 +204,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         </div>
       )}
 
-      <SourcesList sources={a.sources} />
+      <SourcesList sources={articleSources(a)} />
 
       <div style={{ height: '1px', background: 'var(--border)', margin: '2rem 0' }} />
 

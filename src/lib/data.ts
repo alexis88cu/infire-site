@@ -30,9 +30,12 @@ export function getFeaturedProjects(): Project[] {
 }
 
 export function getArticles(): Article[] {
-  return readArticles().filter(isPublicArticle).sort((a, b) =>
-    new Date(b.publishDate || 0).getTime() - new Date(a.publishDate || 0).getTime()
-  );
+  // Newest first, always. Posts with a missing or invalid date go last; ties break on slug for a stable order.
+  const time = (a: Article) => {
+    const t = new Date(a.publishDate || 0).getTime();
+    return Number.isNaN(t) ? 0 : t;
+  };
+  return readArticles().filter(isPublicArticle).sort((a, b) => time(b) - time(a) || a.slug.localeCompare(b.slug));
 }
 
 export function getArticle(slug: string): Article | undefined {
@@ -56,6 +59,6 @@ export function getSiteMetrics() {
 export function fmtDate(dateStr?: string): string {
   if (!dateStr) return '';
   try {
-    return new Date(dateStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+    return new Date(dateStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   } catch { return dateStr.slice(0, 10); }
 }
