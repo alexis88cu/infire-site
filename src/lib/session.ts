@@ -1,5 +1,7 @@
 export const ADMIN_COOKIE = 'infire_admin';
+export const MEMBER_COOKIE = 'infire_member';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+const MEMBER_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 
 function bytesToB64url(bytes: Uint8Array): string {
   let bin = '';
@@ -67,6 +69,29 @@ export async function verifySession(token: string | undefined | null, secret: st
     return data.v === 1 && typeof data.exp === 'number' && data.exp > Date.now();
   } catch {
     return false;
+  }
+}
+
+export async function signMemberSession(secret: string, subscriberId: string): Promise<string> {
+  const payload = encodeJson({ v: 2, sub: subscriberId, exp: Date.now() + MEMBER_TTL_MS });
+  const sig = await hmac(secret, payload);
+  return `${payload}.${sig}`;
+}
+
+export async function verifyMemberSession(token: string | undefined | null, secret: string | undefined): Promise<{ sub: string } | null> {
+  if (!token || !secret || secret.length < 16) return null;
+  const parts = token.split('.');
+  if (parts.length !== 2) return null;
+  const [payload, sig] = parts;
+  const expected = await hmac(secret, payload);
+  if (!(await secretEqual(sig, expected))) return null;
+  try {
+    const data = decodeJson(payload) as { v?: number; sub?: string; exp?: number };
+    if (data.v !== 2 || typeof data.sub !== 'string' || !data.sub) return null;
+    if (typeof data.exp !== 'number' || data.exp <= Date.now()) return null;
+    return { sub: data.sub };
+  } catch {
+    return null;
   }
 }
 

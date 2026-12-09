@@ -13,7 +13,10 @@ const BLOG_PATH = 'src/lib/blog.json';
 const SUBSCRIBERS_PATH = 'src/lib/subscribers.json';
 const TRAINING_PATH = 'src/lib/training-questions.json';
 
-const ACTIVE_SEND: SubscriberStatus[] = ['active'];
+/** Weekly email and Training. Paying subscribers are active only after PayPal says so, and they keep a subscription id. */
+export function hasMemberAccess(subscriber: Pick<Subscriber, 'status' | 'paypalSubscriptionId'>): boolean {
+  return subscriber.status === 'active' && Boolean(subscriber.paypalSubscriptionId);
+}
 
 export function cleanEmail(value: unknown): string {
   const email = String(value || '').trim().toLowerCase();
@@ -475,8 +478,7 @@ export async function listSubscribers(): Promise<Subscriber[]> {
 }
 
 export function subscriberPlan(subscriber: Subscriber): 'paid' | 'free' {
-  if (subscriber.paypalSubscriptionId) return 'paid';
-  return subscriber.status === 'free' || subscriber.status === 'unsubscribed' ? 'free' : 'paid';
+  return subscriber.paypalSubscriptionId ? 'paid' : 'free';
 }
 
 export function subscriberView(subscriber: Subscriber) {
@@ -491,6 +493,7 @@ export function subscriberView(subscriber: Subscriber) {
     paypalSubscriptionId: subscriber.paypalSubscriptionId || '',
     createdAt: subscriber.createdAt,
     updatedAt: subscriber.updatedAt,
+    lastLoginAt: subscriber.lastLoginAt || '',
   };
 }
 
@@ -523,12 +526,12 @@ export function newSubscriber(input: { email: string; name: string; industry?: s
 }
 
 export function receivesNewsletter(subscriber: Subscriber): boolean {
-  return ACTIVE_SEND.includes(subscriber.status);
+  return hasMemberAccess(subscriber);
 }
 
 export async function subscribersCsv(): Promise<string> {
   const rows = await listSubscribers();
-  const header = ['email', 'name', 'industry', 'plan', 'status', 'paypalSubscriptionId', 'paypalPlanId', 'createdAt', 'updatedAt'];
+  const header = ['email', 'name', 'industry', 'plan', 'status', 'paypalSubscriptionId', 'paypalPlanId', 'createdAt', 'updatedAt', 'lastLoginAt'];
   const lines = rows.map(subscriber => [
     subscriber.email,
     subscriber.name,
@@ -539,6 +542,7 @@ export async function subscribersCsv(): Promise<string> {
     subscriber.paypalPlanId || '',
     subscriber.createdAt,
     subscriber.updatedAt,
+    subscriber.lastLoginAt || '',
   ].map(csvCell).join(','));
   return `\uFEFF${header.join(',')}\n${lines.join('\n')}\n`;
 }

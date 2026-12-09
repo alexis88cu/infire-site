@@ -19,23 +19,8 @@ export async function POST(req: NextRequest) {
     const name = String(body.name || '').trim().slice(0, 120);
     const industry = String(body.industry || '').trim().slice(0, 80);
     if (!name) throw new HttpError(400, 'Name is required.');
-    const free = body.plan === 'free' || body.newsletter === false;
-
-    if (free) {
-      const saved = await updateSubscribers(subscribers => {
-        const existing = subscribers.find(subscriber => subscriber.email === email);
-        if (existing?.status === 'active' || existing?.status === 'pending') return subscribers;
-        if (existing) {
-          existing.status = 'free';
-          existing.name = name;
-          existing.industry = industry;
-          existing.updatedAt = new Date().toISOString();
-          return subscribers;
-        }
-        return [newSubscriber({ email, name, industry, status: 'free' }), ...subscribers];
-      }, 'Update subscribers');
-      const row = saved.find(subscriber => subscriber.email === email);
-      return NextResponse.json({ success: true, status: row?.status || 'free', newsletter: false });
+    if (body.plan === 'free' || body.newsletter === false) {
+      throw new HttpError(400, 'The free plan is no longer offered. Training and the weekly email require the yearly subscription.');
     }
 
     const remote = await fetchSubscription(String(body.paypalSubscriptionId || ''));

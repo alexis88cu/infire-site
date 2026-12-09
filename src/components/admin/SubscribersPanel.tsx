@@ -14,6 +14,7 @@ type Subscriber = {
   paypalPlanId: string;
   createdAt: string;
   updatedAt: string;
+  lastLoginAt?: string;
 };
 
 const labels: Record<string, string> = {
@@ -130,13 +131,13 @@ export default function SubscribersPanel({ onAuthError }: { onAuthError: () => v
         <label>Industria<input value={edit.industry} onChange={e => setEdit({ ...edit, industry: e.target.value })} /></label>
         <label>Estado
           <select value={edit.status} onChange={e => setEdit({ ...edit, status: e.target.value })}>
-            {STATUS_OPTIONS.map(s => <option key={s} value={s}>{labels[s]}{s === 'active' ? ' (recibe el boletín)' : ''}</option>)}
+            {STATUS_OPTIONS.map(s => <option key={s} value={s}>{labels[s]}{s === 'active' ? ' (boletín y Training si tiene PayPal)' : ''}</option>)}
           </select>
         </label>
         <label>ID de suscripción de PayPal<input value={edit.paypalSubscriptionId} onChange={e => setEdit({ ...edit, paypalSubscriptionId: e.target.value })} placeholder="I-XXXXXXXXXXXX" /></label>
         <p className="admin-note" style={{ marginTop: '0.8rem' }}>
           Plan: {editing.plan === 'paid' ? 'De pago' : 'Gratis'} · ID del plan de PayPal: {editing.paypalPlanId || '—'}<br />
-          Alta: {fmt(editing.createdAt)} · Última actualización: {fmt(editing.updatedAt)}
+              Alta: {fmt(editing.createdAt)} · Última actualización: {fmt(editing.updatedAt)} · Último acceso: {fmt(editing.lastLoginAt || '')}
         </p>
         {error && <p className="admin-error" style={{ marginTop: '0.8rem' }}>{error}</p>}
         <div className="admin-actions" style={{ marginTop: '1rem' }}>
@@ -163,7 +164,7 @@ export default function SubscribersPanel({ onAuthError }: { onAuthError: () => v
         <label>Correo<input type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} required /></label>
         <label>Estado
           <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}>
-            <option value="active">Activo (recibe el boletín)</option>
+            <option value="active">Activo (boletín y Training si tiene PayPal)</option>
             <option value="free">Gratis (no recibe correo)</option>
             <option value="cancelled">Cancelado</option>
             <option value="unsubscribed">Dado de baja</option>
@@ -188,7 +189,7 @@ export default function SubscribersPanel({ onAuthError }: { onAuthError: () => v
             </div>
             <div className="admin-note" style={{ marginTop: '0.4rem' }}>
               {row.paypalSubscriptionId ? `PayPal: ${row.paypalSubscriptionId}` : 'Sin suscripción de PayPal'}<br />
-              Alta: {fmt(row.createdAt)}
+              Alta: {fmt(row.createdAt)}{row.lastLoginAt ? ` · Último acceso: ${fmt(row.lastLoginAt)}` : ''}
             </div>
             <div className="admin-actions" style={{ marginTop: '0.6rem' }}>
               <button className="ghost" onClick={() => open(row)}>Editar</button>

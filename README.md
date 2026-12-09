@@ -2,7 +2,7 @@
 
 Fire protection engineering site for Infire Inc. in Miami. Next.js 14 App Router, deployed on Vercel from the `main` branch. Project and blog content live in JSON files in this repo. There is no database.
 
-The public site and blog are free to read. The weekly newsletter email goes only to subscribers with an active PayPal subscription.
+The public site and blog are free to read. The weekly newsletter and the Training quiz are only for subscribers whose status is `active` and who have a PayPal subscription. Members sign in at `/account` with an email link and can cancel there.
 
 ## Admin
 

@@ -1,0 +1,95 @@
+import { createHash, randomBytes, timingSafeEqual } from 'crypto';
+import { cookies } from 'next/headers';
+import { hasMemberAccess, listSubscribers, updateSubscribers } from './content-store';
+import { sendSignInLink } from './newsletter';
+import { MEMBER_COOKIE, verifyMemberSession } from './session';
+import { siteUrl } from './site';
+import type { Subscriber } from './types';
+
+export const SIGN_IN_MESSAGE = 'If that email is subscribed, we sent a sign-in link.';
+const LINK_TTL_MS = 20 * 60 * 1000;
+
+function tokenHash(token: string): string {
+  return createHash('sha256').update(token).digest('hex');
+}
+
+function hashesMatch(stored: string, incoming: string): boolean {
+  if (stored.length !== incoming.length) return false;
+  return timingSafeEqual(Buffer.from(stored), Buffer.from(incoming));
+}
+
+function withoutLoginToken(subscriber: Subscriber, extra: Partial<Subscriber> = {}): Subscriber {
+  const next: Subscriber = { ...subscriber, ...extra };
+  delete next.loginTokenHash;
+  delete next.loginTokenExpiresAt;
+  return next;
+}
+
+/** Public view of a subscriber. Omits the unsubscribe token and the sign-in hash. */
+export function memberProfile(subscriber: Subscriber) {
+  return {
+    id: subscriber.id,
+    email: subscriber.email,
+    name: subscriber.name && subscriber.name !== subscriber.email ? subscriber.name : '',
+    status: subscriber.status,
+    plan: subscriber.paypalSubscriptionId ? 'paid' as const : 'free' as const,
+    paypalSubscriptionId: subscriber.paypalSubscriptionId || '',
+    createdAt: subscriber.createdAt,
+    access: hasMemberAccess(subscriber),
+  };
+}
+
+export async function currentMember(): Promise<Subscriber | null> {
+  const token = cookies().get(MEMBER_COOKIE)?.value;
+  const session = await verifyMemberSession(token, process.env.SESSION_SECRET);
+  if (!session) return null;
+  try {
+    const rows = await listSubscribers();
+    const row = rows.find(item => item.id === session.sub);
+    return row ? withoutLoginToken(row) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Store a one-time link when the email belongs to a subscriber, then send it. Never says whether the email matched. */
+export async function issueMagicLink(email: string): Promise<void> {
+  const rows = await listSubscribers();
+  const subscriber = rows.find(item => item.email === email);
+  if (!subscriber) return;
+  const token = randomBytes(32).toString('base64url');
+  const hash = tokenHash(token);
+  const expiresAt = new Date(Date.now() + LINK_TTL_MS).toISOString();
+  await updateSubscribers(current => current.map(item => (
+    item.id === subscriber.id
+      ? { ...item, loginTokenHash: hash, loginTokenExpiresAt: expiresAt, updatedAt: new Date().toISOString() }
+      : item
+  )), 'Issue member sign-in link');
+  try {
+    const url = `${siteUrl()}/api/account/verify?token=${encodeURIComponent(token)}`;
+    await sendSignInLink(subscriber.email, url);
+  } catch {
+    console.error('[infire] sign-in email failed');
+  }
+}
+
+/** Accept a sign-in link once. An expired link is cleared and rejected. */
+export async function consumeMagicLink(token: string): Promise<Subscriber | null> {
+  if (!/^[A-Za-z0-9_-]{20,200}$/.test(token)) return null;
+  const hash = tokenHash(token);
+  const existing = await listSubscribers();
+  if (!existing.some(item => item.loginTokenHash && hashesMatch(item.loginTokenHash, hash))) return null;
+  let signedIn: Subscriber | null = null;
+  await updateSubscribers(rows => {
+    const row = rows.find(item => item.loginTokenHash && hashesMatch(item.loginTokenHash, hash));
+    if (!row) return rows;
+    const expired = !row.loginTokenExpiresAt || Date.parse(row.loginTokenExpiresAt) < Date.now();
+    const updated = withoutLoginToken(row, { updatedAt: new Date().toISOString() });
+    if (!expired) {
+      updated.lastLoginAt = updated.updatedAt;
+      signedIn = updated;
+    }
+    return rows.map(item => item.id === row.id ? updated : item);
+  }, 'Use member sign-in link');
+  return signedIn;
+}

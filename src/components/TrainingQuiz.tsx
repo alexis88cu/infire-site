@@ -12,14 +12,28 @@ function buildQuiz(pool: TrainingQuestion[], avoid: string[] = []): Item[] {
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 
-export default function TrainingQuiz({ bank }: { bank: TrainingQuestion[] }) {
+export default function TrainingQuiz() {
+  const [bank, setBank] = useState<TrainingQuestion[] | null>(null);
+  const [loadError, setLoadError] = useState('');
   const [month, setMonth] = useState('');
   const [items, setItems] = useState<Item[]>([]);
   const [answers, setAnswers] = useState<(number | null)[]>([]);
   const [done, setDone] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
 
-  const pool = useMemo(() => (month ? monthPool(bank, month) : null), [bank, month]);
+  const pool = useMemo(() => (month && bank ? monthPool(bank, month) : null), [bank, month]);
+
+  useEffect(() => {
+    let cancel = false;
+    fetch('/api/training')
+      .then(async res => {
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'Could not load the quiz.');
+        if (!cancel) setBank(Array.isArray(data.questions) ? data.questions : []);
+      })
+      .catch(err => { if (!cancel) setLoadError(err instanceof Error ? err.message : 'Could not load the quiz.'); });
+    return () => { cancel = true; };
+  }, []);
 
   function start(avoid: string[] = []) {
     if (!pool) return;
@@ -53,6 +67,12 @@ export default function TrainingQuiz({ bank }: { bank: TrainingQuestion[] }) {
     setTimeout(() => topRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   }
 
+  if (loadError) {
+    return <p style={{ color: '#f08080', padding: '2rem 0' }}>{loadError}</p>;
+  }
+  if (bank && pool && pool.questions.length === 0) {
+    return <p style={{ color: 'var(--gray)', padding: '2rem 0' }}>No questions are available this month.</p>;
+  }
   if (!pool || items.length === 0) {
     return <p style={{ color: 'var(--gray)', padding: '2rem 0' }}>Loading this month's quiz…</p>;
   }
