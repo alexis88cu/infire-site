@@ -1,10 +1,9 @@
 import SiteNavMenu from '@/components/SiteNavMenu';
-import { hasMemberAccess } from '@/lib/content-store';
-import { currentMember } from '@/lib/member';
+import { canViewTraining, currentMember } from '@/lib/member';
 
 export default async function SiteNav() {
   const member = await currentMember();
-  const active = Boolean(member && hasMemberAccess(member));
+  const active = await canViewTraining();
   return (
     <nav className="site-nav">
       <a href="/" className="nav-brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>

@@ -2,8 +2,8 @@ import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
 import { hasMemberAccess, listSubscribers, updateSubscribers } from './content-store';
 import { sendSignInLink } from './newsletter';
-import { MEMBER_COOKIE, verifyMemberSession } from './session';
-import { siteUrl } from './site';
+import { ADMIN_COOKIE, MEMBER_COOKIE, verifyMemberSession, verifySession } from './session';
+import { signInBaseUrl } from './site';
 import type { Subscriber } from './types';
 
 export const SIGN_IN_MESSAGE = 'If that email is subscribed, we sent a sign-in link.';
@@ -39,6 +39,18 @@ export function memberProfile(subscriber: Subscriber) {
   };
 }
 
+export async function isAdminViewer(): Promise<boolean> {
+  const token = cookies().get(ADMIN_COOKIE)?.value;
+  return verifySession(token, process.env.SESSION_SECRET);
+}
+
+/** Active paid members, and a signed-in admin reviewing the site, can open Training. */
+export async function canViewTraining(): Promise<boolean> {
+  if (await isAdminViewer()) return true;
+  const member = await currentMember();
+  return Boolean(member && hasMemberAccess(member));
+}
+
 export async function currentMember(): Promise<Subscriber | null> {
   const token = cookies().get(MEMBER_COOKIE)?.value;
   const session = await verifyMemberSession(token, process.env.SESSION_SECRET);
@@ -53,7 +65,7 @@ export async function currentMember(): Promise<Subscriber | null> {
 }
 
 /** Store a one-time link when the email belongs to a subscriber, then send it. Never says whether the email matched. */
-export async function issueMagicLink(email: string): Promise<void> {
+export async function issueMagicLink(email: string, baseUrl?: string): Promise<void> {
   const rows = await listSubscribers();
   const subscriber = rows.find(item => item.email === email);
   if (!subscriber) return;
@@ -66,7 +78,7 @@ export async function issueMagicLink(email: string): Promise<void> {
       : item
   )), 'Issue member sign-in link');
   try {
-    const url = `${siteUrl()}/api/account/verify?token=${encodeURIComponent(token)}`;
+    const url = `${(baseUrl || signInBaseUrl(new Headers())).replace(/\/$/, '')}/api/account/verify?token=${encodeURIComponent(token)}`;
     await sendSignInLink(subscriber.email, url);
   } catch {
     console.error('[infire] sign-in email failed');

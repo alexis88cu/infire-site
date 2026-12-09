@@ -3,6 +3,36 @@ export function siteUrl(): string {
   return raw.replace(/\/$/, '');
 }
 
+/** Hosts that may receive a member sign-in link. Other hosts fall back to the public site URL. */
+export function isAllowedSignInHost(hostname: string): boolean {
+  const host = hostname.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
+  if (!host || host.includes('/') || host.includes('@') || host.includes(' ')) return false;
+  if (host === 'infireinc.com' || host === 'www.infireinc.com') return true;
+  const suffix = '.vercel.app';
+  if (!host.endsWith(suffix)) return false;
+  const name = host.slice(0, -suffix.length);
+  if (!name || name.includes('.')) return false;
+  return name === 'infire-site' || name.startsWith('infire-site-');
+}
+
+function firstHeaderValue(value: string | null | undefined): string {
+  return (value || '').split(',')[0].trim();
+}
+
+/** Public origin of the login request, limited to this site and its Vercel previews. */
+export function signInBaseUrl(headers: Headers, requestHost?: string | null): string {
+  const forwarded = firstHeaderValue(headers.get('x-forwarded-host'));
+  const hostHeader = firstHeaderValue(headers.get('host'));
+  const originHeader = firstHeaderValue(headers.get('origin'));
+  let originHost = '';
+  if (originHeader) {
+    try { originHost = new URL(originHeader).hostname; } catch { originHost = ''; }
+  }
+  const chosen = [forwarded, hostHeader, requestHost || '', originHost].find(candidate => isAllowedSignInHost(candidate));
+  if (!chosen) return siteUrl();
+  return `https://${chosen.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '')}`;
+}
+
 export const DEFAULT_NEWSLETTER_PRICE = '9.99';
 
 /** Yearly price of the paid newsletter, in dollars (display only; PayPal charges the plan's price). */

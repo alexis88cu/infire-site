@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS, monthKey, monthLabel, monthPool, pickQuiz, referenceLine, shuffledOptions, standardLabel } from '@/lib/training';
+import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS, citationLine, displayExplanation, monthKey, monthLabel, monthPool, pickQuiz, shuffledOptions, standardLabel } from '@/lib/training';
 import type { TrainingQuestion } from '@/lib/types';
 
 type Item = { q: TrainingQuestion; options: string[]; correctIndex: number };
@@ -143,8 +143,8 @@ export default function TrainingQuiz() {
               {done && (
                 <div data-testid="quiz-explanation" style={{ marginTop: '1rem', paddingTop: '0.9rem', borderTop: '1px solid var(--border)', fontSize: '0.9rem', lineHeight: 1.65, color: '#c9d1d9' }}>
                   <div><strong style={{ color: '#3fb950' }}>Correct answer:</strong> {LETTERS[it.correctIndex]}. {it.options[it.correctIndex]}</div>
-                  <div style={{ marginTop: '0.4rem' }}><strong style={{ color: 'var(--orange)' }}>Why:</strong> {it.q.explanation}</div>
-                  <div style={{ marginTop: '0.4rem', color: '#8a94a6', fontSize: '0.8rem' }}>Reference: {referenceLine(it.q)}</div>
+                  <div style={{ marginTop: '0.4rem' }}><strong style={{ color: 'var(--orange)' }}>Why:</strong> {displayExplanation(it.q.explanation)}</div>
+                  {citationLine(it.q) && <div style={{ marginTop: '0.4rem', color: '#8a94a6', fontSize: '0.8rem' }}>{citationLine(it.q)}</div>}
                 </div>
               )}
             </li>
