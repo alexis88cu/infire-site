@@ -63,9 +63,23 @@ export function standardLabel(q: { standard?: string; edition?: number | null })
   return edition ? `${name} (${edition} ed.)` : name;
 }
 
+/** `NFPA 13 (2025) §8.2.4.3.2`. Empty when the question has no section. */
+export function citationLine(q: { standard?: string; edition?: number | null; section?: string | null }): string {
+  const section = String(q.section ?? '').trim();
+  if (!section) return '';
+  const standard = String(q.standard ?? '').trim();
+  const edition = questionEdition(q);
+  const head = edition ? `NFPA ${standard} (${edition})` : `NFPA ${standard}`;
+  return `${head} §${section}`;
+}
+
+/** Drop a trailing "Reference: NFPA …" sentence so the citation line is not repeated. */
+export function displayExplanation(text: string): string {
+  return text.replace(/\s*Reference:\s*NFPA\b[\s\S]*$/i, '').trim();
+}
+
 export function referenceLine(q: Pick<TrainingQuestion, 'standard' | 'edition' | 'section'>): string {
-  const section = q.section?.trim();
-  return `${standardLabel(q)}${section ? `, ${section}` : ''}`;
+  return citationLine(q) || standardLabel(q);
 }
 
 export interface MonthPool {
