@@ -49,7 +49,7 @@ function HeroSplit({ img, alt, title, subtitle }: any) {
           width: '40px', height: '3px', background: 'var(--orange)',
           borderRadius: '2px', marginBottom: '1rem',
         }} />
-        <p style={{ color: '#adb5bd', fontSize: '0.9rem', lineHeight: 1.7 }}>{subtitle}</p>
+        <p style={{ color: '#3f3834', fontSize: '0.9rem', lineHeight: 1.7 }}>{subtitle}</p>
       </div>
       <div style={{ borderRadius: '10px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.4)' }}>
         <img src={img} alt={alt || title} style={{ width: '100%', height: '280px', objectFit: 'cover', display: 'block' }} />
@@ -116,7 +116,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   const inlineImgs = (a as { inlineImages?: Record<string, string> }).inlineImages || {};
 
   return (
-    <div style={{ maxWidth: '760px', margin: '0 auto', padding: '4rem 2rem' }}>
+    <div className="page-wrap page-wash article-page">
       <a href="/blog" className="back-link">← Back to Blog</a>
 
       {/* Meta row */}
@@ -137,7 +137,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* Subtitle (only if NOT split layout, which already shows it) */}
       {layout !== 'hero-split' && a.subtitle && (
-        <p style={{ color: '#adb5bd', fontSize: '1.05rem', marginBottom: '2rem', lineHeight: 1.5 }}>{a.subtitle}</p>
+        <p style={{ color: '#3f3834', fontSize: '1.05rem', marginBottom: '2rem', lineHeight: 1.5 }}>{a.subtitle}</p>
       )}
 
       {/* ── Layout: hero-full ── */}
@@ -154,7 +154,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* Hook */}
       {a.hook && (
-        <p style={{ fontSize: '1.05rem', color: '#c9d1d9', lineHeight: 1.8, marginBottom: '2rem', fontStyle: 'italic', borderLeft: '3px solid var(--orange)', paddingLeft: '1.25rem' }}>{a.hook}</p>
+        <p style={{ fontSize: '1.05rem', color: '#3f3834', lineHeight: 1.8, marginBottom: '2rem', fontStyle: 'italic', borderLeft: '3px solid var(--orange)', paddingLeft: '1.25rem' }}>{a.hook}</p>
       )}
 
       {/* ── Layout: hero-tall (floated image within body) ── */}
@@ -170,7 +170,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 
       {/* Takeaway */}
       {a.takeaway && (
-        <blockquote style={{ background: 'rgba(243,121,61,0.08)', border: '1px solid rgba(243,121,61,0.2)', borderLeft: '4px solid var(--orange)', borderRadius: '0 8px 8px 0', padding: '1.25rem 1.5rem', margin: '2.5rem 0', color: '#e6edf3', fontSize: '0.95rem', lineHeight: 1.7, fontStyle: 'italic' }}>{a.takeaway}</blockquote>
+        <blockquote style={{ background: 'rgba(243,121,61,0.08)', border: '1px solid rgba(243,121,61,0.2)', borderLeft: '4px solid var(--orange)', borderRadius: '0 8px 8px 0', padding: '1.25rem 1.5rem', margin: '2.5rem 0', color: '#1c1410', fontSize: '0.95rem', lineHeight: 1.7, fontStyle: 'italic' }}>{a.takeaway}</blockquote>
       )}
 
       {tags.length > 0 && (
@@ -208,15 +208,13 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       )}
 
       {/* Subscribe CTA */}
-      <div style={{ background: 'rgba(243,121,61,0.06)', border: '1px solid rgba(243,121,61,0.2)', borderRadius: '12px', padding: '2rem', textAlign: 'center', marginTop: '2rem' }}>
-        <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>🔔</div>
-        <h3 style={{ fontWeight: 800, marginBottom: '0.5rem', fontSize: '1rem' }}>Get the Weekly Fire Protection Briefing</h3>
-        <p style={{ color: 'var(--gray)', fontSize: '0.88rem', marginBottom: '1.25rem' }}>
+      <div className="cta-panel" style={{ width: '100%', marginTop: '2rem' }}>
+        <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }} aria-hidden="true">🔔</div>
+        <h3 style={{ fontWeight: 800, marginBottom: '0.5rem', fontSize: '1.35rem' }}>Get the Weekly Fire Protection Briefing</h3>
+        <p>
           New articles on NFPA code updates, system design, and field practice — every week, straight to your inbox.
         </p>
-        <a href="/subscribe" style={{ display: 'inline-block', background: 'var(--orange)', color: '#fff', padding: '0.7rem 1.75rem', borderRadius: '6px', fontWeight: 700, fontSize: '0.88rem', textDecoration: 'none' }}>
-          Subscribe to the newsletter →
-        </a>
+        <a href="/subscribe" className="btn-primary">Subscribe to the newsletter →</a>
       </div>
     </div>
   );

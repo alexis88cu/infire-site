@@ -10,7 +10,7 @@ function renderInline(text: string): ReactNode[] {
     if (match.index > last) nodes.push(text.slice(last, match.index));
     const token = match[0];
     if (token.startsWith('**')) {
-      nodes.push(<strong key={key++} style={{ color: '#e6edf3', fontWeight: 700 }}>{token.slice(2, -2)}</strong>);
+      nodes.push(<strong key={key++} style={{ color: '#1c1410', fontWeight: 700 }}>{token.slice(2, -2)}</strong>);
     } else if (token.startsWith('[')) {
       const link = token.match(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/);
       if (link) {
@@ -63,7 +63,7 @@ function renderBlock(block: string, index: number) {
   const list = lines.length > 0 && lines.every(line => /^[-*]\s+/.test(line) && !line.startsWith('**'));
   if (list) {
     return (
-      <ul key={index} style={{ color: '#adb5bd', lineHeight: 1.7, margin: '0 0 1.25rem', paddingLeft: '1.2rem' }}>
+      <ul key={index} style={{ color: '#3f3834', lineHeight: 1.7, margin: '0 0 1.25rem', paddingLeft: '1.2rem' }}>
         {lines.map((line, lineIndex) => (
           <li key={lineIndex} style={{ marginBottom: '0.45rem' }}>{renderInline(line.replace(/^[-*]\s+/, ''))}</li>
         ))}
@@ -74,16 +74,16 @@ function renderBlock(block: string, index: number) {
     const level = trimmed.match(/^#+/)?.[0].length || 2;
     const text = trimmed.replace(/^#{1,3}\s+/, '');
     const Tag = level <= 2 ? 'h2' : 'h3';
-    return <Tag key={index} style={{ fontSize: level <= 2 ? '1.1rem' : '0.95rem', fontWeight: 800, color: level <= 2 ? '#e6edf3' : 'var(--orange)', margin: '1.6rem 0 0.7rem' }}>{text}</Tag>;
+    return <Tag key={index} style={{ fontSize: level <= 2 ? '1.1rem' : '0.95rem', fontWeight: 800, color: level <= 2 ? '#1c1410' : 'var(--orange)', margin: '1.6rem 0 0.7rem' }}>{text}</Tag>;
   }
   if (/^\*\*[^*]+\*\*$/.test(trimmed) && trimmed.length < 140) {
-    return <h2 key={index} style={{ fontSize: '1.1rem', fontWeight: 800, color: '#e6edf3', marginTop: '2.25rem', marginBottom: '0.75rem' }}>{trimmed.slice(2, -2)}</h2>;
+    return <h2 key={index} style={{ fontSize: '1.1rem', fontWeight: 800, color: '#1c1410', marginTop: '2.25rem', marginBottom: '0.75rem' }}>{trimmed.slice(2, -2)}</h2>;
   }
   if (/^\*[^*]+\*$/.test(trimmed) && trimmed.length < 120) {
     return <h3 key={index} style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--orange)', marginTop: '1.75rem', marginBottom: '0.5rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>{trimmed.slice(1, -1)}</h3>;
   }
   return (
-    <p key={index} style={{ color: '#adb5bd', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
+    <p key={index} style={{ color: '#3f3834', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
       {renderInline(trimmed)}
     </p>
   );
