@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
+import SiteNav from '@/components/SiteNav';
 import './globals.css';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Infire Inc. | Fire Protection Engineers — Miami, FL',
@@ -10,23 +13,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body>
-        <nav className="site-nav">
-          <a href="/" className="nav-brand" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <img
-              src="/images/infire-logo.png"
-              alt="Infire"
-              style={{ height: '44px', width: 'auto', display: 'block' }}
-            />
-            <span className="nav-name" style={{ fontWeight: 900, fontSize: '1.15rem', letterSpacing: '0.08em', color: '#f3793d', textTransform: 'uppercase' }}>Infire</span>
-          </a>
-          <div className="nav-links">
-            <a href="/portfolio" className="nav-link">Portfolio</a>
-            <a href="/blog" className="nav-link">Blog</a>
-            <a href="/training" className="nav-link">Training</a>
-            <a href="/subscribe" className="nav-link">Subscribe</a>
-            <a href="/contact" className="nav-cta">Contact</a>
-          </div>
-        </nav>
+        <SiteNav />
         <main>{children}</main>
         <footer className="site-footer">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>

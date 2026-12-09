@@ -12,20 +12,17 @@ const INDUSTRIES = [
 ];
 
 type Step = 'form' | 'payment' | 'success';
-type Plan = 'free' | 'newsletter';
 
 const PRICE = parsePrice(process.env.NEXT_PUBLIC_NEWSLETTER_PRICE);
 const PRICE_COPY = priceTagline(PRICE);
 
 export default function SubscribePage() {
   const [step, setStep] = useState<Step>('form');
-  const [plan, setPlan] = useState<Plan>('newsletter');
   const [form, setForm] = useState({ name: '', industry: '', email: '' });
   const [paypalReady, setPaypalReady] = useState(false);
   const [paypalError, setPaypalError] = useState('');
   const [formError, setFormError] = useState('');
   const [warning, setWarning] = useState('');
-  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) =>
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }));
@@ -34,28 +31,7 @@ export default function SubscribePage() {
     e.preventDefault();
     if (!form.name || !form.industry || !form.email) return;
     setFormError('');
-    if (plan === 'free') {
-      setSubmitting(true);
-      try {
-        const res = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...form, plan: 'free' }),
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          setFormError(data.error || 'Could not save your signup.');
-          return;
-        }
-        setStep('success');
-      } catch {
-        setFormError('Could not save your signup.');
-      } finally {
-        setSubmitting(false);
-      }
-    } else {
-      setStep('payment');
-    }
+    setStep('payment');
   };
 
   useEffect(() => {
@@ -125,26 +101,13 @@ export default function SubscribePage() {
     <div style={{ maxWidth: '520px', margin: '0 auto', padding: '7rem 2rem', textAlign: 'center' }}>
       <div style={{ fontSize: '3.5rem', marginBottom: '1rem' }}>🔥</div>
       <h1 style={{ fontSize: '1.9rem', fontWeight: 900, marginBottom: '0.75rem' }}>You're in!</h1>
-      {plan === 'newsletter' ? (
-        <>
-          <p style={{ color: '#adb5bd', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
-            Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — your <strong style={{ color: 'var(--orange)' }}>Infire Weekly</strong> subscription is confirmed.
-          </p>
-          <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>.
-          </p>
-          {warning && <p style={{ color: '#f0c674', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{warning}</p>}
-        </>
-      ) : (
-        <>
-          <p style={{ color: '#adb5bd', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
-            Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — you're now part of the Infire community.
-          </p>
-          <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-            Browse all our articles at <strong style={{ color: '#adb5bd' }}>{form.email}</strong>. Upgrade to Weekly any time.
-          </p>
-        </>
-      )}
+      <p style={{ color: '#adb5bd', fontSize: '1rem', lineHeight: 1.75, marginBottom: '0.75rem' }}>
+        Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — your <strong style={{ color: 'var(--orange)' }}>Infire Weekly</strong> subscription is confirmed.
+      </p>
+      <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
+        Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>. Sign in at your account to open Training.
+      </p>
+      {warning && <p style={{ color: '#f0c674', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{warning}</p>}
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
         <a href="/blog" style={{ background: 'var(--orange)', color: '#fff', padding: '0.75rem 1.5rem', borderRadius: '8px', fontWeight: 700, textDecoration: 'none' }}>
           Read the Blog →
@@ -213,52 +176,26 @@ export default function SubscribePage() {
         </p>
       </div>
 
-      {/* Plan picker */}
-      <div className="plan-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem', maxWidth: '620px', margin: '0 auto 3rem' }}>
-        {/* Free */}
-        <button onClick={() => setPlan('free')}
-          style={{ background: plan === 'free' ? 'rgba(255,255,255,0.06)' : 'transparent', border: `2px solid ${plan === 'free' ? 'rgba(255,255,255,0.25)' : 'var(--border)'}`, borderRadius: '14px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit' }}>
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#7d8590', marginBottom: '0.5rem' }}>Community</div>
-          <div style={{ fontSize: '2rem', fontWeight: 900, color: '#e6edf3', lineHeight: 1, marginBottom: '0.3rem' }}>Free</div>
-          <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>No credit card needed</div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            {['Access to all blog articles', 'Part of the Infire community'].map(t => (
-              <li key={t} style={{ fontSize: '0.78rem', color: '#8a94a6', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-                <span style={{ color: '#636e7b', flexShrink: 0 }}>✓</span> {t}
-              </li>
-            ))}
-            <li style={{ fontSize: '0.78rem', color: '#484f58', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-              <span style={{ flexShrink: 0 }}>✗</span> Weekly email digest
+      <div style={{ maxWidth: '420px', margin: '0 auto 2rem', background: 'rgba(243,121,61,0.08)', border: '2px solid #f3793d', borderRadius: '14px', padding: '1.4rem 1.2rem' }}>
+        <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '0.5rem' }}>Weekly</div>
+        <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', marginBottom: '0.3rem' }}>
+          <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>${PRICE}</span>
+          <span style={{ fontSize: '0.85rem', color: '#adb5bd', paddingBottom: '4px' }}>/year</span>
+        </div>
+        <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>{PRICE_COPY.perMonth} · billed once a year</div>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+          {['Weekly email every Monday', 'Training quiz', 'Cancel anytime from your account'].map(t => (
+            <li key={t} style={{ fontSize: '0.78rem', color: '#adb5bd', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
+              <span style={{ color: '#f3793d', flexShrink: 0 }}>✓</span> {t}
             </li>
-          </ul>
-        </button>
-
-        {/* Newsletter */}
-        <button onClick={() => setPlan('newsletter')}
-          style={{ background: plan === 'newsletter' ? 'rgba(243,121,61,0.08)' : 'transparent', border: `2px solid ${plan === 'newsletter' ? '#f3793d' : 'var(--border)'}`, borderRadius: '14px', padding: '1.4rem 1.2rem', cursor: 'pointer', textAlign: 'left', transition: 'all .15s', fontFamily: 'inherit', position: 'relative' }}>
-          {plan === 'newsletter' && (
-            <div style={{ position: 'absolute', top: '-10px', right: '12px', background: '#f3793d', color: '#fff', fontSize: '0.65rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 10px', borderRadius: '100px' }}>Popular</div>
-          )}
-          <div style={{ fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'var(--orange)', marginBottom: '0.5rem' }}>Weekly</div>
-          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '4px', marginBottom: '0.3rem' }}>
-            <span style={{ fontSize: '2rem', fontWeight: 900, color: '#fff', lineHeight: 1 }}>${PRICE}</span>
-            <span style={{ fontSize: '0.85rem', color: '#adb5bd', paddingBottom: '4px' }}>/year</span>
-          </div>
-          <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>{PRICE_COPY.perMonth} · billed once a year</div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-            {['Access to all blog articles', 'Part of the Infire community', 'Weekly email every Monday'].map(t => (
-              <li key={t} style={{ fontSize: '0.78rem', color: '#adb5bd', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
-                <span style={{ color: '#f3793d', flexShrink: 0 }}>✓</span> {t}
-              </li>
-            ))}
-          </ul>
-        </button>
+          ))}
+        </ul>
       </div>
 
       {/* Form */}
       <div style={{ maxWidth: '420px', margin: '0 auto', background: 'var(--dark2)', border: '1px solid var(--border)', borderRadius: '16px', padding: '1.75rem' }}>
         <h2 style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '1.5rem' }}>
-          {plan === 'newsletter' ? `Subscribe — $${PRICE}/year` : 'Join for free'}
+          Subscribe — ${PRICE}/year
         </h2>
         <form onSubmit={handleFormSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div>
@@ -277,12 +214,12 @@ export default function SubscribePage() {
             <input type="email" name="email" value={form.email} onChange={handleChange} required placeholder="you@company.com" style={inp} />
           </div>
           {formError && <p style={{ color: '#f08080', fontSize: '0.85rem', margin: 0 }}>{formError}</p>}
-          <button type="submit" disabled={submitting}
-            style={{ background: plan === 'newsletter' ? 'var(--orange)' : 'rgba(255,255,255,0.08)', color: '#fff', border: plan === 'newsletter' ? 'none' : '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: submitting ? 'not-allowed' : 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit', opacity: submitting ? 0.7 : 1 }}>
-            {submitting ? 'Processing…' : plan === 'newsletter' ? 'Continue to Payment →' : 'Join for free →'}
+          <button type="submit"
+            style={{ background: 'var(--orange)', color: '#fff', border: 'none', borderRadius: '8px', padding: '1rem', fontWeight: 800, fontSize: '0.95rem', cursor: 'pointer', width: '100%', marginTop: '0.25rem', fontFamily: 'inherit' }}>
+            Continue to Payment →
           </button>
           <p style={{ color: 'var(--gray)', fontSize: '0.72rem', textAlign: 'center', margin: 0 }}>
-            {plan === 'newsletter' ? 'Secure payment via PayPal · Cancel anytime · No spam' : 'No payment needed · No spam · Upgrade anytime'}
+            Secure payment via PayPal · Cancel anytime from your account · No spam
           </p>
         </form>
       </div>

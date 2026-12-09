@@ -13,7 +13,7 @@ Set these in the Vercel project `infire-site` (Settings → Environment Variable
 | Name | Where to get it |
 | --- | --- |
 | `ADMIN_PASSWORD` | Choose a long password (12+ characters). This is the password itself, not a hash. The server hashes it before comparing. |
-| `SESSION_SECRET` | Run `openssl rand -base64 32` and paste the result. At least 16 characters. It signs the admin cookie and encrypts the subscriber list. Do not change it after subscribers exist, or the list cannot be read. Export the CSV from the admin first if you must rotate it. |
+| `SESSION_SECRET` | Run `openssl rand -base64 32` and paste the result. At least 16 characters. It signs the admin cookie, signs the member sign-in cookie (30 days, httpOnly), and encrypts the subscriber list. Do not change it after subscribers exist, or the list cannot be read and existing member sessions stop working. Export the CSV from the admin first if you must rotate it. No separate member secret is required. |
 
 ### Assistant
 
@@ -57,7 +57,13 @@ The paid newsletter costs **$9.99 per year** (one payment a year, 52 weekly issu
 
 A person is marked as a paid subscriber only after the server asks PayPal for that subscription and PayPal says `ACTIVE`, and the plan id matches. Cancellation, expiry, and suspension arrive through the webhook. The newsletter send checks PayPal again before emailing anyone who has a subscription id.
 
-Free signups are stored and can read the site (everyone can). They do not get the newsletter.
+The public subscribe page offers only the yearly plan. Older free records stay in the admin and are not emailed. Training and the weekly email require status `active` and a PayPal subscription id. Cancelling from `/account` calls PayPal and sets that status to `cancelled` immediately.
+
+### Member sign-in
+
+There is no member password. `/account/login` emails a one-time link with Resend, from `FROM_EMAIL`, only when the address matches a subscriber. The page always answers "If that email is subscribed, we sent a sign-in link." The link lasts 20 minutes, works once, and sets the `infire_member` cookie for 30 days. The cookie is httpOnly and, in production, secure. It is signed with `SESSION_SECRET`.
+
+`/account` shows the member's email, name, plan, status, start date, and the next PayPal billing date when PayPal returns one. An active member can cancel there. Sign-in attempts are rate-limited in each server instance (8 per IP and 4 per email every 15 minutes). The token stored in the subscriber file is a hash, not the link itself.
 
 ## Assistant API
 
@@ -255,11 +261,11 @@ curl -sS -X POST https://www.infireinc.com/api/assistant/training \
 
 ## Training quiz
 
-`/training` is free. Questions live in `src/lib/training-questions.json` (131 questions, 12 to 15 per standard). Manage them in `/admin` → Training (add, edit, delete, turn on or off, assign to months, preview a month's pool), or through the assistant API above. The month's pool is chosen from the calendar month, so it changes on the 1st. Only include a section number when you have checked it in the current edition.
+`/training` is for an active paid subscriber who is signed in. Everyone else sees a short paywall with Subscribe and Sign in. The quiz loads questions from `GET /api/training`, which checks that session. The assistant API `/api/assistant/training` is unchanged and still uses `ASSISTANT_API_TOKEN`. Questions live in `src/lib/training-questions.json`. Manage them in `/admin` → Training, or through the assistant API above. The month's pool is chosen from the calendar month, so it changes on the 1st. Only include a section number when you have checked it in the current edition.
 
 ## What Alexis does each week
 
 1. The assistant creates the post, usually as a draft with sources.
 2. Alexis opens `/admin` → Blog, reads it, and taps **Publicar** or **Enviar boletín**.
-3. **Enviar boletín** emails only active paid subscribers. Each email has an unsubscribe link. Free visitors are not emailed.
+3. **Enviar boletín** emails only subscribers whose status is `active` and who have a PayPal subscription id. Free, pending, cancelled, expired, suspended, and unsubscribed addresses get nothing. Each email has an unsubscribe link. Unsubscribing stops the email; cancelling the PayPal charge is done from `/account`.
 4. If Resend is not configured, the button shows the error. It does not say the email was sent.

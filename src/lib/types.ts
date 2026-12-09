@@ -75,6 +75,10 @@ export interface Subscriber {
   createdAt: string;
   updatedAt: string;
   welcomeEmailSentAt?: string;
+  /** SHA-256 of a one-time sign-in token. Never send this to the browser. */
+  loginTokenHash?: string;
+  loginTokenExpiresAt?: string;
+  lastLoginAt?: string;
 }
 
 export function isPublicProject(project: { publishStatus?: string; publishedOnSite?: boolean }): boolean {

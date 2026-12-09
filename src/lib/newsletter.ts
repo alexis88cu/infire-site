@@ -1,3 +1,4 @@
+import { createHash } from 'crypto';
 import { HttpError } from './errors';
 import { emailMissing } from './status';
 import { fetchSubscription, paypalClientId, paypalPlanId } from './paypal';
@@ -26,13 +27,15 @@ function assertEmailConfigured(): void {
   }
 }
 
-async function resend(path: string, body: unknown): Promise<void> {
+async function resend(path: string, body: unknown, idempotencyKey?: string): Promise<void> {
+  const headers: Record<string, string> = {
+    Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
+    'Content-Type': 'application/json',
+  };
+  if (idempotencyKey) headers['Idempotency-Key'] = idempotencyKey;
   const res = await fetch(`https://api.resend.com${path}`, {
     method: 'POST',
-    headers: {
-      Authorization: `Bearer ${process.env.RESEND_API_KEY}`,
-      'Content-Type': 'application/json',
-    },
+    headers,
     body: JSON.stringify(body),
   });
   if (!res.ok) {
@@ -134,6 +137,29 @@ export async function sendArticleNewsletter(slug: string): Promise<{ sent: numbe
   }
   await markNewsletterSent(slug);
   return { sent: recipients.length, message: `Boletín enviado a ${recipients.length} suscriptor${recipients.length === 1 ? '' : 'es'}.` };
+}
+
+export async function sendSignInLink(email: string, url: string): Promise<void> {
+  assertEmailConfigured();
+  const safeUrl = escapeHtml(url);
+  await resend('/emails', {
+    from: fromAddress(),
+    to: [email],
+    subject: 'Your Infire sign-in link',
+    html: `<!DOCTYPE html><html><body style="margin:0;background:#0d1117;font-family:sans-serif;">
+      <div style="max-width:600px;margin:0 auto;padding:32px 20px;color:#c9d1d9;">
+        <div style="font-weight:900;color:#f3793d;">INFIRE</div>
+        <h1 style="color:#e6edf3;">Sign in to your account</h1>
+        <p>Use this link to open your Infire account. It works once and expires in 20 minutes.</p>
+        <a href="${safeUrl}" style="display:inline-block;background:#f3793d;color:#fff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;">Sign in</a>
+        <p style="color:#8a94a6;font-size:12px;line-height:1.6;">If you did not ask for this, you can ignore the email. The link cannot be used twice.</p>
+        <p style="color:#8a94a6;font-size:12px;">Infire Inc. · infireinc.com</p>
+      </div></body></html>`,
+  }, `signin/${createHashId(url)}`);
+}
+
+function createHashId(value: string): string {
+  return createHash('sha256').update(value).digest('hex').slice(0, 40);
 }
 
 export async function sendWelcome(subscriber: Subscriber): Promise<boolean> {

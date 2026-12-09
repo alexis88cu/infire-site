@@ -62,6 +62,60 @@ export function assertSubscriptionId(id: string): void {
   }
 }
 
+export type PaypalBilling = {
+  status: string;
+  startTime?: string;
+  nextBillingTime?: string;
+};
+
+/** Read billing dates for the account page. Returns null when PayPal cannot be reached. */
+export async function fetchSubscriptionBilling(subscriptionId: string): Promise<PaypalBilling | null> {
+  try {
+    assertSubscriptionId(subscriptionId);
+    const token = await accessToken();
+    const res = await fetch(`${paypalBase()}/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}`, {
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      cache: 'no-store',
+    });
+    if (!res.ok) return null;
+    const data = await res.json();
+    const next = data.billing_info?.next_billing_time;
+    return {
+      status: String(data.status || ''),
+      startTime: typeof data.start_time === 'string' ? data.start_time : undefined,
+      nextBillingTime: typeof next === 'string' ? next : undefined,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * POST /v1/billing/subscriptions/{id}/cancel.
+ * `already_cancelled` means PayPal says it is no longer active, so the local record should be closed too.
+ */
+export async function cancelSubscription(
+  subscriptionId: string,
+  reason = 'Cancelled by the subscriber on infireinc.com',
+  fetcher: typeof fetch = fetch,
+): Promise<'cancelled' | 'already_cancelled'> {
+  assertSubscriptionId(subscriptionId);
+  const token = await accessToken();
+  const res = await fetcher(`${paypalBase()}/v1/billing/subscriptions/${encodeURIComponent(subscriptionId)}/cancel`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ reason: reason.slice(0, 127) }),
+    cache: 'no-store',
+  });
+  if (res.status === 204 || res.status === 200) return 'cancelled';
+  const detail = await res.text();
+  if (res.status === 422 && /CANCEL|STATUS/i.test(detail)) return 'already_cancelled';
+  throw new HttpError(502, 'PayPal could not cancel the subscription. Nothing was changed, and your access is unchanged.');
+}
+
 export async function fetchSubscription(subscriptionId: string): Promise<PaypalSubscription> {
   assertSubscriptionId(subscriptionId);
   const token = await accessToken();
