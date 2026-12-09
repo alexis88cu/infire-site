@@ -1,9 +1,9 @@
 import { createHash, randomBytes, timingSafeEqual } from 'crypto';
 import { cookies } from 'next/headers';
-import { hasMemberAccess, listSubscribers, updateSubscribers } from './content-store';
+import { hasMemberAccess, listSubscribers, newSubscriber, updateSubscribers } from './content-store';
 import { sendSignInLink } from './newsletter';
 import { ADMIN_COOKIE, MEMBER_COOKIE, verifyMemberSession, verifySession } from './session';
-import { signInBaseUrl } from './site';
+import { canonicalSignInHost, isAllowlistedEmail, safeNextPath, signInBaseUrl } from './site';
 import type { Subscriber } from './types';
 
 export const SIGN_IN_MESSAGE = 'If that email is subscribed, we sent a sign-in link.';
@@ -65,21 +65,32 @@ export async function currentMember(): Promise<Subscriber | null> {
 }
 
 /** Store a one-time link when the email belongs to a subscriber, then send it. Never says whether the email matched. */
-export async function issueMagicLink(email: string, baseUrl?: string): Promise<void> {
+export async function issueMagicLink(email: string, baseUrl?: string, nextPath?: string): Promise<void> {
   const rows = await listSubscribers();
-  const subscriber = rows.find(item => item.email === email);
-  if (!subscriber) return;
+  const existing = rows.find(item => item.email === email);
+  if (!existing && !isAllowlistedEmail(email)) return;
   const token = randomBytes(32).toString('base64url');
   const hash = tokenHash(token);
   const expiresAt = new Date(Date.now() + LINK_TTL_MS).toISOString();
-  await updateSubscribers(current => current.map(item => (
-    item.id === subscriber.id
-      ? { ...item, loginTokenHash: hash, loginTokenExpiresAt: expiresAt, updatedAt: new Date().toISOString() }
-      : item
-  )), 'Issue member sign-in link');
+  const stamp = new Date().toISOString();
+  await updateSubscribers(current => {
+    const row = current.find(item => item.email === email);
+    if (row) {
+      return current.map(item => item.id === row.id
+        ? { ...item, loginTokenHash: hash, loginTokenExpiresAt: expiresAt, updatedAt: stamp }
+        : item);
+    }
+    if (!isAllowlistedEmail(email)) return current;
+    const created = newSubscriber({ email, name: email, status: 'active' });
+    created.loginTokenHash = hash;
+    created.loginTokenExpiresAt = expiresAt;
+    return [created, ...current];
+  }, 'Issue member sign-in link');
   try {
-    const url = `${(baseUrl || signInBaseUrl(new Headers())).replace(/\/$/, '')}/api/account/verify?token=${encodeURIComponent(token)}`;
-    await sendSignInLink(subscriber.email, url);
+    const base = (baseUrl || signInBaseUrl(new Headers())).replace(/\/$/, '');
+    const next = encodeURIComponent(safeNextPath(nextPath));
+    const url = `${base}/api/account/verify?token=${encodeURIComponent(token)}&next=${next}`;
+    await sendSignInLink(email, url);
   } catch {
     console.error('[infire] sign-in email failed');
   }

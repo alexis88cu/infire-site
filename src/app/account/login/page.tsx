@@ -2,7 +2,7 @@
 
 import { Suspense, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { newsletterPrice } from '@/lib/site';
+import { newsletterPrice, safeNextPath } from '@/lib/site';
 
 function LoginForm() {
   const params = useSearchParams();
@@ -19,7 +19,7 @@ function LoginForm() {
       const res = await fetch('/api/account/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, next: safeNextPath(params.get('next')) }),
       });
       const data = await res.json().catch(() => ({}));
       setMessage(data.message || 'If that email is subscribed, we sent a sign-in link.');

@@ -29,8 +29,45 @@ export function signInBaseUrl(headers: Headers, requestHost?: string | null): st
     try { originHost = new URL(originHeader).hostname; } catch { originHost = ''; }
   }
   const chosen = [forwarded, hostHeader, requestHost || '', originHost].find(candidate => isAllowedSignInHost(candidate));
-  if (!chosen) return siteUrl();
-  return `https://${chosen.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '')}`;
+  if (!chosen) return canonicalPublicOrigin(siteUrl());
+  return `https://${canonicalSignInHost(chosen)}`;
+}
+
+/** Apex always becomes www so the sign-in cookie is set on the host people actually stay on. */
+export function canonicalSignInHost(hostname: string): string {
+  const host = hostname.trim().toLowerCase().replace(/:\d+$/, '').replace(/\.$/, '');
+  return host === 'infireinc.com' ? 'www.infireinc.com' : host;
+}
+
+export function canonicalPublicOrigin(url: string): string {
+  try {
+    const parsed = new URL(url);
+    parsed.hostname = canonicalSignInHost(parsed.hostname);
+    parsed.protocol = 'https:';
+    return parsed.origin;
+  } catch {
+    return 'https://www.infireinc.com';
+  }
+}
+
+/** Only same-site paths. Anything else goes to Training. */
+export function safeNextPath(value: unknown): string {
+  const path = String(value || '').trim();
+  if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\') || path.includes('://')) return '/training';
+  return path;
+}
+
+export function memberAllowlist(): Set<string> {
+  return new Set(
+    (process.env.MEMBER_ALLOWLIST || '')
+      .split(',')
+      .map(email => email.trim().toLowerCase())
+      .filter(Boolean),
+  );
+}
+
+export function isAllowlistedEmail(email: string): boolean {
+  return memberAllowlist().has(email.trim().toLowerCase());
 }
 
 export const DEFAULT_NEWSLETTER_PRICE = '9.99';

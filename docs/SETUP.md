@@ -36,7 +36,8 @@ Set these in the Vercel project `infire-site` (Settings → Environment Variable
 | `RESEND_API_KEY` | https://resend.com/api-keys → Create API key. |
 | `FROM_EMAIL` | An address on a domain you verify in Resend, for example `newsletter@infireinc.com`. |
 | `ADMIN_EMAIL` | Optional. Where a copy of new paid signups is sent, for example `info@infireinc.com`. |
-| `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to `https://infireinc.com`. |
+| `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to `https://infireinc.com`. Sign-in links for this domain are rewritten to `https://www.infireinc.com`. |
+| `MEMBER_ALLOWLIST` | Optional. Comma-separated emails, compared case-insensitively. These people can open Training and receive the weekly email without a PayPal subscription, unless their status is `unsubscribed`. If they are not in the subscriber list yet, the first sign-in creates an active record with no PayPal id. Do not put the addresses in the repository. |
 
 Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and DKIM) in Cloudflare for `infireinc.com`. Wait until Resend says the domain is verified. Until `RESEND_API_KEY` and `FROM_EMAIL` are both set, the admin newsletter button returns an error and does not pretend the email went out.
 
@@ -57,11 +58,11 @@ The paid newsletter costs **$9.99 per year** (one payment a year, 52 weekly issu
 
 A person is marked as a paid subscriber only after the server asks PayPal for that subscription and PayPal says `ACTIVE`, and the plan id matches. Cancellation, expiry, and suspension arrive through the webhook. The newsletter send checks PayPal again before emailing anyone who has a subscription id.
 
-The public subscribe page offers only the yearly plan. Older free records stay in the admin and are not emailed. Training and the weekly email require status `active` and a PayPal subscription id. Cancelling from `/account` calls PayPal and sets that status to `cancelled` immediately.
+The public subscribe page offers only the yearly plan. Older free records stay in the admin and are not emailed. Training and the weekly email require status `active` and a PayPal subscription id, unless the email is in `MEMBER_ALLOWLIST` and the status is not `unsubscribed`. Cancelling from `/account` calls PayPal and sets that status to `cancelled` immediately.
 
 ### Member sign-in
 
-There is no member password. `/account/login` emails a one-time link with Resend, from `FROM_EMAIL`, only when the address matches a subscriber. The page always answers "If that email is subscribed, we sent a sign-in link." The link lasts 20 minutes, works once, and sets the `infire_member` cookie for 30 days. The cookie is httpOnly and, in production, secure. It is signed with `SESSION_SECRET`. The link uses the host the person signed in from when that host is `infireinc.com`, `www.infireinc.com`, or an `infire-site` Vercel preview (`*.vercel.app`). Any other host falls back to `NEXT_PUBLIC_SITE_URL`.
+There is no member password. `/account/login` emails a one-time link with Resend, from `FROM_EMAIL`, only when the address matches a subscriber or `MEMBER_ALLOWLIST`. The page always answers "If that email is subscribed, we sent a sign-in link." The link lasts 20 minutes, works once, and sets the `infire_member` cookie for 30 days. The cookie is httpOnly and, in production, secure. It is signed with `SESSION_SECRET`. The link uses the host the person signed in from when that host is `www.infireinc.com` or an `infire-site` Vercel preview. A request on `infireinc.com` is sent to `https://www.infireinc.com` before the cookie is set, and the cookie domain is `.infireinc.com`, so the session survives the apex-to-www redirect. Any other host falls back to `https://www.infireinc.com`. After the link is used, the browser opens `/training`, or the same-site path passed as `next`.
 
 An admin who is signed in at `/admin` can open `/training` on that same host, including a preview, without a paid subscription. Everyone else still needs an active paid membership.
 

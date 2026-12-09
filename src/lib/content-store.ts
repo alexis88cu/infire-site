@@ -5,6 +5,7 @@ import { decodeImageBase64, downloadImage } from './images';
 import { decryptJson, encryptJson } from './secrets';
 import { isSlug, slugify, uniqueSlug } from './slug';
 import type { Article, Project, PublishStatus, SourceRef, Subscriber, SubscriberStatus, TrainingQuestion } from './types';
+import { isAllowlistedEmail } from './site';
 import { MONTH_RE, cleanQuestionInput } from './training';
 import type { ImportedProject } from './spreadsheet';
 
@@ -13,8 +14,10 @@ const BLOG_PATH = 'src/lib/blog.json';
 const SUBSCRIBERS_PATH = 'src/lib/subscribers.json';
 const TRAINING_PATH = 'src/lib/training-questions.json';
 
-/** Weekly email and Training. Paying subscribers are active only after PayPal says so, and they keep a subscription id. */
-export function hasMemberAccess(subscriber: Pick<Subscriber, 'status' | 'paypalSubscriptionId'>): boolean {
+/** Weekly email and Training. Paid subscribers need an active PayPal subscription. An allowlisted email has access without one, unless they unsubscribed. */
+export function hasMemberAccess(subscriber: Pick<Subscriber, 'status' | 'paypalSubscriptionId' | 'email'>): boolean {
+  if (subscriber.status === 'unsubscribed') return false;
+  if (subscriber.email && isAllowlistedEmail(subscriber.email)) return true;
   return subscriber.status === 'active' && Boolean(subscriber.paypalSubscriptionId);
 }
 

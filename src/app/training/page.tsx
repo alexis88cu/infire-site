@@ -21,7 +21,7 @@ function Paywall({ signedIn }: { signedIn: boolean }) {
       </p>
       <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
         <a href="/subscribe" className="btn-primary">Subscribe</a>
-        <a href={signedIn ? '/account' : '/account/login'} className="btn-ghost">Sign in</a>
+        <a href={signedIn ? '/account' : '/account/login?next=/training'} className="btn-ghost">Sign in</a>
       </div>
     </div>
   );
