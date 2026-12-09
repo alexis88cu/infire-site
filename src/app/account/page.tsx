@@ -45,7 +45,7 @@ export default async function AccountPage({ searchParams }: { searchParams: { ca
             : 'Your subscription is cancelled. You will not be charged again, and access to Training and the weekly email has ended.'}
         </p>
       )}
-      <dl style={{ display: 'grid', gridTemplateColumns: '9rem 1fr', gap: '0.55rem 1rem', margin: 0 }}>
+      <dl className="account-facts" style={{ display: 'grid', gridTemplateColumns: '9rem 1fr', gap: '0.55rem 1rem', margin: 0 }}>
         <dt style={{ color: '#8a94a6' }}>Email</dt>
         <dd style={{ margin: 0 }}>{member.email}</dd>
         {member.name && member.name !== member.email && (

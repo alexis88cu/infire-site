@@ -40,11 +40,11 @@ export default function HomePage() {
       </section>
 
       <section style={{padding:'6rem 2rem',maxWidth:'1200px',margin:'0 auto'}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginBottom:'3rem'}}>
+        <div className="section-head">
           <div><p className="section-label">Featured Work</p><h2 className="section-title">Notable Projects</h2></div>
           <a href="/portfolio" style={{color:'var(--orange)',fontSize:'0.9rem',fontWeight:600}}>View all {m.totalProjects} projects →</a>
         </div>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(340px, 1fr))',gap:'1.5rem'}}>
+        <div className="card-grid">
           {featured.map(p=>(
             <a key={p.slug} href={`/portfolio/${p.slug}`} className="card">
               <div style={{height:'220px',position:'relative',overflow:'hidden',background:'#111827'}}>
@@ -98,11 +98,11 @@ export default function HomePage() {
       </section>
 
       <section style={{padding:'6rem 2rem',maxWidth:'1200px',margin:'0 auto'}}>
-        <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',marginBottom:'3rem'}}>
+        <div className="section-head">
           <div><p className="section-label">From the Field</p><h2 className="section-title">Latest on the Blog</h2></div>
           <a href="/blog" style={{color:'var(--orange)',fontSize:'0.9rem',fontWeight:600}}>All articles →</a>
         </div>
-        <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill, minmax(340px, 1fr))',gap:'1.5rem'}}>
+        <div className="card-grid">
           {articles.map(a=>(
             <a key={a.slug} href={`/blog/${a.slug}`} className="card-flat">
               <span className="badge badge-orange">{a.category}</span>

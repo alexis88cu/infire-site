@@ -36,6 +36,7 @@ export default function ProjectGallery({ images, projectName }: Props) {
         <img
           src={mainImg}
           alt={projectName}
+          className="project-hero"
           style={{ width: '100%', height: '400px', objectFit: 'cover', display: 'block' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(13,17,23,0.45) 0%, transparent 55%)' }} />

@@ -137,7 +137,7 @@ export default function BlogIndex({ articles }: { articles: BlogCard[] }) {
           className="card-featured"
         >
           {featured.featuredImage && (
-            <div style={{ height: '300px', overflow: 'hidden' }}>
+            <div className="card-featured-media" style={{ height: '300px', overflow: 'hidden' }}>
               <img src={featured.featuredImage} alt={featured.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
           )}
@@ -169,11 +169,11 @@ export default function BlogIndex({ articles }: { articles: BlogCard[] }) {
                 <a
                   key={a.slug}
                   href={`/blog/${a.slug}`}
-                  className="card-flat"
+                  className="card-flat blog-card"
                   style={{ display: 'flex', flexDirection: imgSide === 'right' ? 'row' : 'row-reverse', gap: '1.25rem', alignItems: 'stretch', minHeight: '160px', padding: '0', overflow: 'hidden' }}
                 >
                   {a.featuredImage && (
-                    <div style={{ flexShrink: 0, width: '200px', borderRadius: imgSide === 'right' ? '0 8px 8px 0' : '8px 0 0 8px', overflow: 'hidden' }}>
+                    <div className="blog-card-media" style={{ flexShrink: 0, width: '200px', borderRadius: imgSide === 'right' ? '0 8px 8px 0' : '8px 0 0 8px', overflow: 'hidden' }}>
                       <img src={a.featuredImage} alt={a.title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                     </div>
                   )}

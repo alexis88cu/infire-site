@@ -17,7 +17,7 @@ export default function ContactPage() {
         </p>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3rem' }}>
+      <div className="two-col" style={{ gap: '3rem' }}>
         {/* Contact Info */}
         <div>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.5rem' }}>Our Info</h2>

@@ -31,8 +31,8 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
       </div>
 
       {/* Filters */}
-      <div style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+      <div className="portfolio-toolbar" style={{ display: 'flex', gap: '1rem', marginBottom: '2rem', flexWrap: 'wrap', alignItems: 'center' }}>
+        <div className="sector-row" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
           {SECTORS.map(s => (
             <button key={s} onClick={() => setFilter(s)} style={{
               padding: '7px 16px', borderRadius: '100px', fontSize: '0.85rem', fontWeight: 600,
@@ -48,10 +48,11 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
           placeholder="Search projects or cities..."
           value={search}
           onChange={e => setSearch(e.target.value)}
+          className="portfolio-search"
           style={{
             background: 'var(--dark2)', border: '1px solid var(--border)',
             borderRadius: '8px', padding: '8px 14px', color: '#fff',
-            fontSize: '0.85rem', width: '240px', outline: 'none',
+            fontSize: '0.85rem', width: 'min(100%, 240px)', maxWidth: '100%', outline: 'none',
           }}
         />
         <span style={{ color: 'var(--gray)', fontSize: '0.85rem', marginLeft: 'auto' }}>
@@ -60,7 +61,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
       </div>
 
       {/* Grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.25rem' }}>
+      <div className="card-grid">
         {filtered.map(p => <ProjectCard key={p.slug} project={p} />)}
       </div>
     </div>
