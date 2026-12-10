@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { adminFetch, isAuthError } from './api';
 
-type Check = { configured: boolean; missing: string[]; mode?: string; repo?: string; branch?: string };
+type Check = { configured: boolean; missing: string[]; optional?: string[]; mode?: string; repo?: string; branch?: string };
 
 export default function StatusPanel({ onAuthError }: { onAuthError: () => void }) {
   const [status, setStatus] = useState<Record<string, Check> | null>(null);
@@ -22,7 +22,7 @@ export default function StatusPanel({ onAuthError }: { onAuthError: () => void }
   if (!status) return <p className="admin-note">Cargando…</p>;
 
   const cards = [
-    ['Correo (Resend)', status.email, 'Sin esto el botón de boletín falla. No marca el envío como hecho.'],
+    ['Correo (Resend)', status.email, 'Sin esto el botón de boletín falla. No marca el envío como hecho. REPLY_TO_EMAIL es opcional: si falta o no es válido, Reply-To es infire.inc.news@gmail.com. El valor no se muestra.'],
     ['PayPal', status.paypal, status.paypal?.mode === 'sandbox' ? 'Modo sandbox.' : 'Modo live.'],
     ['GitHub', status.github, status.github?.repo ? `${status.github.repo} · ${status.github.branch}` : ''],
     ['Token del asistente', status.assistant, 'Lo usa la API externa para proyectos y artículos.'],
@@ -40,6 +40,7 @@ export default function StatusPanel({ onAuthError }: { onAuthError: () => void }
             </span>
           </div>
           <p className="admin-note" style={{ marginTop: '0.45rem' }}>{note}</p>
+          {!!check?.optional?.length && <p className="admin-note">Opcional: {check.optional.join(', ')}</p>}
           {!check?.configured && <p className="admin-note">Falta: {(check?.missing || []).join(', ')}</p>}
         </div>
       ))}

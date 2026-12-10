@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import SiteNav from '@/components/SiteNav';
+import { customerServiceEmail } from '@/lib/site';
 import './globals.css';
 
 export const dynamic = 'force-dynamic';
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
           <p><strong>Infire Inc.</strong> — Fire Protection Engineering</p>
           <p>Miami, FL · infireinc.com · Licensed &amp; Insured</p>
+          <p>Customer service · <a href={`mailto:${customerServiceEmail}`}>{customerServiceEmail}</a></p>
           <p className="footer-copy">© {new Date().getFullYear()} Infire Inc. All rights reserved.</p>
         </footer>
       </body>
