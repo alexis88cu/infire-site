@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { parsePrice, priceTagline } from '@/lib/site';
+import { parsePrice, priceTagline, techLevelPrepBenefit } from '@/lib/site';
 
 declare global { interface Window { paypal: any; } }
 
@@ -105,7 +105,7 @@ export default function SubscribePage() {
         Welcome, <strong style={{ color: '#e6edf3' }}>{form.name}</strong> — your <strong style={{ color: 'var(--orange)' }}>Infire Weekly</strong> subscription is confirmed.
       </p>
       <p style={{ color: '#8a94a6', fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '2rem' }}>
-        Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>. Sign in at your account to open Training.
+        Every week you'll get 5 minutes of the latest in Life Safety and Fire Protection — straight to <strong style={{ color: '#adb5bd' }}>{form.email}</strong>. Sign in at your account to open Training. Membership includes {techLevelPrepBenefit}.
       </p>
       {warning && <p style={{ color: '#f0c674', fontSize: '0.88rem', lineHeight: 1.6, marginBottom: '1.5rem' }}>{warning}</p>}
       <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -132,7 +132,7 @@ export default function SubscribePage() {
           <span style={{ color: '#e6edf3', fontWeight: 700 }}>Infire Weekly — Annual Access</span>
           <span style={{ color: 'var(--orange)', fontWeight: 900, fontSize: '1.2rem' }}>${PRICE}</span>
         </div>
-        <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · {PRICE_COPY.perIssue} · Renews yearly</div>
+        <div style={{ color: 'var(--gray)', fontSize: '0.82rem', marginBottom: '0.75rem' }}>52 issues per year · {PRICE_COPY.perIssue} · Renews yearly · {techLevelPrepBenefit}</div>
         <div style={{ height: '1px', background: 'var(--border)', margin: '0.75rem 0' }} />
         <div style={{ fontSize: '0.8rem', color: '#8a94a6' }}>
           Subscriber: <strong style={{ color: '#e6edf3' }}>{form.name}</strong> · {form.email}
@@ -184,7 +184,7 @@ export default function SubscribePage() {
         </div>
         <div style={{ fontSize: '0.78rem', color: '#636e7b', marginBottom: '1rem' }}>{PRICE_COPY.perMonth} · billed once a year</div>
         <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-          {['Weekly email every Monday', 'Training quiz', 'Cancel anytime from your account'].map(t => (
+          {['Weekly email every Monday', 'Training quiz', techLevelPrepBenefit, 'Cancel anytime from your account'].map(t => (
             <li key={t} style={{ fontSize: '0.78rem', color: '#adb5bd', display: 'flex', gap: '6px', alignItems: 'flex-start' }}>
               <span style={{ color: '#f3793d', flexShrink: 0 }}>✓</span> {t}
             </li>

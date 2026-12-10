@@ -3,6 +3,7 @@ import TrainingQuiz from '@/components/TrainingQuiz';
 import { canViewTraining, currentMember } from '@/lib/member';
 import { NFPA_STANDARDS, NFPA_VERIFIED_ON, nfpaUrl } from '@/lib/nfpa';
 import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS } from '@/lib/training';
+import { techLevelPrepBenefit } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,7 +18,7 @@ function Paywall({ signedIn }: { signedIn: boolean }) {
       <p className="section-label">Members</p>
       <h1 style={{ fontSize: '2.3rem', fontWeight: 900, margin: '0.5rem 0 0.8rem' }}>Training</h1>
       <p style={{ color: '#adb5bd', fontSize: '1.05rem', lineHeight: 1.7, marginBottom: '1.4rem' }}>
-        The monthly NFPA quiz is for active subscribers. Subscribe for $9.99/year, or sign in if you already have a subscription.
+        The monthly NFPA quiz is for active subscribers. Membership includes {techLevelPrepBenefit}. Subscribe for $9.99/year, or sign in if you already have a subscription.
       </p>
       <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
         <a href="/subscribe" className="btn-primary">Subscribe</a>
