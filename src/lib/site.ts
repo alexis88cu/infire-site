@@ -72,6 +72,9 @@ export function isAllowlistedEmail(email: string): boolean {
 
 export const DEFAULT_NEWSLETTER_PRICE = '9.99';
 
+/** Customer service address. Shown on the site and used as Reply-To when REPLY_TO_EMAIL is unset or invalid. */
+export const customerServiceEmail = 'infire.inc.news@gmail.com';
+
 /** Yearly price of the paid newsletter, in dollars (display only; PayPal charges the plan's price). */
 export function newsletterPrice(): string {
   return parsePrice(process.env.NEXT_PUBLIC_NEWSLETTER_PRICE);

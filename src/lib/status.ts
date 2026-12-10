@@ -15,7 +15,11 @@ export function integrationStatus() {
     admin.push('SESSION_SECRET (mínimo 16 caracteres)');
   }
   return {
-    email: { configured: emailMissing.length === 0, missing: emailMissing },
+    email: {
+      configured: emailMissing.length === 0,
+      missing: emailMissing,
+      optional: ['REPLY_TO_EMAIL'],
+    },
     paypal: {
       configured: paypal.length === 0,
       missing: paypal,

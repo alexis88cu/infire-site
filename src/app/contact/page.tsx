@@ -1,9 +1,18 @@
 import type { Metadata } from 'next';
+import { customerServiceEmail } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact | Infire Inc. Fire Protection Engineering',
   description: 'Get in touch with Infire Inc. for fire protection engineering, design, and inspection services in Miami and South Florida.',
 };
+
+const contactInfo: { icon: string; label: string; value: string; href?: string }[] = [
+  { icon: '📍', label: 'Location', value: 'Miami, Florida' },
+  { icon: '✉️', label: 'Customer Service', value: customerServiceEmail, href: `mailto:${customerServiceEmail}` },
+  { icon: '🌐', label: 'Website', value: 'infireinc.com' },
+  { icon: '📋', label: 'License', value: 'Licensed & Insured, State of FL' },
+  { icon: '⏱️', label: 'Response Time', value: 'Within 24 hours' },
+];
 
 export default function ContactPage() {
   return (
@@ -21,12 +30,7 @@ export default function ContactPage() {
         {/* Contact Info */}
         <div>
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.5rem' }}>Our Info</h2>
-          {[
-            { icon: '📍', label: 'Location', value: 'Miami, Florida' },
-            { icon: '🌐', label: 'Website', value: 'infireinc.com' },
-            { icon: '📋', label: 'License', value: 'Licensed & Insured, State of FL' },
-            { icon: '⏱️', label: 'Response Time', value: 'Within 24 hours' },
-          ].map(item => (
+          {contactInfo.map(item => (
             <div key={item.label} style={{
               display: 'flex', gap: '0.75rem', alignItems: 'flex-start',
               marginBottom: '1.25rem', padding: '1rem',
@@ -35,7 +39,9 @@ export default function ContactPage() {
               <span style={{ fontSize: '1.2rem' }}>{item.icon}</span>
               <div>
                 <div style={{ color: 'var(--gray)', fontSize: '0.75rem', marginBottom: '0.2rem' }}>{item.label}</div>
-                <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>{item.value}</div>
+                <div style={{ fontWeight: 600, fontSize: '0.9rem' }}>
+                  {item.href ? <a href={item.href}>{item.value}</a> : item.value}
+                </div>
               </div>
             </div>
           ))}

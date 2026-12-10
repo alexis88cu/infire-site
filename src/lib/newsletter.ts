@@ -2,7 +2,7 @@ import { createHash } from 'crypto';
 import { HttpError } from './errors';
 import { emailMissing } from './status';
 import { fetchSubscription, paypalClientId, paypalPlanId } from './paypal';
-import { escapeHtml, siteUrl } from './site';
+import { customerServiceEmail, escapeHtml, siteUrl } from './site';
 import {
   getStoredArticle,
   listSubscribers,
@@ -12,12 +12,23 @@ import {
 } from './content-store';
 import type { Article, Subscriber, SubscriberStatus } from './types';
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isEmail(value: string): boolean {
+  return emailPattern.test(value);
+}
+
 function fromAddress(): string {
   const from = (process.env.FROM_EMAIL || '').trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(from)) {
+  if (!isEmail(from)) {
     throw new HttpError(503, 'FROM_EMAIL no es un correo válido.');
   }
   return `Infire Inc. <${from}>`;
+}
+
+function replyToAddress(): string {
+  const configured = (process.env.REPLY_TO_EMAIL || '').trim();
+  return isEmail(configured) ? configured : customerServiceEmail;
 }
 
 function assertEmailConfigured(): void {
@@ -64,6 +75,7 @@ function newsletterHtml(article: Article, token: string): string {
     ${sources ? `<h2 style="color:#e6edf3;font-size:16px;margin-top:28px;">Fuentes</h2><ul style="padding-left:18px;">${sources}</ul>` : ''}
     <p style="color:#8a94a6;font-size:12px;line-height:1.6;margin-top:32px;">
       Infire Inc. · <a href="${siteUrl()}" style="color:#f3793d;">infireinc.com</a><br>
+      Questions? Reply to this email or write to <a href="mailto:${escapeHtml(customerServiceEmail)}" style="color:#8a94a6;">${escapeHtml(customerServiceEmail)}</a>.<br>
       <a href="${unsubscribeUrl(token)}" style="color:#8a94a6;">Unsubscribe</a>
     </p>
   </div></body></html>`;
@@ -125,6 +137,7 @@ export async function sendArticleNewsletter(slug: string): Promise<{ sent: numbe
   const messages = recipients.map(subscriber => ({
     from: fromAddress(),
     to: [subscriber.email],
+    reply_to: replyToAddress(),
     subject: `${article.title} | Infire Weekly`,
     html: newsletterHtml(article, subscriber.unsubscribeToken),
     headers: {
@@ -145,6 +158,7 @@ export async function sendSignInLink(email: string, url: string): Promise<void> 
   await resend('/emails', {
     from: fromAddress(),
     to: [email],
+    reply_to: replyToAddress(),
     subject: 'Your Infire sign-in link',
     html: `<!DOCTYPE html><html><body style="margin:0;background:#0d1117;font-family:sans-serif;">
       <div style="max-width:600px;margin:0 auto;padding:32px 20px;color:#c9d1d9;">
@@ -168,6 +182,7 @@ export async function sendWelcome(subscriber: Subscriber): Promise<boolean> {
   await resend('/emails', {
     from: fromAddress(),
     to: [subscriber.email],
+    reply_to: replyToAddress(),
     subject: 'Welcome to the Infire weekly briefing',
     html: `<!DOCTYPE html><html><body style="margin:0;background:#0d1117;font-family:sans-serif;">
       <div style="max-width:600px;margin:0 auto;padding:32px 20px;color:#c9d1d9;">
@@ -188,5 +203,5 @@ export async function sendWelcome(subscriber: Subscriber): Promise<boolean> {
 export async function notifyAdmin(subject: string, html: string): Promise<void> {
   const admin = (process.env.ADMIN_EMAIL || '').trim();
   if (!admin || emailMissing().length) return;
-  await resend('/emails', { from: fromAddress(), to: [admin], subject, html });
+  await resend('/emails', { from: fromAddress(), to: [admin], reply_to: replyToAddress(), subject, html });
 }

@@ -34,12 +34,13 @@ Set these in the Vercel project `infire-site` (Settings → Environment Variable
 | Name | Where to get it |
 | --- | --- |
 | `RESEND_API_KEY` | https://resend.com/api-keys → Create API key. |
-| `FROM_EMAIL` | An address on a domain you verify in Resend, for example `newsletter@infireinc.com`. |
+| `FROM_EMAIL` | An address on a domain you verify in Resend, for example `newsletter@infireinc.com`. This stays the sender. Resend cannot send from a gmail.com address. |
+| `REPLY_TO_EMAIL` | Optional. Reply-To on the newsletter, the welcome email, the member sign-in link, and admin copies. Validated the same way as `FROM_EMAIL`. When it is unset or not a valid email, Reply-To is `infire.inc.news@gmail.com`. |
 | `ADMIN_EMAIL` | Optional. Where a copy of new paid signups is sent, for example `info@infireinc.com`. |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Defaults to `https://infireinc.com`. Sign-in links for this domain are rewritten to `https://www.infireinc.com`. |
 | `MEMBER_ALLOWLIST` | Optional. Comma-separated emails, compared case-insensitively. These people can open Training and receive the weekly email without a PayPal subscription, unless their status is `unsubscribed`. If they are not in the subscriber list yet, the first sign-in creates an active record with no PayPal id. Do not put the addresses in the repository. |
 
-Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and DKIM) in Cloudflare for `infireinc.com`. Wait until Resend says the domain is verified. Until `RESEND_API_KEY` and `FROM_EMAIL` are both set, the admin newsletter button returns an error and does not pretend the email went out.
+Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and DKIM) in Cloudflare for `infireinc.com`. Wait until Resend says the domain is verified. Until `RESEND_API_KEY` and `FROM_EMAIL` are both set, the admin newsletter button returns an error and does not pretend the email went out. `REPLY_TO_EMAIL` is not required. The contact page, the site footer, and the newsletter footer show `infire.inc.news@gmail.com` as the customer service address. The admin Status tab lists the variable name and never its value.
 
 ### PayPal
 
