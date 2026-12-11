@@ -1,224 +1,427 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import ToolChrome, { Field } from './ToolChrome';
 import { TRAPEZE_CITATION } from '@/lib/tools/citations';
-import { TRAPEZE_PIPE_SIZES, type TrapezeSchedule } from '@/lib/tools/data/trapeze-tables';
+import { AVAILABLE_ANGLES, AVAILABLE_PIPE, TRAPEZE_PIPE_SIZES, type TrapezeSchedule } from '@/lib/tools/data/trapeze-tables';
 import { sizeByNominal } from '@/lib/tools/data/pipe-dimensions';
 import { formatNumber, parseMeasure } from '@/lib/tools/format';
 import { waterFilledSteelWeight } from '@/lib/tools/pipe';
-import { customTrapeze, lookupTrapeze, recommendMembers } from '@/lib/tools/trapeze';
+import { lookupTrapeze, requiredSectionModulus, adjustedPointLoad } from '@/lib/tools/trapeze';
 
-const NOMINALS: { size: number; nominal: string; label: string }[] = [
-  { size: 1, nominal: '1', label: '1' },
-  { size: 1.25, nominal: '1-1/4', label: '1¼' },
-  { size: 1.5, nominal: '1-1/2', label: '1½' },
-  { size: 2, nominal: '2', label: '2' },
-  { size: 2.5, nominal: '2-1/2', label: '2½' },
-  { size: 3, nominal: '3', label: '3' },
-  { size: 3.5, nominal: '3-1/2', label: '3½' },
-  { size: 4, nominal: '4', label: '4' },
-  { size: 5, nominal: '5', label: '5' },
-  { size: 6, nominal: '6', label: '6' },
-];
+type MemberKind = 'sch40' | 'sch10' | 'angle';
+
+const NOMINAL_KEY: Record<number, string> = {
+  1: '1',
+  1.25: '1-1/4',
+  1.5: '1-1/2',
+  2: '2',
+  2.5: '2-1/2',
+  3: '3',
+  3.5: '3-1/2',
+  4: '4',
+  5: '5',
+  6: '6',
+  8: '8',
+  10: '10',
+};
+
+const PRETTY: Record<number, string> = {
+  1: '1',
+  1.25: '1¼',
+  1.5: '1½',
+  2: '2',
+  2.5: '2½',
+  3: '3',
+  3.5: '3½',
+  4: '4',
+  5: '5',
+  6: '6',
+  8: '8',
+  10: '10',
+};
+
+function pretty(size: number): string {
+  return PRETTY[size] ?? String(size);
+}
+
+function percent(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  const rounded = Math.round(value * 10) / 10;
+  return Number.isInteger(rounded) ? `${rounded.toFixed(0)}%` : `${rounded.toFixed(1)}%`;
+}
 
 export default function TrapezeTool() {
-  const [mode, setMode] = useState<'table' | 'custom'>('table');
-  const [schedule, setSchedule] = useState<TrapezeSchedule>('sch40');
-  const [span, setSpan] = useState('5');
-  const [pipe, setPipe] = useState('2');
-  const [weight, setWeight] = useState('2.05');
-  const [length, setLength] = useState('15');
-  const [customSpan, setCustomSpan] = useState('6');
-  const [fromSupport, setFromSupport] = useState('3');
-  const [weightSchedule, setWeightSchedule] = useState<'sch10' | 'sch40'>('sch40');
-  const [weightSize, setWeightSize] = useState('1');
+  const [span, setSpan] = useState('6');
+  const [centered, setCentered] = useState(true);
+  const [loadAt, setLoadAt] = useState('2');
+  const [pipeSch, setPipeSch] = useState<TrapezeSchedule>('sch40');
+  const [pipeSize, setPipeSize] = useState('1');
+  const [pipeLen, setPipeLen] = useState('15');
+  const [memberKind, setMemberKind] = useState<MemberKind>('sch40');
+  const [member, setMember] = useState('1.5');
 
-  const table = useMemo(() => lookupTrapeze(schedule, parseMeasure(span) ?? NaN, parseMeasure(pipe) ?? NaN), [pipe, schedule, span]);
-  const custom = useMemo(() => customTrapeze({
-    weightPerFt: parseMeasure(weight) ?? NaN,
-    pipeLengthFt: parseMeasure(length) ?? NaN,
-    spanFt: parseMeasure(customSpan) ?? NaN,
-    fromSupportFt: parseMeasure(fromSupport) ?? NaN,
-  }), [customSpan, fromSupport, length, weight]);
+  const L = parseMeasure(span);
+  const len = parseMeasure(pipeLen);
+  const aTyped = parseMeasure(loadAt);
+  const size = Number(pipeSize);
+  const a = L != null && centered ? L / 2 : aTyped;
+  const b = L != null && a != null ? L - a : null;
+  const positionOk = L != null && a != null && b != null && L > 0 && a > 0 && b > 1e-9;
+  const nominal = NOMINAL_KEY[size];
+  const dims = nominal ? sizeByNominal(pipeSch === 'sch10' ? 'steel-10' : 'steel-40', nominal) : undefined;
+  const wpf = dims ? waterFilledSteelWeight(dims) : NaN;
+  const loadResult = Number.isFinite(wpf) && len != null ? adjustedPointLoad(wpf, len) : null;
+  const loadLb = typeof loadResult === 'number' ? loadResult : NaN;
+  const valid = positionOk && typeof loadResult === 'number';
+  const leq = valid && L != null && a != null && b != null ? (4 * a * b) / L : NaN;
+  const formula = valid && L != null && a != null ? requiredSectionModulus(loadLb, L, a) : null;
+  const sCalc = typeof formula === 'number' ? formula : NaN;
+  const lengthIsTable = len != null && Math.abs(len - 15) < 1e-6;
+  const lookupSpan = centered ? L : leq;
+  const tableResult = valid && lengthIsTable && lookupSpan != null && Number.isFinite(lookupSpan)
+    ? lookupTrapeze(pipeSch, lookupSpan, size)
+    : null;
+  const tableHit = tableResult && !('error' in tableResult) ? tableResult : null;
+  const useTable = Boolean(centered && tableHit);
+  const sTable = tableHit ? tableHit.required : NaN;
+  const sReq = useTable ? sTable : sCalc;
 
-  function fillWeight(nextSchedule: 'sch10' | 'sch40', nominal: string) {
-    setWeightSchedule(nextSchedule);
-    setWeightSize(nominal);
-    const size = sizeByNominal(nextSchedule === 'sch10' ? 'steel-10' : 'steel-40', nominal);
-    if (size) setWeight(formatNumber(waterFilledSteelWeight(size), 2));
+  const memberOptions = memberKind === 'angle'
+    ? AVAILABLE_ANGLES.map(item => ({ value: item.label, label: `L ${item.label} (S = ${formatNumber(item.modulus, 2)})`, modulus: item.modulus }))
+    : AVAILABLE_PIPE.map(item => ({
+      value: String(item.size),
+      label: `${item.nominal} in (S = ${formatNumber(item[memberKind], 2)})`,
+      modulus: item[memberKind],
+    }));
+  const memberValue = memberOptions.some(option => option.value === member) ? member : memberOptions[0].value;
+  const sAvail = memberOptions.find(option => option.value === memberValue)?.modulus ?? NaN;
+  const ok = valid && Number.isFinite(sReq) && sAvail + 1e-9 >= sReq;
+  const utilization = valid && sAvail > 0 ? (sReq / sAvail) * 100 : NaN;
+
+  const pipeChoices = (schedule: 'sch10' | 'sch40') => AVAILABLE_PIPE
+    .map(item => ({ nominal: item.nominal, modulus: item[schedule] }))
+    .filter(item => Number.isFinite(sReq) && item.modulus + 1e-9 >= sReq)
+    .sort((left, right) => left.modulus - right.modulus);
+  const angleChoices = AVAILABLE_ANGLES
+    .filter(item => Number.isFinite(sReq) && item.modulus + 1e-9 >= sReq)
+    .slice()
+    .sort((left, right) => left.modulus - right.modulus);
+  const recommended = valid ? [...pipeChoices('sch40').map(item => ({ label: `${item.nominal} in Schedule 40 pipe`, modulus: item.modulus })),
+    ...pipeChoices('sch10').map(item => ({ label: `${item.nominal} in Schedule 10 pipe`, modulus: item.modulus })),
+    ...angleChoices.map(item => ({ label: `${item.label} angle`, modulus: item.modulus })),
+  ].sort((left, right) => left.modulus - right.modulus)[0] : undefined;
+
+  const memberText = memberKind === 'angle'
+    ? `Angle ${memberValue}`
+    : `${memberKind === 'sch40' ? 'Sch 40' : 'Sch 10'} ${pretty(Number(memberValue))} in`;
+  const pipeText = `Steel Sch ${pipeSch === 'sch40' ? '40' : '10'} ${pretty(size)} in`;
+
+  function chooseKind(next: MemberKind) {
+    setMemberKind(next);
+    if (next === 'angle') setMember(AVAILABLE_ANGLES[0].label);
+    else setMember('1.5');
   }
+
+  let basis = 'Enter the span, the load position, and the hanger spacing to see which value governs.';
+  if (valid && useTable && tableHit) {
+    basis = tableHit.rounded
+      ? `Table 17.3.1(a) governs. The load is centered and the hanger spacing is 15 ft, so the listed modulus is used. The span was rounded up to ${formatNumber(tableHit.spanFt, 1)} ft. Do not interpolate. The formula result is shown only for reference.`
+      : `Table 17.3.1(a) governs. The load is centered and the hanger spacing is 15 ft, so the listed modulus for a ${formatNumber(tableHit.spanFt, 1)} ft span and ${pretty(tableHit.pipeSize)} in pipe is used. The formula result is shown only for reference.`;
+  } else if (valid && !centered) {
+    basis = 'The formula governs because the load is off-center. S = (12 × W × a × b) / (L × 15,000), using a 15,000 psi bending stress and 250 lb added to the water-filled pipe.';
+  } else if (valid && !lengthIsTable) {
+    basis = 'The formula governs because the hanger spacing is not 15 ft. Table 17.3.1(a) is based on 15 ft of water-filled pipe. S = (12 × W × a × b) / (L × 15,000).';
+  } else if (valid) {
+    basis = 'The formula governs because this span is outside Table 17.3.1(a) (1.5 ft through 16 ft). S = (12 × W × a × b) / (L × 15,000).';
+  }
+
+  const modClass = !valid ? 'trap-mod' : ok ? 'trap-mod pass' : 'trap-mod fail';
 
   return (
     <ToolChrome
       path="/tools/trapeze-calculation"
       kicker="NFPA 13"
       title="Trapeze Calculation"
-      lede="Two checks. The table lookup uses Table 17.3.1(a) and rounds the span and pipe size up — interpolation is not allowed. The custom check uses a 15,000 psi bending stress and a point load of water-filled pipe plus 250 lb. A centered load is the usual case."
+      lede="One pass from the pipe, the trapeze span, and the bar you pick. A centered load on 15 ft of pipe uses Table 17.3.1(a). Every other case uses S = (12 × W × a × b) / (L × 15,000). The bar has to provide at least that section modulus."
       citation={TRAPEZE_CITATION}
     >
-      <div className="tool-actions" style={{ marginTop: 0 }}>
-        <button type="button" className={mode === 'table' ? 'tool-btn' : 'tool-btn-ghost'} onClick={() => setMode('table')}>Table 17.3.1(a)</button>
-        <button type="button" className={mode === 'custom' ? 'tool-btn' : 'tool-btn-ghost'} onClick={() => setMode('custom')}>Custom span and load</button>
-      </div>
-      <div className="trap-layout">
-        <figure className="tool-card trap-schematic">
-          <TrapezeDiagram
-            spanFt={mode === 'table' ? (parseMeasure(span) ?? 0) : (parseMeasure(customSpan) ?? 0)}
-            loadFt={mode === 'table' ? ((parseMeasure(span) ?? 0) / 2) : (parseMeasure(fromSupport) ?? 0)}
-            member={mode === 'table'
-              ? ('error' in table ? 'Check span and pipe' : (recommendMembers(table.required).pipes[0]?.label ?? recommendMembers(table.required).angle?.label ?? 'No listed member'))
-              : ('error' in custom ? 'Check span and load' : (custom.members.pipes[0]?.label ?? custom.members.angle?.label ?? 'No listed member'))}
-            pipeLabel={mode === 'table' ? `${pipe || '—'} in ${schedule === 'sch10' ? 'Sch 10' : 'Sch 40'}` : `${NOMINALS.find(item => item.nominal === weightSize)?.label ?? weightSize} in`}
-            loadText={mode === 'custom' && !('error' in custom) ? `${formatNumber(custom.loadLb, 2)} lb point load` : tableLoadText(schedule, pipe)}
-            adequate={mode === 'table'
-              ? (!('error' in table) && !recommendMembers(table.required).none)
-              : (!('error' in custom) && !custom.members.none)}
-          />
-        </figure>
-        <div>
-      {mode === 'table' ? (
-        <>
+      <div className="trap-flow">
+        <section className="tool-card trap-card trap-card-1">
+          <h2>1 · Pipe and span</h2>
           <div className="tool-grid">
             <Field label="Pipe schedule">
-              <select className="tool-select" value={schedule} onChange={event => setSchedule(event.target.value as TrapezeSchedule)}>
-                <option value="sch10">Schedule 10</option>
-                <option value="sch40">Schedule 40</option>
+              <select className="tool-select" value={pipeSch} onChange={event => setPipeSch(event.target.value as TrapezeSchedule)}>
+                <option value="sch40">Steel Schedule 40</option>
+                <option value="sch10">Steel Schedule 10</option>
               </select>
             </Field>
-            <Field label="Pipe size (in)">
-              <input className="tool-input" inputMode="decimal" value={pipe} onChange={event => setPipe(event.target.value)} />
+            <Field label="Pipe size">
+              <select className="tool-select" value={pipeSize} onChange={event => setPipeSize(event.target.value)}>
+                {TRAPEZE_PIPE_SIZES.map(item => <option key={item} value={String(item)}>{pretty(item)} in</option>)}
+              </select>
             </Field>
-            <Field label="Trapeze span (ft)">
+            <Field label="Hanger spacing (ft)">
+              <input className="tool-input" inputMode="decimal" value={pipeLen} onChange={event => setPipeLen(event.target.value)} />
+            </Field>
+            <Field label="Trapeze span L (ft)">
               <input className="tool-input" inputMode="decimal" value={span} onChange={event => setSpan(event.target.value)} />
             </Field>
-          </div>
-          {'error' in table ? <p className="tool-error" style={{ marginTop: '1rem' }}>{table.error}</p> : (
-            <div className="tool-card" style={{ marginTop: '1rem' }} data-testid="trapeze-table">
-              <p>{table.rounded ? `Rounded up to a ${table.spanFt} ft span and ${table.pipeSize} in pipe. Do not interpolate.` : `Listed value for a ${table.spanFt} ft span and ${table.pipeSize} in pipe.`}</p>
-              <p className="tool-stat">Required section modulus {formatNumber(table.required, 2)} in³</p>
-              <Members required={table.required} />
-            </div>
-          )}
-        </>
-      ) : (
-        <>
-          <div className="tool-grid" style={{ marginTop: '1rem' }}>
-            <Field label="Water-filled weight (lb/ft)">
-              <input className="tool-input" inputMode="decimal" value={weight} onChange={event => setWeight(event.target.value)} />
+            <Field label="Load position">
+              <div className="trap-chips">
+                <button type="button" className={centered ? 'trap-chip on' : 'trap-chip'} aria-pressed={centered} onClick={() => setCentered(true)}>Centered</button>
+                <button type="button" className={!centered ? 'trap-chip on' : 'trap-chip'} aria-pressed={!centered} onClick={() => setCentered(false)}>Off-center</button>
+              </div>
             </Field>
-            <Field label="Pipe carried by the trapeze (ft)">
-              <input className="tool-input" inputMode="decimal" value={length} onChange={event => setLength(event.target.value)} />
-            </Field>
-            <Field label="Span between supports (ft)">
-              <input className="tool-input" inputMode="decimal" value={customSpan} onChange={event => setCustomSpan(event.target.value)} />
-            </Field>
-            <Field label="Load distance from one support (ft)">
-              <input className="tool-input" inputMode="decimal" value={fromSupport} onChange={event => setFromSupport(event.target.value)} />
-            </Field>
-            <Field label="Fill weight from steel pipe">
-              <select className="tool-select" value={weightSchedule} onChange={event => fillWeight(event.target.value as 'sch10' | 'sch40', weightSize)}>
-                <option value="sch10">Schedule 10</option>
-                <option value="sch40">Schedule 40</option>
-              </select>
-            </Field>
-            <Field label="Nominal size for that weight">
-              <select className="tool-select" value={weightSize} onChange={event => fillWeight(weightSchedule, event.target.value)}>
-                {NOMINALS.map(item => <option key={item.nominal} value={item.nominal}>{item.label} in</option>)}
-              </select>
-            </Field>
-          </div>
-          <div className="tool-card" style={{ marginTop: '1rem' }}>
-            {'error' in custom ? <p className="tool-error">{custom.error}</p> : (
-              <>
-                <p>Point load {formatNumber(custom.loadLb, 2)} lb, including the 250 lb allowance.</p>
-                <p className="tool-stat" data-testid="trapeze-sreq">Required section modulus {formatNumber(custom.required, 3)} in³</p>
-                <Members required={custom.required} />
-              </>
+            {centered ? (
+              <p className="trap-hint">Centered load: a = L / 2 = <strong style={{ color: '#e7eef6' }}>{L != null && L > 0 ? `${formatNumber(L / 2, 2)} ft` : '—'}</strong></p>
+            ) : (
+              <Field label="Load position a (ft)">
+                <input className="tool-input" inputMode="decimal" value={loadAt} onChange={event => setLoadAt(event.target.value)} />
+              </Field>
             )}
           </div>
-        </>
-      )}
-        </div>
+          <p className="trap-hint">Hanger spacing is the length of pipe this trapeze carries. Table 17.3.1(a) is based on 15 ft.</p>
+          <div className="tool-grid" style={{ marginTop: '0.85rem' }}>
+            <div>
+              <p className="tool-unit">Weight per foot, water-filled</p>
+              <p className="tool-stat" style={{ fontSize: '1.25rem' }}>{formatNumber(wpf, 2)} <span className="tool-unit">lb/ft</span></p>
+            </div>
+            <div>
+              <p className="tool-unit">Point load (filled weight × length + 250 lb)</p>
+              <p className="tool-stat" style={{ fontSize: '1.25rem' }} data-testid="trap-load">{valid ? formatNumber(loadLb, 1) : '—'} <span className="tool-unit">lb</span></p>
+            </div>
+          </div>
+          {!valid ? <p className="tool-error" style={{ marginTop: '0.85rem' }}>Check the span, the load position (0 &lt; a &lt; L), and the hanger spacing.</p> : null}
+        </section>
+
+        <section className="tool-card trap-card trap-card-2">
+          <h2>2 · Trapeze bar</h2>
+          <div className="tool-grid">
+            <Field label="Material">
+              <select className="tool-select" value={memberKind} onChange={event => chooseKind(event.target.value as MemberKind)}>
+                <option value="sch40">Schedule 40 pipe</option>
+                <option value="sch10">Schedule 10 pipe</option>
+                <option value="angle">Structural angle</option>
+              </select>
+            </Field>
+            <Field label="Size / profile">
+              <select className="tool-select" value={memberValue} onChange={event => setMember(event.target.value)}>
+                {memberOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+              </select>
+            </Field>
+          </div>
+          <div className={modClass} data-testid="trap-modulus-box" data-ok={valid ? String(ok) : 'na'}>
+            <div>
+              <span>S provided</span>
+              <strong data-testid="trap-savail">{formatNumber(sAvail, 2)} in³</strong>
+            </div>
+            <div>
+              <span>S required</span>
+              <strong>{valid ? formatNumber(sReq, useTable ? 2 : 3) : '—'} in³</strong>
+            </div>
+          </div>
+        </section>
+
+        <section className="tool-card trap-card trap-card-3">
+          <h2>3 · Structural check</h2>
+          {valid ? (
+            <>
+              <p className={ok ? 'trap-verdict pass' : 'trap-verdict fail'} data-testid="trap-verdict">{ok ? 'PASS' : 'FAIL'}</p>
+              <div className="tool-grid" style={{ marginTop: '0.85rem' }}>
+                <div>
+                  <p className="tool-unit">S required{useTable ? ' · table' : ' · formula'}</p>
+                  <p className="tool-stat" data-testid="trapeze-sreq">{formatNumber(sReq, useTable ? 2 : 3)} <span className="tool-unit">in³</span></p>
+                </div>
+                <div>
+                  <p className="tool-unit">S provided</p>
+                  <p className="tool-stat">{formatNumber(sAvail, 2)} <span className="tool-unit">in³</span></p>
+                </div>
+                <div>
+                  <p className="tool-unit">Utilization</p>
+                  <p className="tool-stat" data-testid="trap-utilization">{percent(utilization)}</p>
+                </div>
+                <div>
+                  <p className="tool-unit">Equivalent length</p>
+                  <p className="tool-stat">{formatNumber(leq, 2)} <span className="tool-unit">ft</span></p>
+                </div>
+                <div>
+                  <p className="tool-unit">S from Table 17.3.1(a)</p>
+                  <p className="tool-stat" style={{ fontSize: '1.25rem' }}>{Number.isFinite(sTable) ? formatNumber(sTable, 2) : '—'} <span className="tool-unit">in³</span></p>
+                </div>
+                <div>
+                  <p className="tool-unit">S by formula (reference)</p>
+                  <p className="tool-stat" style={{ fontSize: '1.25rem' }}>{formatNumber(sCalc, 3)} <span className="tool-unit">in³</span></p>
+                </div>
+              </div>
+              <p style={{ marginTop: '0.85rem' }}>
+                <span className="tool-unit">Recommended minimum</span><br />
+                <strong>{recommended ? `${recommended.label} · ${formatNumber(recommended.modulus, 2)} in³` : `No listed member in Table 17.3.1(c) reaches ${formatNumber(sReq, 3)} in³.`}</strong>
+              </p>
+              <p className="trap-basis" data-testid="trap-basis">{basis}</p>
+              <div className="trap-members">
+                <div>
+                  <p>Schedule 40 pipe</p>
+                  <ul>
+                    {pipeChoices('sch40').slice(0, 4).map(item => <li key={item.nominal}>{item.nominal} in · {formatNumber(item.modulus, 2)}</li>)}
+                    {!pipeChoices('sch40').length ? <li>—</li> : null}
+                  </ul>
+                </div>
+                <div>
+                  <p>Schedule 10 pipe</p>
+                  <ul>
+                    {pipeChoices('sch10').slice(0, 4).map(item => <li key={item.nominal}>{item.nominal} in · {formatNumber(item.modulus, 2)}</li>)}
+                    {!pipeChoices('sch10').length ? <li>—</li> : null}
+                  </ul>
+                </div>
+                <div>
+                  <p>Angles</p>
+                  <ul data-testid="trap-angles">
+                    {angleChoices.slice(0, 4).map(item => <li key={item.label}>L {item.label} · {formatNumber(item.modulus, 2)}</li>)}
+                    {!angleChoices.length ? <li>—</li> : null}
+                  </ul>
+                </div>
+              </div>
+              <p className="trap-hint" style={{ marginTop: '0.75rem' }}>Set an angle with the longer leg vertical. Another shape is acceptable when its section modulus is at least the required value. This check is bending only.</p>
+            </>
+          ) : (
+            <p className="trap-hint">Fill in the pipe and span to see the required modulus, utilization, and the smallest bar that passes.</p>
+          )}
+        </section>
+
+        <section className="tool-card trap-card trap-card-diagram">
+          <h2>4 · Trapeze diagram</h2>
+          <p className="trap-swipe">Swipe the diagram sideways to see all of it.</p>
+          <div className="trap-diagram-scroll">
+            <TrapezeDiagram
+              L={L ?? NaN}
+              a={a ?? NaN}
+              valid={valid}
+              size={size}
+              memberText={memberText}
+              pipeText={pipeText}
+              sAvail={sAvail}
+              sReq={sReq}
+              ok={ok}
+              load={loadLb}
+              useTable={useTable}
+            />
+          </div>
+        </section>
       </div>
       <p className="tool-note" style={{ marginTop: '1rem' }}>
-        This checks bending only. It does not check deflection, the ceiling attachment, seismic bracing, or lateral load. The trapeze member’s available section modulus has to be at least the required value. Another shape is acceptable when its section modulus is at least that large. Set a steel angle with the long leg vertical, and keep the member from slipping. Listed pipe sizes are {TRAPEZE_PIPE_SIZES.join(', ')} inches. The filled-in weight is nominal steel plus water at 8.34 lb/gal — override it when the pipe differs.
+        Filled weight is nominal steel plus water at 8.34 lb/gal. Equivalent length is 4ab/L. S = (12 × W × a × b) / (L × 15,000). The table lookup rounds the span up to the next listed row and does not interpolate. This does not check deflection, the ceiling attachment, seismic bracing, or lateral load.
       </p>
     </ToolChrome>
   );
 }
 
-function Members({ required }: { required: number }) {
-  const members = recommendMembers(required);
+function DimArrow({ x1, x2, y }: { x1: number; x2: number; y: number }) {
+  const dir = x2 >= x1 ? 1 : -1;
+  const head = 9;
   return (
-    <div style={{ marginTop: '0.55rem' }}>
-      {members.pipes.map(item => (
-        <p key={item.label}>{item.label} provides {formatNumber(item.modulus, 2)} in³. Required section modulus is {formatNumber((required / item.modulus) * 100, 0)}% of this member's available capacity.</p>
-      ))}
-      {members.angle ? <p>{members.angle.label} provides {formatNumber(members.angle.modulus, 2)} in³. Install the longer leg vertical.</p> : null}
-      {members.none ? <p>No listed pipe or angle in Table 17.3.1(c) is large enough. Another shape is acceptable if its section modulus is at least {formatNumber(required, 3)} in³.</p> : null}
-    </div>
+    <g stroke="#e2e8f0" strokeWidth={2} fill="none">
+      <line x1={x1} y1={y} x2={x2} y2={y} />
+      <path d={`M${x1 + dir * head} ${y - 5} L${x1} ${y} L${x1 + dir * head} ${y + 5}`} />
+      <path d={`M${x2 - dir * head} ${y - 5} L${x2} ${y} L${x2 - dir * head} ${y + 5}`} />
+    </g>
   );
 }
 
 function TrapezeDiagram({
-  spanFt, loadFt, member, pipeLabel, loadText, adequate,
+  L, a, valid, size, memberText, pipeText, sAvail, sReq, ok, load, useTable,
 }: {
-  spanFt: number;
-  loadFt: number;
-  member: string;
-  pipeLabel: string;
-  loadText: string;
-  adequate: boolean;
+  L: number;
+  a: number;
+  valid: boolean;
+  size: number;
+  memberText: string;
+  pipeText: string;
+  sAvail: number;
+  sReq: number;
+  ok: boolean;
+  load: number;
+  useTable: boolean;
 }) {
-  const spanOk = Number.isFinite(spanFt) && spanFt > 0;
-  const ratio = spanOk ? Math.min(0.92, Math.max(0.08, loadFt / spanFt)) : 0.5;
-  const x1 = 90;
-  const x2 = 310;
-  const xLoad = x1 + (x2 - x1) * ratio;
-  const beamY = 168;
-  const color = adequate ? '#3fb950' : '#f08080';
-  const spanText = spanOk ? `${formatNumber(spanFt, 2)} ft` : '— ft';
-  const locText = spanOk && Number.isFinite(loadFt) ? `${formatNumber(loadFt, 2)} ft` : '— ft';
+  const xl = 70;
+  const xr = 390;
+  const beamY = 200;
+  const px = valid ? Math.min(xr, Math.max(xl, xl + ((xr - xl) * a) / L)) : (xl + xr) / 2;
+  const radius = Math.min(40, 20 + size * 4.5);
+  const cy = 430;
+  const strap = radius + 7;
+  const boltY = cy - radius * 0.55;
+  const status = !valid ? '#64748b' : ok ? '#16a34a' : '#dc2626';
+  const loadOnRight = px > 260;
+  const ink = '#e2e8f0';
+  const body = '#1e293b';
+  const text = '#f1f5f9';
+  const muted = '#cbd5e1';
+  const dash = '#94a3b8';
   return (
-    <svg viewBox="0 0 680 470" role="img" aria-label="Trapeze hanger side elevation" data-testid="trapeze-diagram" style={{ width: '100%', height: 'auto', display: 'block' }}>
-      <line x1={x1} y1="46" x2={x2} y2="46" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
-      <line x1={x1} y1="46" x2={x1} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
-      <line x1={x2} y1="46" x2={x2} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
-      <text x={(x1 + x2) / 2} y="34" textAnchor="middle" fill="#e7eef6" fontSize="15" fontWeight="700">Span {spanText}</text>
-      <line x1={x1} y1="78" x2={xLoad} y2="78" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
-      <line x1={xLoad} y1="78" x2={xLoad} y2={beamY - 18} stroke="#93a0b0" strokeWidth="1" />
-      <text x={(x1 + xLoad) / 2} y="70" textAnchor="middle" fill="#e7eef6" fontSize="14" fontWeight="700">Location {locText}</text>
-      <path d={`M ${x1 - 18} ${beamY + 36} L ${x1} ${beamY} L ${x1 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
-      <path d={`M ${x2 - 18} ${beamY + 36} L ${x2} ${beamY} L ${x2 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
-      <rect x={x1 - 28} y={beamY - 12} width={x2 - x1 + 56} height="14" rx="2" fill="#2c3644" stroke={color} strokeWidth="2.2" />
-      <path d={`M ${xLoad} ${beamY - 34} L ${xLoad - 10} ${beamY - 16} L ${xLoad + 10} ${beamY - 16} Z`} fill={ORANGE} />
-      <line x1={xLoad} y1={beamY + 2} x2={xLoad} y2="286" stroke="#d5dde6" strokeWidth="2.2" />
-      <path d={`M ${xLoad - 7} 286 L ${xLoad - 7} 304 Q ${xLoad - 26} 330 ${xLoad} 338 Q ${xLoad + 26} 330 ${xLoad + 7} 304 L ${xLoad + 7} 286`} fill="none" stroke="#d5dde6" strokeWidth="1.8" />
-      <circle cx={xLoad} cy="326" r="18" fill="#1a6cb5" fillOpacity="0.85" stroke="#d5dde6" strokeWidth="5" />
-      <text x="400" y="138" fill={color} fontSize="15" fontWeight="700">Trapeze Material</text>
-      <text x="400" y="158" fill="#e7eef6" fontSize="14">{member}</text>
-      <text x="400" y="178" fill={color} fontSize="14">{adequate ? 'Section modulus adequate' : 'Section modulus inadequate'}</text>
-      <path d={`M 392 156 L ${Math.min(x2 + 6, 380)} ${beamY - 5}`} fill="none" stroke={color} strokeWidth="1.4" />
-      <text x="400" y="292" fill="#e7eef6" fontSize="15" fontWeight="700">Pipe to be Supported</text>
-      <text x="400" y="312" fill="#f3793d" fontSize="14">{pipeLabel}</text>
-      <text x="400" y="332" fill="#9bd4ff" fontSize="14">{loadText}</text>
-      <path d={`M 392 310 L ${xLoad + 24} 322`} fill="none" stroke="#9bd4ff" strokeWidth="1.4" />
+    <svg viewBox="0 0 646 560" role="img" aria-label="Technical side view of the trapeze with dimensions L and a" data-testid="trapeze-diagram" data-ok={valid ? String(ok) : 'na'}>
       <defs>
-        <marker id="trap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0.5 1 L9 5 L0.5 9 Z" fill="#93a0b0" />
-        </marker>
+        <clipPath id="trapPipeClip"><circle cx={px} cy={cy} r={radius - 4} /></clipPath>
       </defs>
+      <line x1={xl} y1={218} x2={xl} y2={44} stroke={dash} strokeWidth={1.5} strokeDasharray="6 5" />
+      <line x1={xr} y1={218} x2={xr} y2={44} stroke={dash} strokeWidth={1.5} strokeDasharray="6 5" />
+      <DimArrow x1={xl} x2={xr} y={64} />
+      <text x={(xl + xr) / 2} y={54} textAnchor="middle" fontSize={16} fontWeight={700} fill={text}>L = {valid ? formatNumber(L, 1) : '—'} ft</text>
+      <DimArrow x1={xl} x2={Math.max(px, xl + 14)} y={120} />
+      <text x={(xl + Math.max(px, xl + 14)) / 2} y={110} textAnchor="middle" fontSize={16} fontWeight={700} fill={text}>a = {valid ? formatNumber(a, 1) : '—'} ft</text>
+      <line x1={px} y1={120} x2={px} y2={168} stroke={dash} strokeWidth={1.5} strokeDasharray="6 5" />
+      <polygon points={`${px - 15},166 ${px + 15},166 ${px},198`} fill="#f87171" stroke="#0f172a" strokeWidth={2} />
+      <text x={loadOnRight ? px - 22 : px + 22} y={160} textAnchor={loadOnRight ? 'end' : 'start'} fontSize={14} fontWeight={700} fill="#fca5a5">P = {valid ? formatNumber(load, 0) : '—'} lb</text>
+      {[xl, xr].map(x => (
+        <g key={x}>
+          <polygon points={`${x},218 ${x - 26},264 ${x + 26},264`} fill={body} stroke={ink} strokeWidth={2.5} strokeLinejoin="round" />
+          <rect x={x - 34} y={264} width={68} height={8} fill="#64748b" stroke={ink} strokeWidth={2} />
+        </g>
+      ))}
+      <rect x={xl - 30} y={beamY} width={xr - xl + 60} height={18} rx={3} fill={body} stroke={ink} strokeWidth={2.5} />
+      <rect x={xl - 30} y={beamY} width={xr - xl + 60} height={5} rx={2} fill={status} opacity={0.95} data-testid="trap-beam-status" data-ok={valid ? String(ok) : 'na'} />
+      <line x1={px} y1={218} x2={px} y2={boltY} stroke={ink} strokeWidth={5} />
+      <rect x={px - 7} y={226} width={14} height={8} fill={body} stroke={ink} strokeWidth={2} />
+      <path d={`M${px - strap} ${boltY} V${cy} A${strap} ${strap} 0 0 0 ${px + strap} ${cy} V${boltY}`} fill="none" stroke={ink} strokeWidth={6} strokeLinecap="round" />
+      <line x1={px - strap - 7} y1={boltY} x2={px + strap + 7} y2={boltY} stroke={ink} strokeWidth={5} strokeLinecap="round" />
+      <circle cx={px - strap - 7} cy={boltY} r={5} fill={body} stroke={ink} strokeWidth={2} />
+      <circle cx={px + strap + 7} cy={boltY} r={5} fill={body} stroke={ink} strokeWidth={2} />
+      <circle cx={px} cy={cy} r={radius} fill="#475569" stroke={ink} strokeWidth={4} />
+      <g clipPath="url(#trapPipeClip)">
+        <rect x={px - radius} y={cy - radius} width={2 * radius} height={2 * radius} fill="#0f172a" />
+        <path d={`M${px - radius} ${cy - radius * 0.2} q${radius / 4} -7 ${radius / 2} 0 t${radius / 2} 0 t${radius / 2} 0 t${radius / 2} 0 V${cy + radius} H${px - radius} Z`} fill="#38bdf8" fillOpacity={0.7} />
+      </g>
+      <line x1={xr + 8} y1={64} x2={466} y2={64} stroke={dash} strokeWidth={1.5} />
+      <circle cx={xr + 8} cy={64} r={3} fill={dash} />
+      <rect x={466} y={36} width={170} height={92} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-1" />
+      <circle cx={484} cy={54} r={10} fill="#f3793d" />
+      <text x={484} y={59} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">1</text>
+      <text x={501} y={59} fontSize={13} fontWeight={700} fill={text}>Span</text>
+      <text x={479} y={85} fontSize={15} fontWeight={700} fill={text}>L = {valid ? formatNumber(L, 1) : '—'} ft</text>
+      <text x={479} y={108} fontSize={15} fontWeight={700} fill={text}>a = {valid ? formatNumber(a, 1) : '—'} ft</text>
+      <line x1={xr + 30} y1={209} x2={466} y2={209} stroke={dash} strokeWidth={1.5} />
+      <circle cx={xr + 30} cy={209} r={3} fill={dash} />
+      <rect x={466} y={170} width={170} height={84} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-2" />
+      <circle cx={484} cy={188} r={10} fill="#f3793d" />
+      <text x={484} y={193} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">2</text>
+      <text x={501} y={193} fontSize={13} fontWeight={700} fill={text}>Trapeze bar</text>
+      <text x={479} y={216} fontSize={12} fontWeight={700} fill={text}>{memberText}</text>
+      <rect x={479} y={224} width={142} height={22} rx={11} fill={status} />
+      <text x={550} y={239} textAnchor="middle" fontSize={12} fontWeight={700} fill="#ffffff">S = {formatNumber(sAvail, 2)} in³</text>
+      <line x1={px + strap + 12} y1={cy} x2={466} y2={cy} stroke={dash} strokeWidth={1.5} />
+      <circle cx={px + strap + 12} cy={cy} r={3} fill={dash} />
+      <rect x={466} y={cy - 40} width={170} height={80} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-3" />
+      <circle cx={484} cy={cy - 22} r={10} fill="#f3793d" />
+      <text x={484} y={cy - 17} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">3</text>
+      <text x={501} y={cy - 17} fontSize={12} fontWeight={700} fill={text}>Supported pipe</text>
+      <text x={479} y={cy + 6} fontSize={13} fontWeight={700} fill={text}>{pipeText}</text>
+      <text x={479} y={cy + 28} fontSize={12} fill={muted}>water-filled</text>
+      <rect x={70} y={498} width={500} height={42} rx={10} fill="#0d1117" stroke={status} strokeWidth={3} />
+      <circle cx={94} cy={519} r={10} fill="#f3793d" />
+      <text x={94} y={524} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">4</text>
+      <text x={116} y={525} fontSize={15} fontWeight={700} fill={text} data-testid="trap-diagram-sreq">
+        Req&apos;d S = {valid ? formatNumber(sReq, useTable ? 2 : 3) : '—'} in³{valid ? (ok ? '  ✓' : '  ✗') : ''}
+      </text>
     </svg>
   );
-}
-
-const ORANGE = '#f3793d';
-
-function tableLoadText(schedule: TrapezeSchedule, pipe: string): string {
-  const size = parseMeasure(pipe);
-  const nominal = NOMINALS.find(item => size != null && Math.abs(item.size - size) < 0.01)?.nominal;
-  const dims = nominal ? sizeByNominal(schedule === 'sch10' ? 'steel-10' : 'steel-40', nominal) : undefined;
-  if (!dims) return '15 ft pipe + 250 lb';
-  return `${formatNumber(waterFilledSteelWeight(dims) * 15 + 250, 0)} lb water-filled`;
 }
