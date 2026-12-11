@@ -6,6 +6,12 @@ import { FLOW_CITATION } from '@/lib/tools/citations';
 import { OUTLET_COEFFICIENTS, flowAtPressure, flowAtZero, niceFlowAxis, pitotTotal, pressureAtFlow, pressureAxisMax, supplyError, type SupplyInput } from '@/lib/tools/flow';
 import { formatNumber, parseMeasure } from '@/lib/tools/format';
 
+/** Plain decimal for inputs. Grouping commas fight the next edit. */
+function fieldNumber(value: number, digits: number): string {
+  if (!Number.isFinite(value)) return '';
+  return value.toFixed(digits);
+}
+
 type Outlet = { key: number; coefficient: number; diameter: string; pitot: string };
 let outletKey = 2;
 
@@ -49,8 +55,8 @@ export default function FlowTool() {
 
   function withSupply(next: SupplyInput, anchor: 'pressure' | 'flow', pressure: number, flow: number) {
     if (supplyError(next)) return;
-    if (anchor === 'pressure') setDataGpm(formatNumber(flowAtPressure(next, Math.min(pressure, next.staticPsi)), 1));
-    else setDataPsi(formatNumber(Math.max(pressureAtFlow(next, flow), 0), 2));
+    if (anchor === 'pressure') setDataGpm(fieldNumber(flowAtPressure(next, Math.min(Math.max(pressure, 0), next.staticPsi)), 1));
+    else setDataPsi(fieldNumber(Math.max(pressureAtFlow(next, Math.min(flow, flowAtZero(next))), 0), 2));
   }
 
   function editSupply(which: 's' | 'r' | 'q', value: string) {
@@ -69,7 +75,7 @@ export default function FlowTool() {
     if (!input) return;
     const p = parseMeasure(value);
     if (p == null || p > input.staticPsi || p < 0) return;
-    setDataGpm(formatNumber(flowAtPressure(input, p), 1));
+    setDataGpm(fieldNumber(flowAtPressure(input, p), 1));
   }
 
   function editFlow(value: string) {
@@ -79,8 +85,8 @@ export default function FlowTool() {
     if (q == null || q < 0) return;
     const cap = flowAtZero(input);
     const used = Math.min(q, cap);
-    setDataPsi(formatNumber(Math.max(pressureAtFlow(input, used), 0), 2));
-    if (q > cap) setDataGpm(formatNumber(cap, 1));
+    setDataPsi(fieldNumber(Math.max(pressureAtFlow(input, used), 0), 2));
+    if (q > cap) setDataGpm(fieldNumber(cap, 1));
   }
 
   function usePitot() {
@@ -89,7 +95,7 @@ export default function FlowTool() {
       diameterIn: parseMeasure(outlet.diameter) ?? 0,
       pitotPsi: parseMeasure(outlet.pitot) ?? 0,
     })));
-    if (total > 0) editSupply('q', formatNumber(total, 1));
+    if (total > 0) editSupply('q', fieldNumber(total, 1));
   }
 
   function download() {
@@ -134,9 +140,9 @@ export default function FlowTool() {
       {'error' in supply ? <p className="tool-error" style={{ marginTop: '0.8rem' }} role="alert">{supply.error}</p> : input && qMax != null ? (
         <>
           <div className="tool-grid" style={{ marginTop: '0.9rem' }}>
-            <div className="tool-card"><div className="tool-unit">Flow at 20 psi</div><p className="tool-stat" data-testid="flow-q20">{q20 == null ? 'Static is 20 psi or less' : `${formatNumber(q20, 1)} gpm`}</p></div>
-            <div className="tool-card"><div className="tool-unit">Flow at {dataPsi || '—'} psi</div><p className="tool-stat">{formatNumber(parseMeasure(dataGpm) ?? 0, 1)} gpm</p></div>
-            <div className="tool-card"><div className="tool-unit">Pressure at {dataGpm || '—'} gpm</div><p className="tool-stat">{formatNumber(parseMeasure(dataPsi) ?? 0, 2)} psi</p></div>
+            <div className="tool-card"><div className="tool-unit">Hydrant rating at 20 psi</div><p className="tool-stat" data-testid="flow-q20">{q20 == null ? 'Static is 20 psi or less' : `${formatNumber(q20, 1)} gpm`}</p></div>
+            <div className="tool-card"><div className="tool-unit">Flow at the selected pressure</div><p className="tool-stat">{formatNumber(parseMeasure(dataGpm) ?? 0, 1)} gpm <span className="tool-unit">at {formatNumber(parseMeasure(dataPsi) ?? 0, 2)} psi</span></p></div>
+            <div className="tool-card"><div className="tool-unit">Pressure at the selected flow</div><p className="tool-stat">{formatNumber(parseMeasure(dataPsi) ?? 0, 2)} psi <span className="tool-unit">at {formatNumber(parseMeasure(dataGpm) ?? 0, 1)} gpm</span></p></div>
             <div className="tool-card"><div className="tool-unit">Flow at 0 psi</div><p className="tool-stat">{formatNumber(qMax, 1)} gpm</p></div>
           </div>
           <div className="flow-sheet" style={{ marginTop: '1rem' }}>
@@ -154,8 +160,8 @@ export default function FlowTool() {
               onHover={setHover}
               onPick={q => {
                 const cap = Math.min(Math.max(q, 0), qMax);
-                setDataGpm(formatNumber(cap, 1));
-                setDataPsi(formatNumber(Math.max(pressureAtFlow(input, cap), 0), 2));
+                setDataGpm(fieldNumber(cap, 1));
+                setDataPsi(fieldNumber(Math.max(pressureAtFlow(input, cap), 0), 2));
               }}
             />
           </div>
@@ -174,13 +180,8 @@ export default function FlowTool() {
                 <Field label="Demand pressure (psi)"><input className="tool-input" inputMode="decimal" value={demandPsi} onChange={event => setDemandPsi(event.target.value)} /></Field>
               </div>
             ) : null}
-            {demand && demandQ != null && demandP != null ? (
-              <p style={{ marginTop: '0.7rem' }} className={demand.pressure - demandP >= 0 ? 'tool-ok' : 'tool-bad'}>
-                Supply pressure at {formatNumber(demandQ, 0)} gpm is {formatNumber(demand.pressure, 2)} psi
-                ({formatNumber(demand.pressure - demandP, 2)} psi {demand.pressure - demandP >= 0 ? 'margin' : 'deficit'}).
-                {' '}Available flow at the demand pressure exceeds the demand by {formatNumber(demand.flowAtDemand - demandQ, 1)} gpm.
-                {' '}Demand is {demand.pressure - demandP >= 0 ? 'below' : 'above'} the supply curve.
-              </p>
+            {demand && demandQ != null && demandP != null && qMax != null ? (
+              <DemandNote input={input} demandQ={demandQ} demandP={demandP} qMax={qMax} supplyPressure={demand.pressure} />
             ) : null}
           </div>
         </>
@@ -226,7 +227,7 @@ function SupplyChart({
   onPick: (q: number) => void;
 }) {
   const left = 58;
-  const right = 16;
+  const right = 40;
   const top = 16;
   const bottom = 42;
   const width = 760;
@@ -260,6 +261,7 @@ function SupplyChart({
   const yTicks: number[] = [];
   for (let p = 0; p <= yAxis.max + 0.1; p += yAxis.step) yTicks.push(p);
   let lastLabel = -100;
+  const samePoint = q20 != null && Math.abs(pointQ - q20) < 1 && Math.abs(pointP - 20) < 0.35;
 
   return (
     <svg ref={svgRef} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="N^1.85 water supply graph" onMouseMove={event => onHover(pointer(event))} onMouseLeave={() => onHover(null)} onClick={event => { const hit = pointer(event); if (hit) onPick(hit.q); }}>
@@ -267,35 +269,76 @@ function SupplyChart({
       {xTicks.map(q => <line key={`x${q}`} className="flow-grid" y1={top} y2={top + plotH} x1={xOf(q)} x2={xOf(q)} stroke="#21262d" />)}
       <line className="flow-axis" x1={left} x2={left + plotW} y1={yOf(0)} y2={yOf(0)} stroke="#8a94a6" />
       <line className="flow-axis" y1={top} y2={top + plotH} x1={left} x2={left} stroke="#8a94a6" />
-      {yTicks.map(p => <text key={`yl${p}`} className="flow-label" x={left - 8} y={yOf(p) + 4} textAnchor="end" fill="#8a94a6" fontSize="11">{p}</text>)}
+      {yTicks.map(p => <text key={`yl${p}`} className="flow-label" x={left - 8} y={yOf(p) + 4} textAnchor="end" fill="#8a94a6" fontSize="14">{p}</text>)}
       {xTicks.map(q => {
         const x = xOf(q);
         const show = x - lastLabel >= 38;
         if (show) lastLabel = x;
-        return show ? <text key={`xl${q}`} className="flow-label" x={x} y={height - 16} textAnchor="middle" fill="#8a94a6" fontSize="11">{q.toLocaleString('en-US')}</text> : null;
+        return show ? <text key={`xl${q}`} className="flow-label" x={x} y={height - 16} textAnchor="middle" fill="#8a94a6" fontSize="14">{q.toLocaleString('en-US')}</text> : null;
       })}
-      <text className="flow-label" x={left + plotW / 2} y={height - 2} textAnchor="middle" fill="#8a94a6" fontSize="11">Flow (gpm) · N^1.85 scale</text>
-      <text className="flow-label" x={14} y={top + plotH / 2} fill="#8a94a6" fontSize="11" transform={`rotate(-90 14 ${top + plotH / 2})`}>Pressure (psi)</text>
+      <text className="flow-label" x={left + plotW / 2} y={height - 2} textAnchor="middle" fill="#8a94a6" fontSize="14">Flow (gpm) · N^1.85 scale</text>
+      <text className="flow-label" x={14} y={top + plotH / 2} fill="#8a94a6" fontSize="14" transform={`rotate(-90 14 ${top + plotH / 2})`}>Pressure (psi)</text>
       <line x1={xOf(0)} y1={yOf(input.staticPsi)} x2={xOf(qMax)} y2={yOf(0)} stroke="#f3793d" strokeWidth="2.5" />
-      <Point x={xOf(0)} y={yOf(input.staticPsi)} color="#fff" label="Static" />
+      <Point x={xOf(0)} y={yOf(input.staticPsi)} color="#fff" label="Static" dx={8} dy={16} />
       <Point x={xOf(input.residualGpm)} y={yOf(input.residualPsi)} color="#60a5fa" label="Test" />
-      {q20 != null ? <Point x={xOf(q20)} y={yOf(20)} color="#3fb950" label="20 psi" /> : null}
-      <Point x={xOf(pointQ)} y={yOf(pointP)} color="#f3793d" label="Data" />
-      <line x1={xOf(pointQ)} x2={xOf(pointQ)} y1={yOf(pointP)} y2={yOf(0)} stroke="#f3793d" strokeDasharray="4 4" opacity="0.7" />
-      <line x1={left} x2={xOf(pointQ)} y1={yOf(pointP)} y2={yOf(pointP)} stroke="#f3793d" strokeDasharray="4 4" opacity="0.7" />
+      {q20 != null ? <Point x={xOf(q20)} y={yOf(20)} color="#3fb950" label={samePoint ? '20 psi · Data' : '20 psi'} dx={samePoint ? 8 : -54} dy={samePoint ? -14 : -8} /> : null}
+      {samePoint ? null : <Point x={xOf(Math.min(pointQ, qMax))} y={yOf(Math.max(pointP, 0))} color="#f3793d" label="Data" dx={8} dy={14} />}
+      <line x1={xOf(Math.min(pointQ, qMax))} x2={xOf(Math.min(pointQ, qMax))} y1={yOf(Math.max(pointP, 0))} y2={yOf(0)} stroke="#f3793d" strokeDasharray="4 4" opacity="0.7" />
+      <line x1={left} x2={xOf(Math.min(pointQ, qMax))} y1={yOf(Math.max(pointP, 0))} y2={yOf(Math.max(pointP, 0))} stroke="#f3793d" strokeDasharray="4 4" opacity="0.7" />
       {demandOn && demandQ != null && demandP != null ? (
-        <Point x={xOf(demandQ)} y={yOf(demandP)} color={pressureAtFlow(input, demandQ) - demandP >= 0 ? '#3fb950' : '#f08080'} label="Demand" />
+        <Point
+          x={xOf(Math.min(Math.max(demandQ, 0), qMax))}
+          y={yOf(Math.min(Math.max(demandP, 0), input.staticPsi))}
+          color={demandQ <= qMax && demandP <= pressureAtFlow(input, Math.min(demandQ, qMax)) ? '#3fb950' : '#f08080'}
+          label="Demand"
+          dx={8}
+          dy={-14}
+        />
       ) : null}
-      {hover ? <text x={left + 8} y={top + 16} fill="#fff" fontSize="12">{formatNumber(hover.q, 0)} gpm at {formatNumber(hover.p, 1)} psi</text> : null}
+      {hover ? <HoverReadout left={left} top={top} plotW={plotW} plotH={plotH} x={xOf(hover.q)} y={yOf(hover.p)} text={`${formatNumber(hover.q, 0)} gpm at ${formatNumber(hover.p, 1)} psi`} /> : null}
     </svg>
   );
 }
 
-function Point({ x, y, color, label }: { x: number; y: number; color: string; label: string }) {
+function Point({ x, y, color, label, dx = 8, dy = -8 }: { x: number; y: number; color: string; label: string; dx?: number; dy?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r="4.5" fill={color} />
-      <text x={x + 6} y={y - 6} fill={color} fontSize="11">{label}</text>
+      <text x={x + dx} y={y + dy} fill={color} fontSize="13" fontWeight="700">{label}</text>
     </g>
+  );
+}
+
+function HoverReadout({ left, top, plotW, plotH, x, y, text }: { left: number; top: number; plotW: number; plotH: number; x: number; y: number; text: string }) {
+  const width = 168;
+  const tx = x + 12 + width > left + plotW ? x - width - 8 : x + 12;
+  const ty = y - 16 < top + 18 ? y + 22 : y - 10;
+  const clampedX = Math.min(Math.max(tx, left + 4), left + plotW - width);
+  const clampedY = Math.min(Math.max(ty, top + 16), top + plotH - 6);
+  return (
+    <g>
+      <rect x={clampedX - 4} y={clampedY - 14} width={width} height="20" rx="4" fill="#0d1117" fillOpacity="0.88" />
+      <text x={clampedX} y={clampedY} fill="#fff" fontSize="13">{text}</text>
+    </g>
+  );
+}
+
+function DemandNote({ input, demandQ, demandP, qMax, supplyPressure }: { input: SupplyInput; demandQ: number; demandP: number; qMax: number; supplyPressure: number }) {
+  if (demandP > input.staticPsi) {
+    return <p className="tool-bad" style={{ marginTop: '0.7rem' }}>Demand pressure is above static pressure, so the point is above the supply curve.</p>;
+  }
+  if (demandQ > qMax) {
+    return <p className="tool-bad" style={{ marginTop: '0.7rem' }}>That demand flow is past the end of the supply curve. Available flow reaches 0 psi at {formatNumber(qMax, 1)} gpm.</p>;
+  }
+  const margin = supplyPressure - demandP;
+  const flowGap = flowAtPressure(input, demandP) - demandQ;
+  const below = margin >= -0.005;
+  return (
+    <p className={below ? 'tool-ok' : 'tool-bad'} style={{ marginTop: '0.7rem' }}>
+      Supply pressure at {formatNumber(demandQ, 0)} gpm is {formatNumber(supplyPressure, 2)} psi
+      {' '}({formatNumber(Math.abs(margin), 2)} psi {below ? 'margin' : 'short'}).
+      {' '}At the demand pressure, supply flow is {formatNumber(Math.abs(flowGap), 1)} gpm {below ? 'above' : 'short of'} the demand.
+      {' '}Demand is {below ? 'below' : 'above'} the supply curve.
+    </p>
   );
 }

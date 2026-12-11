@@ -303,8 +303,8 @@ input, textarea, button { font-family: var(--font); }
 .calc-key.soon { opacity: 0.45; }
 .calc-menu { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.55rem; }
 .calc-menu-row { display: flex; gap: 0.35rem; flex-wrap: wrap; }
-.flow-sheet { background: var(--dark2); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem; }
-.flow-sheet svg { width: 100%; height: auto; display: block; touch-action: none; }
+.flow-sheet { background: var(--dark2); border: 1px solid var(--border); border-radius: 12px; padding: 0.6rem; overflow-x: auto; }
+.flow-sheet svg { width: 100%; min-width: 720px; height: auto; display: block; touch-action: pan-x; }
 .tank-layout { display: grid; grid-template-columns: minmax(260px, 0.86fr) minmax(300px, 1.14fr); gap: 1rem; align-items: start; }
 .tank-layout .tool-grid { grid-template-columns: 1fr; }
 .tank-figure { margin: 0; padding: 0.35rem 0.2rem 0.15rem; }
