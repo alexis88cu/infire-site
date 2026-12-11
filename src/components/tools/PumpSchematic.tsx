@@ -179,14 +179,14 @@ function Desktop(props: PumpSchematicProps) {
       <Meter x={620} y={yTop} />
       <Label x={620} y={40} text={`${props.meter}" Meter`} />
       <Arrow x={400} y={yTop - 18} dir="left" />
-      <Label x={175} y={156} text={`${props.header}" Test Header`} />
+      <Label x={148} y={146} text={`${props.header}" Test Header`} />
       <HoseHeader x={78} yTop={yTop} />
-      <Label x={96} y={400} text={`(${props.hoseCount}) ${props.hoseSize}" Valve(s)`} anchor="start" size={15} />
+      <Label x={100} y={216} text={`(${props.hoseCount}) ${props.hoseSize}" Valve(s)`} anchor="start" size={15} />
 
       <HPipe x1={18} x2={1010} y={yMain} />
-      <Arrow x={52} y={yMain - 22} dir="right" />
-      <Label x={22} y={yMain - 96} text={`${props.suction}" Suction`} anchor="start" />
+      <Arrow x={56} y={yMain} dir="right" />
       <Osy x={150} y={yMain} />
+      <Label x={24} y={yMain - 22} text={`${props.suction}" Suction`} anchor="start" />
       <Tee x={loopX} y={yMain} />
       <Gauge x={380} y={yMain} />
       <Pump x={470} y={yMain} />
@@ -225,15 +225,15 @@ function Mobile(props: PumpSchematicProps) {
       <Arrow x={404} y={300} dir="up" />
       <Meter x={300} y={yTop} />
       <Label x={300} y={26} text={`${props.meter}" Meter`} size={16} />
-      <Arrow x={190} y={yTop - 18} dir="left" />
-      <Label x={175} y={124} text={`${props.header}" Test Header`} size={16} />
+      <Arrow x={200} y={yTop - 18} dir="left" />
+      <Label x={108} y={52} text={`${props.header}" Test Header`} size={16} />
       <HoseHeader x={64} yTop={yTop} />
-      <Label x={124} y={210} text={`(${props.hoseCount}) ${props.hoseSize}" Valve(s)`} anchor="start" size={16} />
+      <Label x={128} y={168} text={`(${props.hoseCount}) ${props.hoseSize}" Valve(s)`} anchor="start" size={16} />
 
       <HPipe x1={8} x2={432} y={yMain} />
-      <Arrow x={28} y={yMain - 22} dir="right" />
-      <Label x={8} y={600} text={`${props.suction}" Suction`} anchor="start" size={16} />
+      <Arrow x={34} y={yMain} dir="right" />
       <g transform={`translate(62 ${yMain}) scale(0.82)`}><Osy x={0} y={0} /></g>
+      <Label x={8} y={yMain - 24} text={`${props.suction}" Suction`} anchor="start" size={16} />
       <Tee x={loopX} y={yMain} />
       <Gauge x={156} y={yMain} />
       <g transform={`translate(214 ${yMain}) scale(0.7)`}><Pump x={0} y={0} /></g>
