@@ -2,12 +2,13 @@
 
 import { useState } from 'react';
 
-export default function SiteNavMenu({ showTraining, accountLabel }: { showTraining: boolean; accountLabel: string }) {
+export default function SiteNavMenu({ showTraining, showNicetPrep, accountLabel }: { showTraining: boolean; showNicetPrep: boolean; accountLabel: string }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const links = [
     ['/portfolio', 'Portfolio'],
     ['/blog', 'Blog'],
+    ...(showNicetPrep ? [['/nicet-prep', 'NICET Prep']] : []),
     ...(showTraining ? [['/training', 'Training']] : []),
     ['/subscribe', 'Subscribe'],
     ['/account', accountLabel],
@@ -28,7 +29,7 @@ export default function SiteNavMenu({ showTraining, accountLabel }: { showTraini
       </button>
       <div className={`nav-links${open ? ' nav-open' : ''}`}>
         {links.map(([href, label]) => (
-          <a key={href} href={href} className="nav-link" data-testid={href === '/account' ? 'nav-account' : href === '/training' ? 'nav-training' : undefined} onClick={close}>
+          <a key={href} href={href} className="nav-link" data-testid={href === '/account' ? 'nav-account' : href === '/training' ? 'nav-training' : href === '/nicet-prep' ? 'nav-nicet-prep' : undefined} onClick={close}>
             {label}
           </a>
         ))}

@@ -3,7 +3,7 @@ import AccountCancel from '@/components/AccountCancel';
 import { hasMemberAccess } from '@/lib/content-store';
 import { currentMember } from '@/lib/member';
 import { fetchSubscriptionBilling } from '@/lib/paypal';
-import { newsletterPrice } from '@/lib/site';
+import { newsletterPrice, techLevelPrepBenefit, techLevelPrepUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
@@ -73,9 +73,27 @@ export default async function AccountPage({ searchParams }: { searchParams: { ca
       </dl>
       {!access && !cancelled && (
         <p style={{ color: '#adb5bd', lineHeight: 1.7, marginTop: '1.25rem' }}>
-          Training and the weekly email are for an active yearly subscription.{' '}
+          Training, the weekly email, and {techLevelPrepBenefit} are for an active yearly subscription.{' '}
           <a href="/subscribe" style={{ color: 'var(--orange)', fontWeight: 700 }}>Subscribe</a>
         </p>
+      )}
+      {!access && cancelled && (
+        <p style={{ color: '#adb5bd', lineHeight: 1.7, marginTop: '1.25rem' }}>
+          An active membership includes {techLevelPrepBenefit}.
+        </p>
+      )}
+      {access && (
+        <div data-testid="member-perk" style={{
+          background: 'rgba(243,121,61,0.08)', border: '1px solid rgba(243,121,61,0.2)',
+          borderRadius: '8px', padding: '1.1rem', marginTop: '1.5rem',
+        }}>
+          <p style={{ fontWeight: 800, marginBottom: '0.35rem' }}>Your member perk: 5% off TechLevelPrep</p>
+          <p style={{ color: '#c9d1d9', fontSize: '0.9rem', lineHeight: 1.6 }}>
+            The 5% discount is applied automatically at{' '}
+            <a href={techLevelPrepUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--orange)', fontWeight: 700 }}>TechLevelPrep</a>{' '}
+            checkout when using the same email as your Infire membership.
+          </p>
+        </div>
       )}
       {access && <AccountCancel />}
       <form action="/api/account/logout" method="post" style={{ marginTop: '1.5rem' }}>

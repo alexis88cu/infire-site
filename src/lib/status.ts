@@ -10,6 +10,7 @@ export function integrationStatus() {
   const paypal = paypalMissing();
   const github = missing(['GITHUB_TOKEN']);
   const assistant = missing(['ASSISTANT_API_TOKEN']);
+  const memberCheck = missing(['INFIRE_MEMBER_CHECK_SECRET']);
   const admin = missing(['ADMIN_PASSWORD', 'SESSION_SECRET']);
   if (process.env.SESSION_SECRET && process.env.SESSION_SECRET.length < 16) {
     admin.push('SESSION_SECRET (mínimo 16 caracteres)');
@@ -32,6 +33,7 @@ export function integrationStatus() {
       branch: repoBranch(),
     },
     assistant: { configured: assistant.length === 0, missing: assistant },
+    memberCheck: { configured: memberCheck.length === 0, missing: memberCheck },
     admin: { configured: admin.length === 0, missing: admin },
   };
 }

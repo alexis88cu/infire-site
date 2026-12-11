@@ -42,6 +42,13 @@ Set these in the Vercel project `infire-site` (Settings → Environment Variable
 
 Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and DKIM) in Cloudflare for `infireinc.com`. Wait until Resend says the domain is verified. Until `RESEND_API_KEY` and `FROM_EMAIL` are both set, the admin newsletter button returns an error and does not pretend the email went out. `REPLY_TO_EMAIL` is not required. The contact page, the site footer, and the newsletter footer show `infire.inc.news@gmail.com` as the customer service address. The admin Status tab lists the variable name and never its value.
 
+### NICET Prep
+
+| Name | Where to get it |
+| --- | --- |
+| `NEXT_PUBLIC_SHOW_NICET_PREP` | Set to `true` to show the NICET Prep tab in the nav and the page at `/nicet-prep` (TechLevelPrep). Any other value, or leaving it unset, hides the tab and `/nicet-prep` returns 404. The member benefit "5% off all TechLevelPrep courses" stays on the subscribe page, the training paywall, and the account page either way. This project has no sitemap, so the flag does not add a URL to one. |
+| `INFIRE_MEMBER_CHECK_SECRET` | Run `openssl rand -base64 32`. Server only. Never prefix it with `NEXT_PUBLIC_`. TechLevelPrep sends it as `Authorization: Bearer …` on `POST /api/members/check` with JSON `{ "email": "…" }`. A matching active paid subscriber, or an address on `MEMBER_ALLOWLIST` that is not unsubscribed, gets `{ "active": true }`. Everyone else gets `{ "active": false }`. The response includes no other member data. If this variable is unset, the header is missing, or the bearer is wrong, the route returns 401. If the subscriber list cannot be read, it returns 503 and does not guess. The admin Status tab lists the name and never the value. |
+
 ### PayPal
 
 The paid newsletter costs **$9.99 per year** (one payment a year, 52 weekly issues). The displayed price is configurable. The amount PayPal charges is the price of the plan, so the plan must be billed once a year at the same amount.

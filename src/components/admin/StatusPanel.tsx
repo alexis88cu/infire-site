@@ -26,6 +26,7 @@ export default function StatusPanel({ onAuthError }: { onAuthError: () => void }
     ['PayPal', status.paypal, status.paypal?.mode === 'sandbox' ? 'Modo sandbox.' : 'Modo live.'],
     ['GitHub', status.github, status.github?.repo ? `${status.github.repo} · ${status.github.branch}` : ''],
     ['Token del asistente', status.assistant, 'Lo usa la API externa para proyectos y artículos.'],
+    ['Verificación de miembros', status.memberCheck, 'INFIRE_MEMBER_CHECK_SECRET autoriza POST /api/members/check. El valor no se muestra.'],
     ['Acceso de admin', status.admin, 'Contraseña y secreto de sesión.'],
   ] as const;
 
