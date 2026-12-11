@@ -15,6 +15,9 @@ export const AMPS_CITATION =
 export const FLOW_CITATION =
   `NFPA 291 (2025) §4.9.3, Fig. 4.9.1, §4.9.2, §4.12.1.2, §4.2.1, and §4.13.4 Fig. 4.13.4. Verified in NFPA LiNK on ${VERIFIED_ON}.`;
 
+export const TEST_HEADER_CITATION =
+  `NFPA 20 (2025) §4.8.2, §4.22.3.1.2, §4.22.3.3, §4.22.3.4, §4.28 Table 4.28(a), and Annex A Figure A.4.22.3.4(3). Verified in NFPA LiNK on ${VERIFIED_ON}.`;
+
 export const PIPE_CITATION =
   `NFPA 13 (2025) §28.2.2.1.1. Verified in NFPA LiNK on ${VERIFIED_ON}. Hazen–Williams calculations use the actual internal diameter.`;
 

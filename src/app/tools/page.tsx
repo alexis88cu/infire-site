@@ -3,7 +3,7 @@ import { TOOLS } from '@/lib/tools/catalog';
 
 export const metadata = pageMetadata({
   title: 'Tools | Infire Inc.',
-  description: 'Free fire-protection calculators: tank and pipe volume, fire pump sizing, affinity laws, pitotless nozzle flow, motor amps, N^1.85 flow tests, and trapeze hangers.',
+  description: 'Free fire-protection calculators: tank and pipe volume, fire pump sizing, test header calculation, affinity laws, pitotless nozzle flow, motor amps, N^1.85 flow tests, and trapeze hangers.',
   path: '/tools',
 });
 
@@ -13,6 +13,7 @@ function Icon({ href }: { href: string }) {
   if (href.endsWith('pipe-volume')) return <svg {...props}><path d="M4 8h10a4 4 0 0 1 0 8H4" /><path d="M4 8v8" /></svg>;
   if (href.endsWith('scientific-calculator')) return <svg {...props}><rect x="5" y="3" width="14" height="18" rx="2" /><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0" /></svg>;
   if (href.endsWith('fire-pump-sizing')) return <svg {...props}><circle cx="12" cy="12" r="4" /><path d="M4 12h4M16 12h4M12 4v4M12 16v4" /></svg>;
+  if (href.endsWith('test-header-calculation')) return <svg {...props}><path d="M4 8h16M8 8v5M12 8v5M16 8v5M6 16h4M14 16h4" /></svg>;
   if (href.endsWith('affinity-calculator')) return <svg {...props}><path d="M4 16c4-8 12-8 16 0" /><path d="M4 16h16" /><circle cx="15" cy="11" r="1.4" fill="currentColor" /></svg>;
   if (href.endsWith('hose-monster')) return <svg {...props}><path d="M5 19c2-7 5-11 7-11s5 4 7 11" /><path d="M12 8V4" /><path d="M9 19h6" /></svg>;
   if (href.endsWith('amps-calculator')) return <svg {...props}><path d="M13 3L6 13h5l-1 8 8-12h-5l0-6z" /></svg>;
@@ -26,7 +27,7 @@ export default function ToolsPage() {
       <p className="section-label">Engineering</p>
       <h1 style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)', fontWeight: 900, margin: '0.3rem 0 0.6rem' }}>Tools</h1>
       <p className="tool-lede">
-        Nine calculators for fire-pump and sprinkler work. They run in your browser. Results are estimates — check them against the adopted code and the authority having jurisdiction.
+        Ten calculators for fire-pump and sprinkler work. They run in your browser. Results are estimates — check them against the adopted code and the authority having jurisdiction.
       </p>
       <div className="tools-grid">
         {TOOLS.map(tool => (

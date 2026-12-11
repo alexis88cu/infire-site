@@ -7,6 +7,7 @@ export default function ToolChrome({
   path,
   kicker,
   title,
+  subtitle,
   lede,
   citation,
   children,
@@ -14,6 +15,7 @@ export default function ToolChrome({
   path: string;
   kicker: string;
   title: string;
+  subtitle?: string;
   lede: string;
   citation: string;
   children: React.ReactNode;
@@ -30,6 +32,7 @@ export default function ToolChrome({
       </nav>
       <p className="section-label">{kicker}</p>
       <h1 style={{ fontSize: 'clamp(1.8rem, 4vw, 2.5rem)', fontWeight: 900, lineHeight: 1.15, margin: '0.25rem 0 0.35rem' }}>{title}</h1>
+      {subtitle ? <p className="tool-sub">{subtitle}</p> : null}
       <p className="tool-lede">{lede}</p>
       {children}
       <footer className="tool-foot">
