@@ -147,38 +147,38 @@ export type FittingItem = {
 export const FITTING_GROUPS: { id: string; label: string; items: FittingItem[] }[] = [
   {
     id: 'screwed',
-    label: 'Screwed fittings',
+    label: 'Screwed Fittings',
     items: [
-      { id: 'screwed-45', group: 'Screwed', label: '45° elbow', turns: true },
-      { id: 'screwed-90', group: 'Screwed', label: '90° elbow', turns: true },
-      { id: 'screwed-tee', group: 'Screwed', label: 'Tee (flow turned 90°)', turns: true },
+      { id: 'screwed-45', group: 'Screwed Fittings', label: '45° ELL', turns: true },
+      { id: 'screwed-90', group: 'Screwed Fittings', label: '90° ELL', turns: true },
+      { id: 'screwed-tee', group: 'Screwed Fittings', label: 'TEE / CRSS', turns: true },
     ],
   },
   {
     id: 'valves',
     label: 'Valves',
     items: [
-      { id: 'valve-bfly', group: 'Valve', label: 'Butterfly valve', turns: false },
-      { id: 'valve-gate', group: 'Valve', label: 'Gate valve', turns: false },
-      { id: 'valve-check', group: 'Valve', label: 'Check valve', turns: false },
+      { id: 'valve-bfly', group: 'Valves', label: "B'FLY", turns: false },
+      { id: 'valve-gate', group: 'Valves', label: 'GATE', turns: false },
+      { id: 'valve-check', group: 'Valves', label: 'CHECK', turns: false },
     ],
   },
   {
     id: 'grooved',
-    label: 'Standard grooved',
+    label: 'Std Grooved Fittings',
     items: [
-      { id: 'std-45', group: 'Standard grooved', label: '45° elbow', turns: true },
-      { id: 'std-90', group: 'Standard grooved', label: '90° elbow', turns: true },
-      { id: 'std-tee', group: 'Standard grooved', label: 'Tee (branch)', turns: true },
+      { id: 'std-45', group: 'Std Grooved Fittings', label: '45° ELL', turns: true },
+      { id: 'std-90', group: 'Std Grooved Fittings', label: '90° ELL', turns: true },
+      { id: 'std-tee', group: 'Std Grooved Fittings', label: 'TEE / BULL', turns: true },
     ],
   },
   {
     id: 'firelock',
-    label: 'Firelock grooved',
+    label: 'Firelock Grooved Fittings',
     items: [
-      { id: 'fl-45', group: 'Firelock grooved', label: '45° elbow', turns: true },
-      { id: 'fl-90', group: 'Firelock grooved', label: '90° elbow', turns: true },
-      { id: 'fl-tee', group: 'Firelock grooved', label: 'Tee (branch)', turns: true },
+      { id: 'fl-45', group: 'Firelock Grooved Fittings', label: '45° ELL', turns: true },
+      { id: 'fl-90', group: 'Firelock Grooved Fittings', label: '90° ELL', turns: true },
+      { id: 'fl-tee', group: 'Firelock Grooved Fittings', label: 'TEE / BULL', turns: true },
     ],
   },
 ];

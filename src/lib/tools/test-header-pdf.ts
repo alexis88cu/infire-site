@@ -6,7 +6,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable, { type UserOptions } from 'jspdf-autotable';
 import { sizeLabel } from './data/test-header-tables';
-import { formatNumber, roundTo } from './format';
+import { formatFlow, formatNumber, roundTo } from './format';
 import type { TestHeaderResult } from './test-header';
 
 export type TestHeaderPdfInput = {
@@ -57,8 +57,7 @@ function psi(value: number, digits = 6): string {
 }
 
 function gpm(value: number): string {
-  const digits = Math.abs(value - roundTo(value, 0)) < 1e-6 ? 0 : 2;
-  return `${formatNumber(value, digits)} gpm`;
+  return `${formatFlow(value)} gpm`;
 }
 
 function feet(value: number): string {
@@ -191,14 +190,13 @@ export function buildTestHeaderPdf(input: TestHeaderPdfInput): Uint8Array {
   y += cite.length * 11 + 8;
 
   y = heading(doc, '1  —  Pump and test header parameters', y);
-  const scheduleLabel = result.schedule === 'sch10' ? 'Schedule 10' : 'Schedule 40';
-  const diameterNote = result.diameterSource === 'astm' ? 'ASTM steel' : 'Workbook diameter';
+  const scheduleLabel = result.schedule === 'sch10' ? 'Sch 10' : 'Sch 40';
   y = drawTable(doc, y + 2, {
     body: [
       ['Pump rating', gpm(result.pump.ratingGpm), 'Rated pressure', result.ratedPressurePsi == null ? 'Not entered' : psi(result.ratedPressurePsi, 2)],
       ['Maximum test flow (150%)', gpm(result.maxTestFlowGpm), 'Hose streams', count(result.hoseStreams)],
       ['Hose / valve size', sizeLabel(result.hoseValveSize), 'Nozzle size and coefficient', `${sizeLabel(result.nozzleDiameterIn)}   ·   c = ${formatNumber(result.nozzleCoefficient, 2)}`],
-      ['Header pipe', `${sizeLabel(result.pipeSizeIn)}  ${scheduleLabel}`, 'Inside diameter', `${formatNumber(result.insideDiameterIn, 3)} in (${diameterNote})`],
+      ['Header pipe', `${sizeLabel(result.pipeSizeIn)}  ${scheduleLabel}`, 'Nominal ID', `${formatNumber(result.insideDiameterIn, 3)} in`],
       ['C-factor (Hazen–Williams)', count(result.cFactor), 'Pipe length', feet(result.pipeLengthFt)],
       ['Hose length', feet(result.hoseLengthFt), 'Pump / header elevation', `${feet(result.pumpElevationFt)}  /  ${feet(result.headerElevationFt)}`],
     ],

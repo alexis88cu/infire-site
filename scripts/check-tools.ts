@@ -5,7 +5,7 @@
 import { firePumpAmps } from '../src/lib/tools/amps';
 import { affinity } from '../src/lib/tools/affinity';
 import { axisTicks, flowAtPressure, flowAtZero, niceFlowAxis, pitotFlow, pressureAtFlow, pressureAxisMax, supplyError } from '../src/lib/tools/flow';
-import { roundTo } from '../src/lib/tools/format';
+import { formatFlow, roundTo } from '../src/lib/tools/format';
 import { hoseFlow, hoseTotals } from '../src/lib/tools/hose';
 import { gallonsPerFoot, segmentVolume, sumSegments } from '../src/lib/tools/pipe';
 import { circulationRelief, pumpAccessories } from '../src/lib/tools/data/nfpa20-pump';
@@ -269,6 +269,11 @@ if (isTestHeaderError(header)) {
   check('header pitot', roundTo(header.pitotPsi, 6), 17.908548);
   check('header required 6', roundTo(header.requiredPsi, 6), 85.469747);
   check('header required 2', roundTo(header.requiredPsi, 2), 85.47);
+  check('flow keeps 37.5', formatFlow(37.5), '37.5');
+  check('flow whole 1500', formatFlow(1500), '1,500');
+  check('flow whole 375', formatFlow(375), '375');
+  const smallPump = calculateTestHeader({ ...EXAMPLE_INPUT, pumpGpm: 25, pipeSizeIn: 1, hoseStreams: 1, hoseValveSize: 1.5, nozzleDiameterIn: 1.125, quantities: { ...EXAMPLE_INPUT.quantities, 'fl-90': 0, 'fl-tee': 0 } });
+  check('25 gpm flow', isTestHeaderError(smallPump) ? '' : formatFlow(smallPump.maxTestFlowGpm), '37.5');
   check('header status', header.status, 'pass');
   check('header margin', roundTo(header.marginAt150Psi ?? NaN, 2), 90.03);
   check('header floor', roundTo(header.pressureAt150Psi ?? NaN, 2), 175.5);
