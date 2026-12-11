@@ -61,9 +61,25 @@ export default function TrapezeTool() {
         <button type="button" className={mode === 'table' ? 'tool-btn' : 'tool-btn-ghost'} onClick={() => setMode('table')}>Table 17.3.1(a)</button>
         <button type="button" className={mode === 'custom' ? 'tool-btn' : 'tool-btn-ghost'} onClick={() => setMode('custom')}>Custom span and load</button>
       </div>
+      <div className="trap-layout">
+        <figure className="tool-card trap-schematic">
+          <TrapezeDiagram
+            spanFt={mode === 'table' ? (parseMeasure(span) ?? 0) : (parseMeasure(customSpan) ?? 0)}
+            loadFt={mode === 'table' ? ((parseMeasure(span) ?? 0) / 2) : (parseMeasure(fromSupport) ?? 0)}
+            member={mode === 'table'
+              ? ('error' in table ? 'Check span and pipe' : (recommendMembers(table.required).pipes[0]?.label ?? recommendMembers(table.required).angle?.label ?? 'No listed member'))
+              : ('error' in custom ? 'Check span and load' : (custom.members.pipes[0]?.label ?? custom.members.angle?.label ?? 'No listed member'))}
+            pipeLabel={mode === 'table' ? `${pipe || '—'} in ${schedule === 'sch10' ? 'Sch 10' : 'Sch 40'}` : `${NOMINALS.find(item => item.nominal === weightSize)?.label ?? weightSize} in`}
+            loadText={mode === 'custom' && !('error' in custom) ? `${formatNumber(custom.loadLb, 2)} lb point load` : 'Basis: 15 ft + 250 lb'}
+            adequate={mode === 'table'
+              ? (!('error' in table) && !recommendMembers(table.required).none)
+              : (!('error' in custom) && !custom.members.none)}
+          />
+        </figure>
+        <div>
       {mode === 'table' ? (
         <>
-          <div className="tool-grid" style={{ marginTop: '1rem' }}>
+          <div className="tool-grid">
             <Field label="Pipe schedule">
               <select className="tool-select" value={schedule} onChange={event => setSchedule(event.target.value as TrapezeSchedule)}>
                 <option value="sch10">Schedule 10</option>
@@ -113,7 +129,6 @@ export default function TrapezeTool() {
             </Field>
           </div>
           <div className="tool-card" style={{ marginTop: '1rem' }}>
-            <Beam span={parseMeasure(customSpan) ?? 0} from={parseMeasure(fromSupport) ?? 0} />
             {'error' in custom ? <p className="tool-error">{custom.error}</p> : (
               <>
                 <p>Point load {formatNumber(custom.loadLb, 2)} lb, including the 250 lb allowance.</p>
@@ -124,6 +139,8 @@ export default function TrapezeTool() {
           </div>
         </>
       )}
+        </div>
+      </div>
       <p className="tool-note" style={{ marginTop: '1rem' }}>
         This checks bending only. It does not check deflection, the ceiling attachment, seismic bracing, or lateral load. The trapeze member’s available section modulus has to be at least the required value. Another shape is acceptable when its section modulus is at least that large. Set a steel angle with the long leg vertical, and keep the member from slipping. Listed pipe sizes are {TRAPEZE_PIPE_SIZES.join(', ')} inches. The filled-in weight is nominal steel plus water at 8.34 lb/gal — override it when the pipe differs.
       </p>
@@ -144,14 +161,56 @@ function Members({ required }: { required: number }) {
   );
 }
 
-function Beam({ span, from }: { span: number; from: number }) {
-  const x = span > 0 ? 40 + (180 * Math.min(Math.max(from, 0), span)) / span : 130;
+function TrapezeDiagram({
+  spanFt, loadFt, member, pipeLabel, loadText, adequate,
+}: {
+  spanFt: number;
+  loadFt: number;
+  member: string;
+  pipeLabel: string;
+  loadText: string;
+  adequate: boolean;
+}) {
+  const spanOk = Number.isFinite(spanFt) && spanFt > 0;
+  const ratio = spanOk ? Math.min(0.92, Math.max(0.08, loadFt / spanFt)) : 0.5;
+  const x1 = 90;
+  const x2 = 310;
+  const xLoad = x1 + (x2 - x1) * ratio;
+  const beamY = 168;
+  const color = adequate ? '#3fb950' : '#f08080';
+  const spanText = spanOk ? `${formatNumber(spanFt, 2)} ft` : '— ft';
+  const locText = spanOk && Number.isFinite(loadFt) ? `${formatNumber(loadFt, 2)} ft` : '— ft';
   return (
-    <svg viewBox="0 0 260 70" width="260" height="70" aria-hidden="true">
-      <line x1="40" y1="28" x2="220" y2="28" stroke="#f3793d" strokeWidth="3" />
-      <path d="M40 28v16M220 28v16" stroke="#8a94a6" />
-      <path d={`M${x} 10v18`} stroke="#fff" />
-      <text x="130" y="62" textAnchor="middle" fill="#8a94a6" fontSize="11">span a · load at b</text>
+    <svg viewBox="0 0 680 470" role="img" aria-label="Trapeze hanger side elevation" data-testid="trapeze-diagram" style={{ width: '100%', height: 'auto', display: 'block' }}>
+      <line x1={x1} y1="46" x2={x2} y2="46" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
+      <line x1={x1} y1="46" x2={x1} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
+      <line x1={x2} y1="46" x2={x2} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
+      <text x={(x1 + x2) / 2} y="34" textAnchor="middle" fill="#e7eef6" fontSize="14" fontWeight="700">Span {spanText}</text>
+      <line x1={x1} y1="78" x2={xLoad} y2="78" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
+      <line x1={xLoad} y1="78" x2={xLoad} y2={beamY - 18} stroke="#93a0b0" strokeWidth="1" />
+      <text x={(x1 + xLoad) / 2} y="70" textAnchor="middle" fill="#e7eef6" fontSize="13" fontWeight="700">Load at {locText}</text>
+      <path d={`M ${x1 - 18} ${beamY + 36} L ${x1} ${beamY} L ${x1 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
+      <path d={`M ${x2 - 18} ${beamY + 36} L ${x2} ${beamY} L ${x2 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
+      <rect x={x1 - 28} y={beamY - 12} width={x2 - x1 + 56} height="14" rx="2" fill="#2c3644" stroke={color} strokeWidth="2.2" />
+      <path d={`M ${xLoad} ${beamY - 34} L ${xLoad - 10} ${beamY - 16} L ${xLoad + 10} ${beamY - 16} Z`} fill={ORANGE} />
+      <line x1={xLoad} y1={beamY + 2} x2={xLoad} y2="292" stroke="#d5dde6" strokeWidth="2" />
+      <path d={`M ${xLoad - 16} 292 L ${xLoad - 22} 318 L ${xLoad + 22} 318 L ${xLoad + 16} 292`} fill="none" stroke="#d5dde6" strokeWidth="1.8" />
+      <circle cx={xLoad} cy="336" r="22" fill="#1a6cb5" fillOpacity="0.8" stroke="#d5dde6" strokeWidth="5" />
+      <text x="430" y="146" fill={color} fontSize="14" fontWeight="700">Trapeze member</text>
+      <text x="430" y="166" fill="#e7eef6" fontSize="13">{member}</text>
+      <text x="430" y="186" fill={color} fontSize="13">{adequate ? 'Adequate' : 'Not adequate'}</text>
+      <path d={`M 418 158 L ${x2 + 8} ${beamY - 5}`} fill="none" stroke={color} strokeWidth="1.3" />
+      <text x="430" y="300" fill="#e7eef6" fontSize="14" fontWeight="700">Pipe supported</text>
+      <text x="430" y="320" fill="#f3793d" fontSize="13">{pipeLabel}</text>
+      <text x="430" y="340" fill="#9bd4ff" fontSize="13">{loadText}</text>
+      <path d={`M 418 318 L ${xLoad + 28} 330`} fill="none" stroke="#9bd4ff" strokeWidth="1.3" />
+      <defs>
+        <marker id="trap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0.5 1 L9 5 L0.5 9 Z" fill="#93a0b0" />
+        </marker>
+      </defs>
     </svg>
   );
 }
+
+const ORANGE = '#f3793d';

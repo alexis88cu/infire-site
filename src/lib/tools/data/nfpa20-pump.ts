@@ -77,6 +77,11 @@ export function pumpAccessories(ratingGpm: number): PumpAccessoryRow | undefined
   return PUMP_ACCESSORIES.find(item => item.ratingGpm === ratingGpm);
 }
 
+/** Circulation relief nominal size. ¾ in through 2,500 gpm and 1 in from 3,000 gpm, per NFPA 20 §4.12. */
+export function circulationRelief(ratingGpm: number): string {
+  return ratingGpm >= 3000 ? '1' : '0.75';
+}
+
 export function hoseValveLabel(rowData: PumpAccessoryRow): string {
   return `${rowData.hoseValveCount} — ${rowData.hoseValveSize}`;
 }

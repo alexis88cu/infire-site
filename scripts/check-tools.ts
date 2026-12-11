@@ -8,7 +8,7 @@ import { axisTicks, flowAtPressure, flowAtZero, niceFlowAxis, pitotFlow, pressur
 import { roundTo } from '../src/lib/tools/format';
 import { hoseFlow, hoseTotals } from '../src/lib/tools/hose';
 import { gallonsPerFoot, segmentVolume, sumSegments } from '../src/lib/tools/pipe';
-import { pumpAccessories } from '../src/lib/tools/data/nfpa20-pump';
+import { circulationRelief, pumpAccessories } from '../src/lib/tools/data/nfpa20-pump';
 import { DEFAULT_SETTINGS, emptyScope, evalScientific, formatExact, isSciFailure } from '../src/lib/tools/scientific';
 import { tankCubicInches, volumesFromCubicInches } from '../src/lib/tools/tank';
 import { customTrapeze, lookupTrapeze, requiredSectionModulus } from '../src/lib/tools/trapeze';
@@ -84,6 +84,9 @@ check('multi-segment gal', multi.gallons, 25.58);
 
 const pump250 = pumpAccessories(250);
 check('pump 250 suction', pump250?.suction, '3½');
+check('circ 2500', circulationRelief(2500), '0.75');
+check('circ 3000', circulationRelief(3000), '1');
+check('circ 25', circulationRelief(25), '0.75');
 check('pump 250 discharge', pump250?.discharge, '3');
 check('pump 250 relief', pump250?.mainRelief, '2');
 check('pump 250 header', pump250?.headerSupply, '3');

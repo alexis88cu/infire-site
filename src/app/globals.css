@@ -313,12 +313,19 @@ input, textarea, button { font-family: var(--font); }
 .tank-figure svg { width: 100%; height: auto; display: block; }
 .tank-form { order: 1; }
 .tank-figure { order: 2; }
+.gpm-readout { text-align: center; font-weight: 900; font-size: clamp(1.7rem, 5vw, 2.5rem); letter-spacing: -0.03em; color: #f3793d; margin: 0.2rem 0 0.35rem; }
+.gpm-slider { width: 100%; accent-color: #f3793d; height: 28px; }
+.gpm-marks { position: relative; height: 10px; margin: 0.15rem 0.4rem 0.2rem; }
+.gpm-marks span { position: absolute; top: 0; width: 2px; height: 8px; background: #3a4452; transform: translateX(-1px); }
+.gpm-marks span.on { background: #f3793d; height: 10px; }
+.pump-schematic, .trap-schematic { overflow: hidden; }
+.trap-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1rem; align-items: start; }
 .print-only { display: none; }
 @media (max-width: 900px) {
   .tools-grid { grid-template-columns: 1fr 1fr; }
   .tool-grid, .seg-row { grid-template-columns: 1fr 1fr; }
   .seg-row .seg-wide { grid-column: 1 / -1; }
-  .tank-layout { grid-template-columns: 1fr; }
+  .tank-layout, .trap-layout { grid-template-columns: 1fr; }
   .tank-layout .tool-grid { grid-template-columns: 1fr 1fr; }
   .tank-figure { order: -1; }
 }
