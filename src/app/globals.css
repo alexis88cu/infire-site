@@ -318,11 +318,45 @@ input, textarea, button { font-family: var(--font); }
 .gpm-marks { position: relative; height: 10px; margin: 0.15rem 0.4rem 0.2rem; }
 .gpm-marks span { position: absolute; top: 0; width: 2px; height: 8px; background: #3a4452; transform: translateX(-1px); }
 .gpm-marks span.on { background: #f3793d; height: 10px; }
-.pump-schematic, .trap-schematic { overflow: hidden; }
-.pump-mobile { display: none; }
-@media (max-width: 800px) {
-  .pump-desktop { display: none; }
-  .pump-mobile { display: block; }
+.trap-schematic { overflow: hidden; }
+.pump-room-scroll {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+  background: #faf8f5;
+  border: 1px solid rgba(20, 24, 28, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  -webkit-overflow-scrolling: touch;
+}
+.pump-room { position: relative; min-width: 720px; width: 100%; aspect-ratio: 16 / 9; }
+.pump-room img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.pump-callout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  color: #991b1b;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(153, 27, 27, 0.45);
+  border-radius: 999px;
+  box-shadow: 0 1px 2px rgba(20, 16, 12, 0.18);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding: 0.12rem 0.38rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pump-callout-muted {
+  color: #4d5966;
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(77, 89, 102, 0.35);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.08rem 0.32rem;
 }
 .trap-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1rem; align-items: start; }
 .print-only { display: none; }
