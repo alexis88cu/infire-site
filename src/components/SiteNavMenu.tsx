@@ -8,6 +8,7 @@ export default function SiteNavMenu({ showTraining, showNicetPrep, accountLabel 
   const links = [
     ['/portfolio', 'Portfolio'],
     ['/blog', 'Blog'],
+    ['/tools', 'Tools'],
     ...(showNicetPrep ? [['/nicet-prep', 'NICET Prep']] : []),
     ...(showTraining ? [['/training', 'Training']] : []),
     ['/subscribe', 'Subscribe'],
@@ -29,7 +30,7 @@ export default function SiteNavMenu({ showTraining, showNicetPrep, accountLabel 
       </button>
       <div className={`nav-links${open ? ' nav-open' : ''}`}>
         {links.map(([href, label]) => (
-          <a key={href} href={href} className="nav-link" data-testid={href === '/account' ? 'nav-account' : href === '/training' ? 'nav-training' : href === '/nicet-prep' ? 'nav-nicet-prep' : undefined} onClick={close}>
+          <a key={href} href={href} className="nav-link" data-testid={href === '/account' ? 'nav-account' : href === '/training' ? 'nav-training' : href === '/nicet-prep' ? 'nav-nicet-prep' : href === '/tools' ? 'nav-tools' : undefined} onClick={close}>
             {label}
           </a>
         ))}
