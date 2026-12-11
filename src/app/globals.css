@@ -319,6 +319,11 @@ input, textarea, button { font-family: var(--font); }
 .gpm-marks span { position: absolute; top: 0; width: 2px; height: 8px; background: #3a4452; transform: translateX(-1px); }
 .gpm-marks span.on { background: #f3793d; height: 10px; }
 .pump-schematic, .trap-schematic { overflow: hidden; }
+.pump-mobile { display: none; }
+@media (max-width: 800px) {
+  .pump-desktop { display: none; }
+  .pump-mobile { display: block; }
+}
 .trap-layout { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 1rem; align-items: start; }
 .print-only { display: none; }
 @media (max-width: 900px) {

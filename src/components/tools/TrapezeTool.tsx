@@ -70,7 +70,7 @@ export default function TrapezeTool() {
               ? ('error' in table ? 'Check span and pipe' : (recommendMembers(table.required).pipes[0]?.label ?? recommendMembers(table.required).angle?.label ?? 'No listed member'))
               : ('error' in custom ? 'Check span and load' : (custom.members.pipes[0]?.label ?? custom.members.angle?.label ?? 'No listed member'))}
             pipeLabel={mode === 'table' ? `${pipe || '—'} in ${schedule === 'sch10' ? 'Sch 10' : 'Sch 40'}` : `${NOMINALS.find(item => item.nominal === weightSize)?.label ?? weightSize} in`}
-            loadText={mode === 'custom' && !('error' in custom) ? `${formatNumber(custom.loadLb, 2)} lb point load` : 'Basis: 15 ft + 250 lb'}
+            loadText={mode === 'custom' && !('error' in custom) ? `${formatNumber(custom.loadLb, 2)} lb point load` : tableLoadText(schedule, pipe)}
             adequate={mode === 'table'
               ? (!('error' in table) && !recommendMembers(table.required).none)
               : (!('error' in custom) && !custom.members.none)}
@@ -185,25 +185,25 @@ function TrapezeDiagram({
       <line x1={x1} y1="46" x2={x2} y2="46" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
       <line x1={x1} y1="46" x2={x1} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
       <line x1={x2} y1="46" x2={x2} y2={beamY} stroke="#93a0b0" strokeWidth="1" />
-      <text x={(x1 + x2) / 2} y="34" textAnchor="middle" fill="#e7eef6" fontSize="14" fontWeight="700">Span {spanText}</text>
+      <text x={(x1 + x2) / 2} y="34" textAnchor="middle" fill="#e7eef6" fontSize="15" fontWeight="700">Span {spanText}</text>
       <line x1={x1} y1="78" x2={xLoad} y2="78" stroke="#93a0b0" strokeWidth="1.3" markerStart="url(#trap-arrow)" markerEnd="url(#trap-arrow)" />
       <line x1={xLoad} y1="78" x2={xLoad} y2={beamY - 18} stroke="#93a0b0" strokeWidth="1" />
-      <text x={(x1 + xLoad) / 2} y="70" textAnchor="middle" fill="#e7eef6" fontSize="13" fontWeight="700">Load at {locText}</text>
+      <text x={(x1 + xLoad) / 2} y="70" textAnchor="middle" fill="#e7eef6" fontSize="14" fontWeight="700">Location {locText}</text>
       <path d={`M ${x1 - 18} ${beamY + 36} L ${x1} ${beamY} L ${x1 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
       <path d={`M ${x2 - 18} ${beamY + 36} L ${x2} ${beamY} L ${x2 + 18} ${beamY + 36} Z`} fill="#24303c" stroke="#d5dde6" strokeWidth="1.6" />
       <rect x={x1 - 28} y={beamY - 12} width={x2 - x1 + 56} height="14" rx="2" fill="#2c3644" stroke={color} strokeWidth="2.2" />
       <path d={`M ${xLoad} ${beamY - 34} L ${xLoad - 10} ${beamY - 16} L ${xLoad + 10} ${beamY - 16} Z`} fill={ORANGE} />
-      <line x1={xLoad} y1={beamY + 2} x2={xLoad} y2="292" stroke="#d5dde6" strokeWidth="2" />
-      <path d={`M ${xLoad - 16} 292 L ${xLoad - 22} 318 L ${xLoad + 22} 318 L ${xLoad + 16} 292`} fill="none" stroke="#d5dde6" strokeWidth="1.8" />
-      <circle cx={xLoad} cy="336" r="22" fill="#1a6cb5" fillOpacity="0.8" stroke="#d5dde6" strokeWidth="5" />
-      <text x="430" y="146" fill={color} fontSize="14" fontWeight="700">Trapeze member</text>
-      <text x="430" y="166" fill="#e7eef6" fontSize="13">{member}</text>
-      <text x="430" y="186" fill={color} fontSize="13">{adequate ? 'Adequate' : 'Not adequate'}</text>
-      <path d={`M 418 158 L ${x2 + 8} ${beamY - 5}`} fill="none" stroke={color} strokeWidth="1.3" />
-      <text x="430" y="300" fill="#e7eef6" fontSize="14" fontWeight="700">Pipe supported</text>
-      <text x="430" y="320" fill="#f3793d" fontSize="13">{pipeLabel}</text>
-      <text x="430" y="340" fill="#9bd4ff" fontSize="13">{loadText}</text>
-      <path d={`M 418 318 L ${xLoad + 28} 330`} fill="none" stroke="#9bd4ff" strokeWidth="1.3" />
+      <line x1={xLoad} y1={beamY + 2} x2={xLoad} y2="286" stroke="#d5dde6" strokeWidth="2.2" />
+      <path d={`M ${xLoad - 7} 286 L ${xLoad - 7} 304 Q ${xLoad - 26} 330 ${xLoad} 338 Q ${xLoad + 26} 330 ${xLoad + 7} 304 L ${xLoad + 7} 286`} fill="none" stroke="#d5dde6" strokeWidth="1.8" />
+      <circle cx={xLoad} cy="326" r="18" fill="#1a6cb5" fillOpacity="0.85" stroke="#d5dde6" strokeWidth="5" />
+      <text x="400" y="138" fill={color} fontSize="15" fontWeight="700">Trapeze Material</text>
+      <text x="400" y="158" fill="#e7eef6" fontSize="14">{member}</text>
+      <text x="400" y="178" fill={color} fontSize="14">{adequate ? 'Section modulus adequate' : 'Section modulus inadequate'}</text>
+      <path d={`M 392 156 L ${Math.min(x2 + 6, 380)} ${beamY - 5}`} fill="none" stroke={color} strokeWidth="1.4" />
+      <text x="400" y="292" fill="#e7eef6" fontSize="15" fontWeight="700">Pipe to be Supported</text>
+      <text x="400" y="312" fill="#f3793d" fontSize="14">{pipeLabel}</text>
+      <text x="400" y="332" fill="#9bd4ff" fontSize="14">{loadText}</text>
+      <path d={`M 392 310 L ${xLoad + 24} 322`} fill="none" stroke="#9bd4ff" strokeWidth="1.4" />
       <defs>
         <marker id="trap-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0.5 1 L9 5 L0.5 9 Z" fill="#93a0b0" />
@@ -214,3 +214,11 @@ function TrapezeDiagram({
 }
 
 const ORANGE = '#f3793d';
+
+function tableLoadText(schedule: TrapezeSchedule, pipe: string): string {
+  const size = parseMeasure(pipe);
+  const nominal = NOMINALS.find(item => size != null && Math.abs(item.size - size) < 0.01)?.nominal;
+  const dims = nominal ? sizeByNominal(schedule === 'sch10' ? 'steel-10' : 'steel-40', nominal) : undefined;
+  if (!dims) return '15 ft pipe + 250 lb';
+  return `${formatNumber(waterFilledSteelWeight(dims) * 15 + 250, 0)} lb water-filled`;
+}
