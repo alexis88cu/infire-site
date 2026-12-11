@@ -2,10 +2,17 @@ import { redirect } from 'next/navigation';
 import AccountCancel from '@/components/AccountCancel';
 import { hasMemberAccess } from '@/lib/content-store';
 import { currentMember } from '@/lib/member';
+import { pageMetadata } from '@/lib/metadata';
 import { fetchSubscriptionBilling } from '@/lib/paypal';
 import { newsletterPrice, techLevelPrepBenefit, techLevelPrepUrl } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = pageMetadata({
+  title: 'Your Account | Infire Inc.',
+  description: 'View your Infire Weekly membership status and manage your subscription.',
+  path: '/account',
+});
 
 const STATUS_LABEL: Record<string, string> = {
   active: 'Active',

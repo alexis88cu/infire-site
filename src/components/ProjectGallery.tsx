@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 interface Props {
   images: string[];
@@ -9,7 +9,18 @@ interface Props {
 
 export default function ProjectGallery({ images, projectName }: Props) {
   const [lightbox, setLightbox] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
   const mainImg = images[0];
+
+  useEffect(() => {
+    if (!lightbox) return;
+    closeRef.current?.focus();
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') setLightbox(false);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
 
   if (!mainImg) {
     return (
@@ -53,6 +64,9 @@ export default function ProjectGallery({ images, projectName }: Props) {
       {/* Lightbox */}
       {lightbox && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={projectName}
           onClick={() => setLightbox(false)}
           style={{
             position: 'fixed', inset: 0, zIndex: 9999,
@@ -68,6 +82,9 @@ export default function ProjectGallery({ images, projectName }: Props) {
             onClick={e => e.stopPropagation()}
           />
           <button
+            ref={closeRef}
+            type="button"
+            aria-label="Close"
             onClick={() => setLightbox(false)}
             style={{
               position: 'absolute', top: '1.25rem', right: '1.25rem',

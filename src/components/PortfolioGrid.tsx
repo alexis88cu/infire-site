@@ -45,6 +45,7 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
         </div>
         <input
           type="text"
+          aria-label="Search projects or cities"
           placeholder="Search projects or cities..."
           value={search}
           onChange={e => setSearch(e.target.value)}
@@ -60,10 +61,34 @@ export default function PortfolioGrid({ projects }: { projects: Project[] }) {
         </span>
       </div>
 
-      {/* Grid */}
-      <div className="card-grid">
-        {filtered.map(p => <ProjectCard key={p.slug} project={p} />)}
-      </div>
+      {filtered.length === 0 ? (
+        <div style={{
+          background: 'var(--dark2)',
+          border: '1px solid var(--border)',
+          borderRadius: '12px',
+          padding: '3rem 1.5rem',
+          textAlign: 'center',
+        }}>
+          <h2 style={{ fontSize: '1.2rem', fontWeight: 800, marginBottom: '0.5rem' }}>
+            No projects found matching your search
+          </h2>
+          <p style={{ color: 'var(--gray)', fontSize: '0.9rem', marginBottom: '1.25rem' }}>
+            Try another name, city, or sector.
+          </p>
+          <button
+            type="button"
+            onClick={() => { setFilter('All'); setSearch(''); }}
+            className="btn-primary"
+            style={{ border: 'none', cursor: 'pointer' }}
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="card-grid">
+          {filtered.map(p => <ProjectCard key={p.slug} project={p} />)}
+        </div>
+      )}
     </div>
   );
 }

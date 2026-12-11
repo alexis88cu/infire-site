@@ -1,16 +1,17 @@
-import type { Metadata } from 'next';
 import TrainingQuiz from '@/components/TrainingQuiz';
 import { canViewTraining, currentMember } from '@/lib/member';
+import { pageMetadata } from '@/lib/metadata';
 import { NFPA_STANDARDS, NFPA_VERIFIED_ON, nfpaUrl } from '@/lib/nfpa';
 import { PASS_PERCENT, QUIZ_LENGTH, TRAINING_STANDARDS } from '@/lib/training';
 import { techLevelPrepBenefit } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: 'Training | NFPA Fire Protection Quiz | Infire Inc.',
   description: 'Monthly NFPA quiz for active Infire Weekly subscribers: 10 questions with answers and explanations.',
-};
+  path: '/training',
+});
 
 function Paywall({ signedIn }: { signedIn: boolean }) {
   return (

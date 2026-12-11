@@ -3,16 +3,16 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import ProjectGallery from '@/components/ProjectGallery';
 import SourcesList from '@/components/SourcesList';
+import { pageMetadata } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const p = getProject(params.slug);
   if (!p) return {};
-  return {
-    title: p.seoTitle || `${p.projectName} | Infire Inc.`,
-    description: p.seoDescription || p.description?.slice(0, 155),
-  };
+  const title = p.seoTitle || `${p.projectName} | Infire Inc.`;
+  const description = p.seoDescription || p.description?.slice(0, 155) || `${p.projectName} fire protection project by Infire Inc.`;
+  return pageMetadata({ title, description, path: `/portfolio/${p.slug}` });
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {

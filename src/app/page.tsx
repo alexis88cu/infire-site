@@ -1,6 +1,13 @@
 import { getFeaturedProjects, getArticles, getSiteMetrics, fmtDate } from '@/lib/data';
+import { pageMetadata } from '@/lib/metadata';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = pageMetadata({
+  title: 'Infire Inc. | Fire Protection Engineers — Miami, FL',
+  description: 'Full-service fire protection engineering firm based in Miami. NFPA 13, 14, 20, 25 design and inspection across South Florida.',
+  path: '/',
+});
 
 export default function HomePage() {
   const featured = getFeaturedProjects();
@@ -61,7 +68,9 @@ export default function HomePage() {
                   </div>
                 )}
                 <div style={{position:'absolute',inset:0,background:'linear-gradient(to top,rgba(13,17,23,0.6) 0%,transparent 50%)'}}/>
-                <div style={{position:'absolute',top:'12px',right:'12px'}}><span className="badge badge-orange">{p.sector}</span></div>
+                <div style={{position:'absolute',top:'12px',right:'12px',left:'12px',display:'flex',justifyContent:'flex-end'}}>
+                  <span className="badge badge-on-photo">{p.sector}</span>
+                </div>
               </div>
               <div style={{padding:'1.25rem'}}>
                 <h3 style={{fontSize:'1rem',fontWeight:700,marginBottom:'0.3rem'}}>{p.projectName}</h3>

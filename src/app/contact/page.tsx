@@ -1,10 +1,11 @@
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 import { customerServiceEmail } from '@/lib/site';
 
-export const metadata: Metadata = {
-  title: 'Contact | Infire Inc. Fire Protection Engineering',
+export const metadata = pageMetadata({
+  title: 'Contact Infire Inc. | Fire Protection Engineering',
   description: 'Get in touch with Infire Inc. for fire protection engineering, design, and inspection services in Miami and South Florida.',
-};
+  path: '/contact',
+});
 
 const contactInfo: { icon: string; label: string; value: string; href?: string }[] = [
   { icon: '📍', label: 'Location', value: 'Miami, Florida' },
@@ -63,30 +64,30 @@ export default function ContactPage() {
           <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginBottom: '1.5rem' }}>Send a Message</h2>
           <form action="https://formspree.io/f/mvzwqbbo" method="POST">
             {[
-              { id: 'name', label: 'Name', type: 'text', placeholder: 'John Smith' },
-              { id: 'email', label: 'Email', type: 'email', placeholder: 'john@company.com' },
-              { id: 'company', label: 'Company / Project', type: 'text', placeholder: 'ABC Developers' },
-              { id: 'phone', label: 'Phone (optional)', type: 'tel', placeholder: '(305) 000-0000' },
+              { id: 'name', label: 'Name', type: 'text', placeholder: 'John Smith', required: true },
+              { id: 'email', label: 'Email', type: 'email', placeholder: 'john@company.com', required: true },
+              { id: 'company', label: 'Company / Project', type: 'text', placeholder: 'ABC Developers', required: true },
+              { id: 'phone', label: 'Phone (optional)', type: 'tel', placeholder: '(305) 000-0000', required: false },
             ].map(f => (
               <div key={f.id} style={{ marginBottom: '1rem' }}>
                 <label htmlFor={f.id} style={{ display: 'block', fontSize: '0.82rem',
                   color: 'var(--gray)', marginBottom: '0.3rem' }}>{f.label}</label>
-                <input id={f.id} name={f.id} type={f.type} placeholder={f.placeholder} style={{
+                <input id={f.id} name={f.id} type={f.type} placeholder={f.placeholder} required={f.required} style={{
                   width: '100%', background: 'var(--dark2)', border: '1px solid var(--border)',
                   borderRadius: '7px', padding: '10px 12px', color: '#fff',
-                  fontSize: '0.88rem', outline: 'none'
+                  fontSize: '0.88rem', outline: 'none', scrollMarginTop: '88px'
                 }} />
               </div>
             ))}
             <div style={{ marginBottom: '1.25rem' }}>
               <label htmlFor="message" style={{ display: 'block', fontSize: '0.82rem',
                 color: 'var(--gray)', marginBottom: '0.3rem' }}>Tell us about your project</label>
-              <textarea id="message" name="message" rows={4}
+              <textarea id="message" name="message" rows={4} required
                 placeholder="Building type, location, scope of work, timeline..."
                 style={{
                   width: '100%', background: 'var(--dark2)', border: '1px solid var(--border)',
                   borderRadius: '7px', padding: '10px 12px', color: '#fff',
-                  fontSize: '0.88rem', outline: 'none', resize: 'vertical'
+                  fontSize: '0.88rem', outline: 'none', resize: 'vertical', scrollMarginTop: '88px'
                 }} />
             </div>
             <button type="submit" style={{
