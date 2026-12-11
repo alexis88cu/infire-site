@@ -1,14 +1,17 @@
 /**
- * Verification for the nine engineering tools.
+ * Verification for the ten engineering tools.
  * Run: npx --yes tsx scripts/check-tools.ts
  */
 import { firePumpAmps } from '../src/lib/tools/amps';
 import { affinity } from '../src/lib/tools/affinity';
 import { axisTicks, flowAtPressure, flowAtZero, niceFlowAxis, pitotFlow, pressureAtFlow, pressureAxisMax, supplyError } from '../src/lib/tools/flow';
-import { roundTo } from '../src/lib/tools/format';
+import { formatFlow, roundTo } from '../src/lib/tools/format';
 import { hoseFlow, hoseTotals } from '../src/lib/tools/hose';
 import { gallonsPerFoot, segmentVolume, sumSegments } from '../src/lib/tools/pipe';
 import { circulationRelief, pumpAccessories } from '../src/lib/tools/data/nfpa20-pump';
+import { HEADER_PIPE_SIZES, TEST_HEADER_PUMPS, fittingEquivalent, sizeLabel } from '../src/lib/tools/data/test-header-tables';
+import { EXAMPLE_INPUT, calculateTestHeader, isTestHeaderError } from '../src/lib/tools/test-header';
+import { buildTestHeaderPdf } from '../src/lib/tools/test-header-pdf';
 import { DEFAULT_SETTINGS, emptyScope, evalScientific, formatExact, isSciFailure } from '../src/lib/tools/scientific';
 import { tankCubicInches, volumesFromCubicInches } from '../src/lib/tools/tank';
 import { customTrapeze, lookupTrapeze, requiredSectionModulus } from '../src/lib/tools/trapeze';
@@ -250,6 +253,108 @@ const div0 = evalScientific('1/0');
 check('div0', div0.ok, false);
 const tan90 = evalScientific('tan(90)');
 check('tan90', isSciFailure(tan90) ? tan90.error : '', 'DOMAIN');
+
+const header = calculateTestHeader(EXAMPLE_INPUT);
+if (isTestHeaderError(header)) {
+  failures.push(`header example: ${header.error}`);
+} else {
+  check('header eq', header.totalEquivalentFt, 475);
+  check('header Q', header.maxTestFlowGpm, 1500);
+  check('header q', header.flowPerHoseGpm, 375);
+  check('header hose', header.hoseLossPsi, 28.125);
+  check('header elev', header.elevationPsi, 0.866);
+  check('header per ft', roundTo(header.pipeLossPerFt, 6), 0.074479);
+  check('header pipe', roundTo(header.pipeLossPsi, 6), 35.377696);
+  check('header valve', roundTo(header.valveLossPsi, 6), 3.192503);
+  check('header pitot', roundTo(header.pitotPsi, 6), 17.908548);
+  check('header required 6', roundTo(header.requiredPsi, 6), 85.469747);
+  check('header required 2', roundTo(header.requiredPsi, 2), 85.47);
+  check('flow keeps 37.5', formatFlow(37.5), '37.5');
+  check('flow whole 1500', formatFlow(1500), '1,500');
+  check('flow whole 375', formatFlow(375), '375');
+  const smallPump = calculateTestHeader({ ...EXAMPLE_INPUT, pumpGpm: 25, pipeSizeIn: 1, hoseStreams: 1, hoseValveSize: 1.5, nozzleDiameterIn: 1.125, quantities: { ...EXAMPLE_INPUT.quantities, 'fl-90': 0, 'fl-tee': 0 } });
+  check('25 gpm flow', isTestHeaderError(smallPump) ? '' : formatFlow(smallPump.maxTestFlowGpm), '37.5');
+  check('header status', header.status, 'pass');
+  check('header margin', roundTo(header.marginAt150Psi ?? NaN, 2), 90.03);
+  check('header floor', roundTo(header.pressureAt150Psi ?? NaN, 2), 175.5);
+  check('header turns', header.directionChanges, 20);
+  check('header id', header.insideDiameterIn, 6.065);
+  const excel = {
+    per: 0.0744793602462973,
+    pipe: 35.3776961169912,
+    valve: 3.19250294797295,
+    pitot: 17.9085475944776,
+    total: 85.4697466594417,
+  };
+  check('header per close', Math.abs(header.pipeLossPerFt - excel.per) < 1e-9, true);
+  check('header pipe close', Math.abs(header.pipeLossPsi - excel.pipe) < 1e-9, true);
+  check('header valve close', Math.abs(header.valveLossPsi - excel.valve) < 1e-9, true);
+  check('header pitot close', Math.abs(header.pitotPsi - excel.pitot) < 1e-9, true);
+  check('header total close', Math.abs(header.requiredPsi - excel.total) < 1e-9, true);
+  const caution = calculateTestHeader({ ...EXAMPLE_INPUT, ratedPressurePsi: 100 });
+  const exceeds = calculateTestHeader({ ...EXAMPLE_INPUT, ratedPressurePsi: 80 });
+  const unrated = calculateTestHeader({ ...EXAMPLE_INPUT, ratedPressurePsi: null });
+  const shortRun = calculateTestHeader({ ...EXAMPLE_INPUT, pipeLengthFt: 10, quantities: { ...EXAMPLE_INPUT.quantities, 'fl-90': 0, 'fl-tee': 0 } });
+  check('header caution', !isTestHeaderError(caution) && caution.status === 'caution', true);
+  check('header exceeds', !isTestHeaderError(exceeds) && exceeds.status === 'exceeds', true);
+  check('header unrated', !isTestHeaderError(unrated) && unrated.status === 'unrated' && roundTo(unrated.requiredPsi, 2) === 85.47, true);
+  check('header no step-up', !isTestHeaderError(shortRun) && shortRun.stepUpTriggered === false && shortRun.totalEquivalentFt === 10, true);
+}
+
+for (const pump of TEST_HEADER_PUMPS) {
+  const accessory = pumpAccessories(pump.ratingGpm);
+  check(`header supply ${pump.ratingGpm}`, sizeLabel(pump.standardPipe).replace(/"$/, ''), accessory?.headerSupply);
+  check(`header count ${pump.ratingGpm}`, pump.hoseValveCount, accessory?.hoseValveCount);
+  check(`header hose ${pump.ratingGpm}`, sizeLabel(pump.hoseValveSize).replace(/"$/, ''), accessory?.hoseValveSize);
+  for (const schedule of ['sch10', 'sch40'] as const) {
+    for (const pipeSizeIn of [pump.standardPipe, pump.nextLargerPipe]) {
+      const trial = calculateTestHeader({
+        ...EXAMPLE_INPUT,
+        pumpGpm: pump.ratingGpm,
+        ratedPressurePsi: null,
+        pipeSizeIn,
+        schedule,
+        hoseStreams: pump.hoseValveCount,
+        hoseValveSize: pump.hoseValveSize,
+        nozzleDiameterIn: pump.defaultNozzle,
+        quantities: { ...EXAMPLE_INPUT.quantities, 'valve-bfly': 2, 'valve-gate': 1 },
+      });
+      const finite = !isTestHeaderError(trial) && Number.isFinite(trial.requiredPsi) && Number.isFinite(trial.totalEquivalentFt);
+      check(`header finite ${pump.ratingGpm} ${schedule} ${pipeSizeIn}`, finite, true);
+    }
+  }
+}
+
+for (const pipeSizeIn of HEADER_PIPE_SIZES) {
+  for (const schedule of ['sch10', 'sch40'] as const) {
+    const trial = calculateTestHeader({ ...EXAMPLE_INPUT, pipeSizeIn, schedule, ratedPressurePsi: 100 });
+    check(`header size ${pipeSizeIn} ${schedule}`, !isTestHeaderError(trial) && Number.isFinite(trial.requiredPsi), true);
+    check(`header ell ${pipeSizeIn}`, fittingEquivalent('fl-90', pipeSizeIn) != null, true);
+  }
+}
+
+const blockedValve = calculateTestHeader({
+  ...EXAMPLE_INPUT,
+  pumpGpm: 25,
+  pipeSizeIn: 1,
+  hoseStreams: 1,
+  hoseValveSize: 1.5,
+  nozzleDiameterIn: 1.125,
+  quantities: { ...EXAMPLE_INPUT.quantities, 'valve-bfly': 4, 'valve-gate': 3, 'fl-90': 0, 'fl-tee': 0 },
+});
+check('header na valve', !isTestHeaderError(blockedValve) && blockedValve.requiredPsi > 0 && blockedValve.lines.find(line => line.id === 'valve-bfly')?.totalFt === 0, true);
+
+if (!isTestHeaderError(header)) {
+  const pdf = buildTestHeaderPdf({
+    projectName: 'Worked example',
+    preparedBy: 'Infire',
+    notes: 'Pump room',
+    generatedOn: 'December 11, 2026',
+    result: header,
+  });
+  check('header pdf', Buffer.from(pdf.slice(0, 5)).toString('ascii'), '%PDF-');
+  check('header pdf bytes', pdf.byteLength > 4000, true);
+}
 
 if (failures.length) {
   console.error(`\n${failures.length} check(s) failed:\n`);

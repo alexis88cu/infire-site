@@ -36,6 +36,13 @@ export const TOOLS: ToolLink[] = [
     badges: ['NFPA 20'],
   },
   {
+    href: '/tools/test-header-calculation',
+    title: 'Test Header Calculation',
+    short: 'Test header',
+    summary: 'NFPA 20 test-header supply size and the pump discharge pressure required at 150% flow.',
+    badges: ['NFPA 20'],
+  },
+  {
     href: '/tools/affinity-calculator',
     title: 'Affinity Calculator',
     short: 'Affinity',

@@ -19,6 +19,15 @@ export function formatInt(value: number): string {
   return Math.round(value).toLocaleString('en-US');
 }
 
+/** GPM display that keeps 37.5 as 37.5. Whole numbers stay whole. */
+export function formatFlow(value: number): string {
+  if (!Number.isFinite(value)) return '—';
+  if (Math.abs(value - roundTo(value, 0)) < 1e-6) return formatNumber(value, 0);
+  if (Math.abs(value - roundTo(value, 1)) < 1e-6) return formatNumber(value, 1);
+  if (Math.abs(value - roundTo(value, 2)) < 1e-6) return formatNumber(value, 2);
+  return formatNumber(value, 3);
+}
+
 /** Feet from a length the user typed in feet or metres. */
 export function toFeet(value: number, unit: 'ft' | 'm'): number {
   return unit === 'm' ? value * 3.280839895013123 : value;
