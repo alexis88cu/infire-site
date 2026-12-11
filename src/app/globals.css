@@ -264,7 +264,9 @@ input, textarea, button { font-family: var(--font); }
   min-height: 44px; border-radius: 8px; padding: 0.55rem 0.9rem; font-weight: 700; font-size: 0.9rem;
   cursor: pointer; font-family: inherit;
 }
-.tool-btn { background: var(--orange); color: #fff; border: none; }
+.tool-btn { background: var(--orange); color: #0b0f14; border: none; font-weight: 600; }
+.calc-key.enter { color: #0b0f14; font-weight: 600; }
+.calc-key:disabled { opacity: 0.38; cursor: not-allowed; }
 .tool-btn-ghost { background: transparent; color: #e6edf3; border: 1px solid var(--border); }
 .tool-btn:disabled, .tool-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
 .tool-card { background: var(--dark2); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.05rem; }

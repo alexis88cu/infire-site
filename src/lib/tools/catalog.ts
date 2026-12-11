@@ -47,7 +47,7 @@ export const TOOLS: ToolLink[] = [
     title: 'Pitotless Nozzle Flow',
     short: 'Nozzle',
     summary: 'Total flow from pitot readings on common pitotless nozzles, with or without a diffuser.',
-    badges: ['NFPA 291'],
+    badges: ['Field Flow Test'],
   },
   {
     href: '/tools/amps-calculator',

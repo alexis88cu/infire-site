@@ -136,7 +136,7 @@ function Members({ required }: { required: number }) {
   return (
     <div style={{ marginTop: '0.55rem' }}>
       {members.pipes.map(item => (
-        <p key={item.label}>{item.label} provides {formatNumber(item.modulus, 2)} in³ ({formatNumber((required / item.modulus) * 100, 0)}% of the available modulus).</p>
+        <p key={item.label}>{item.label} provides {formatNumber(item.modulus, 2)} in³. Required section modulus is {formatNumber((required / item.modulus) * 100, 0)}% of this member's available capacity.</p>
       ))}
       {members.angle ? <p>{members.angle.label} provides {formatNumber(members.angle.modulus, 2)} in³. Install the longer leg vertical.</p> : null}
       {members.none ? <p>No listed pipe or angle in Table 17.3.1(c) is large enough. Another shape is acceptable if its section modulus is at least {formatNumber(required, 3)} in³.</p> : null}

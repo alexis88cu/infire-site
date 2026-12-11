@@ -13,10 +13,20 @@ export const OUTLET_COEFFICIENTS = [
 
 export type SupplyInput = { staticPsi: number; residualPsi: number; residualGpm: number };
 
+export const MAX_PRESSURE_PSI = 1000;
+export const MAX_FLOW_GPM = 100000;
+export const MAX_AXIS_TICKS = 48;
+
 export function supplyError(input: SupplyInput): string | null {
-  if (!Number.isFinite(input.staticPsi) || input.staticPsi <= 0) return 'Static pressure must be greater than zero.';
-  if (!Number.isFinite(input.residualPsi) || input.residualPsi < 0) return 'Residual pressure cannot be negative.';
-  if (!Number.isFinite(input.residualGpm) || input.residualGpm <= 0) return 'Residual flow must be greater than zero.';
+  if (!Number.isFinite(input.staticPsi) || input.staticPsi <= 0 || input.staticPsi > MAX_PRESSURE_PSI) {
+    return 'Static pressure must be greater than 0 and at most 1,000 psi.';
+  }
+  if (!Number.isFinite(input.residualPsi) || input.residualPsi < 0 || input.residualPsi > MAX_PRESSURE_PSI) {
+    return 'Residual pressure must be from 0 through 1,000 psi.';
+  }
+  if (!Number.isFinite(input.residualGpm) || input.residualGpm <= 0 || input.residualGpm > MAX_FLOW_GPM) {
+    return 'Residual flow must be greater than 0 and at most 100,000 gpm.';
+  }
   if (input.residualPsi >= input.staticPsi) return 'Residual pressure must be lower than static pressure.';
   return null;
 }
@@ -58,16 +68,38 @@ export function pitotTotal(outlets: PitotOutlet[]): number {
 const AXIS_STEPS = [10, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000];
 
 export function niceFlowAxis(qMin: number): { max: number; step: number } {
-  const target = Math.max(qMin, 1);
+  const finite = Number.isFinite(qMin) ? qMin : 1;
+  const target = Math.min(Math.max(finite, 1), MAX_FLOW_GPM * 1.2);
   for (const step of AXIS_STEPS) {
     const max = Math.ceil(target / step) * step;
     if (max / step <= 12) return { max, step };
   }
-  const step = AXIS_STEPS[AXIS_STEPS.length - 1];
-  return { max: Math.ceil(target / step) * step, step };
+  let step = AXIS_STEPS[AXIS_STEPS.length - 1];
+  let max = Math.ceil(target / step) * step;
+  while (max / step > MAX_AXIS_TICKS) step *= 2;
+  max = Math.ceil(target / step) * step;
+  return { max, step };
 }
 
 export function pressureAxisMax(staticPsi: number): { max: number; step: number } {
-  const max = Math.ceil((1.08 * staticPsi) / 10) * 10;
-  return { max, step: max > 150 ? 20 : 10 };
+  const bounded = Math.min(Math.max(Number.isFinite(staticPsi) ? staticPsi : 0, 0), MAX_PRESSURE_PSI);
+  let max = Math.ceil((1.08 * bounded) / 10) * 10;
+  if (!Number.isFinite(max) || max <= 0) max = 10;
+  let step = max > 150 ? 20 : 10;
+  while (max / step > MAX_AXIS_TICKS) step *= 2;
+  return { max, step };
+}
+
+/** Never returns more than MAX_AXIS_TICKS values, even if step is tiny. */
+export function axisTicks(max: number, step: number): number[] {
+  if (!Number.isFinite(max) || max < 0) return [0];
+  const safeStep = Number.isFinite(step) && step > 0 ? Math.max(step, max / MAX_AXIS_TICKS) : Math.max(max, 1);
+  const out: number[] = [];
+  for (let i = 0; i < MAX_AXIS_TICKS; i += 1) {
+    const value = i * safeStep;
+    if (value > max + safeStep * 0.001) break;
+    out.push(Math.round(value));
+  }
+  if (out.length === 0) out.push(0);
+  return out;
 }

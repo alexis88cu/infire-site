@@ -25,6 +25,7 @@ export default function ScientificTool() {
   const [preferExact, setPreferExact] = useState(true);
   const [status, setStatus] = useState('');
   const rootRef = useRef<HTMLDivElement>(null);
+  const modeRef = useRef<HTMLDivElement>(null);
   const cursorRef = useRef(0);
   const scopeRef = useRef(scope);
   const settingsRef = useRef(settings);
@@ -38,6 +39,10 @@ export default function ScientificTool() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, []);
+
+  useEffect(() => {
+    if (menu === 'mode') modeRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, [menu]);
 
   function moveCursor(next: number) {
     cursorRef.current = next;
@@ -121,11 +126,6 @@ export default function ScientificTool() {
   }
 
   function run(action: string) {
-    if (action === 'soon') {
-      setStatus('Coming soon');
-      setSecond(false);
-      return;
-    }
     if (action === 'second') {
       setSecond(value => !value);
       return;
@@ -267,15 +267,17 @@ export default function ScientificTool() {
           </div>
           <div className="calc-line" style={{ textAlign: 'right' }}>{error || lastText}</div>
         </div>
+        {menu === 'mode' ? <div ref={modeRef}><ModeMenu settings={settings} onChange={setSettings} onReset={() => setMenu('reset')} onClose={() => setMenu(null)} /></div> : null}
         {status ? <p className="tool-unit" style={{ marginTop: '0.35rem' }}>{status}</p> : null}
         <div className="calc-keys">
           {KEYS.map(key => (
             <button
               key={key.label}
               type="button"
-              className={`calc-key${key.action === 'enter' ? ' enter' : ''}${second && key.label === '2nd' ? ' second-on' : ''}${key.soon ? ' soon' : ''}`}
+              className={`calc-key${key.action === 'enter' ? ' enter' : ''}${second && key.label === '2nd' ? ' second-on' : ''}`}
               title={key.title}
-              onClick={() => run(second && key.second ? key.second : key.action)}
+              disabled={key.disabled}
+              onClick={() => { if (!key.disabled) run(second && key.second ? key.second : key.action); }}
             >
               {key.secondLabel ? <small>{key.secondLabel}</small> : null}
               {key.label}
@@ -285,7 +287,6 @@ export default function ScientificTool() {
         <p className="tool-note" style={{ marginTop: '0.8rem' }}>
           Not in this version: hyperbolic functions, permutations and combinations, random numbers, DMS and polar conversions, data lists, statistics, the function table, and constant K.
         </p>
-        {menu === 'mode' ? <ModeMenu settings={settings} onChange={setSettings} onReset={() => setMenu('reset')} onClose={() => setMenu(null)} /> : null}
         {menu === 'store' || menu === 'recall' ? (
           <div className="calc-menu" role="dialog" aria-label={menu === 'store' ? 'Store' : 'Recall'}>
             <div className="calc-menu-row">
@@ -363,7 +364,7 @@ function ModeMenu({ settings, onChange, onReset, onClose }: { settings: SciSetti
   );
 }
 
-const KEYS: { label: string; action: string; second?: string; secondLabel?: string; title?: string; soon?: boolean }[] = [
+const KEYS: { label: string; action: string; second?: string; secondLabel?: string; title?: string; disabled?: boolean }[] = [
   { label: '2nd', action: 'second', title: 'Shift' },
   { label: 'mode', action: 'mode', title: 'm' },
   { label: 'del', action: 'del', title: 'Backspace' },
@@ -390,7 +391,7 @@ const KEYS: { label: string; action: string; second?: string; secondLabel?: stri
   { label: '%', action: '%' },
   { label: '!', action: '!' },
   { label: '7', action: '7' }, { label: '8', action: '8' }, { label: '9', action: '9' }, { label: '÷', action: '/' }, { label: 'clear', action: 'clear' },
-  { label: '4', action: '4' }, { label: '5', action: '5' }, { label: '6', action: '6' }, { label: '×', action: '*' }, { label: 'hyp', action: 'soon', soon: true },
-  { label: '1', action: '1' }, { label: '2', action: '2' }, { label: '3', action: '3' }, { label: '−', action: '-' }, { label: 'stat', action: 'soon', soon: true },
+  { label: '4', action: '4' }, { label: '5', action: '5' }, { label: '6', action: '6' }, { label: '×', action: '*' }, { label: 'hyp', action: 'noop', disabled: true, title: 'Not in this version' },
+  { label: '1', action: '1' }, { label: '2', action: '2' }, { label: '3', action: '3' }, { label: '−', action: '-' }, { label: 'stat', action: 'noop', disabled: true, title: 'Not in this version' },
   { label: '0', action: '0' }, { label: '.', action: '.' }, { label: 'Ans', action: 'ans', title: 'a' }, { label: '+', action: '+' }, { label: 'enter', action: 'enter', title: 'Enter' },
 ];

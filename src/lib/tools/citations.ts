@@ -10,7 +10,7 @@ export const TRAPEZE_CITATION =
   `NFPA 13 (2025) §17.3, Tables 17.3.1(a) and 17.3.1(c). Verified in NFPA LiNK on ${VERIFIED_ON}.`;
 
 export const AMPS_CITATION =
-  `NFPA 70 (NEC 2026) §695.7(B)(1), §430.22(C), Tables 430.248, 430.250, and 310.16. Verified in NFPA LiNK on ${VERIFIED_ON}.`;
+  `NFPA 70 (NEC 2026) §695.7(B)(1), §430.22(C), Tables 430.248, 430.250, 430.251(A)/(B), and 310.16. Verified in NFPA LiNK on ${VERIFIED_ON}.`;
 
 export const FLOW_CITATION =
   `NFPA 291 (2025) §4.9.3, Fig. 4.9.1, §4.9.2, §4.12.1.2, §4.2.1, and §4.13.4 Fig. 4.13.4. Verified in NFPA LiNK on ${VERIFIED_ON}.`;

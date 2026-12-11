@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import ToolChrome, { Field } from './ToolChrome';
 import { FLOW_CITATION } from '@/lib/tools/citations';
-import { OUTLET_COEFFICIENTS, flowAtPressure, flowAtZero, niceFlowAxis, pitotTotal, pressureAtFlow, pressureAxisMax, supplyError, type SupplyInput } from '@/lib/tools/flow';
+import { OUTLET_COEFFICIENTS, axisTicks, flowAtPressure, flowAtZero, niceFlowAxis, pitotTotal, pressureAtFlow, pressureAxisMax, supplyError, type SupplyInput } from '@/lib/tools/flow';
 import { formatNumber, parseMeasure } from '@/lib/tools/format';
 
 /** Plain decimal for inputs. Grouping commas fight the next edit. */
@@ -229,7 +229,7 @@ function SupplyChart({
   const left = 58;
   const right = 40;
   const top = 16;
-  const bottom = 42;
+  const bottom = 62;
   const width = 760;
   const height = 420;
   const plotW = width - left - right;
@@ -256,11 +256,9 @@ function SupplyChart({
     return { q, p: Math.max(pressureAtFlow(input, q), 0) };
   }
 
-  const xTicks: number[] = [];
-  for (let q = 0; q <= axis.max + 0.1; q += axis.step) xTicks.push(Math.round(q));
-  const yTicks: number[] = [];
-  for (let p = 0; p <= yAxis.max + 0.1; p += yAxis.step) yTicks.push(p);
-  let lastLabel = -100;
+  const xTicks = axisTicks(axis.max, axis.step);
+  const yTicks = axisTicks(yAxis.max, yAxis.step);
+  let lastLabel = -1000;
   const samePoint = q20 != null && Math.abs(pointQ - q20) < 1 && Math.abs(pointP - 20) < 0.35;
 
   return (
@@ -272,11 +270,15 @@ function SupplyChart({
       {yTicks.map(p => <text key={`yl${p}`} className="flow-label" x={left - 8} y={yOf(p) + 4} textAnchor="end" fill="#8a94a6" fontSize="14">{p}</text>)}
       {xTicks.map(q => {
         const x = xOf(q);
-        const show = x - lastLabel >= 38;
-        if (show) lastLabel = x;
-        return show ? <text key={`xl${q}`} className="flow-label" x={x} y={height - 16} textAnchor="middle" fill="#8a94a6" fontSize="14">{q.toLocaleString('en-US')}</text> : null;
+        const label = q.toLocaleString('en-US');
+        const close = x - lastLabel < 36;
+        lastLabel = x;
+        const raised = close && q !== 0;
+        return (
+          <text key={`xl${q}`} className="flow-label" data-flow-tick={q} x={raised ? x + 2 : x} y={raised ? height - 36 : height - 20} textAnchor={raised ? 'start' : 'middle'} fill="#e7eef6" fontSize="14" fontWeight="650">{label}</text>
+        );
       })}
-      <text className="flow-label" x={left + plotW / 2} y={height - 2} textAnchor="middle" fill="#8a94a6" fontSize="14">Flow (gpm) · N^1.85 scale</text>
+      <text className="flow-label" x={left + plotW / 2} y={height - 4} textAnchor="middle" fill="#8a94a6" fontSize="13">Flow (gpm) · N^1.85 scale</text>
       <text className="flow-label" x={14} y={top + plotH / 2} fill="#8a94a6" fontSize="14" transform={`rotate(-90 14 ${top + plotH / 2})`}>Pressure (psi)</text>
       <line x1={xOf(0)} y1={yOf(input.staticPsi)} x2={xOf(qMax)} y2={yOf(0)} stroke="#f3793d" strokeWidth="2.5" />
       <Point x={xOf(0)} y={yOf(input.staticPsi)} color="#fff" label="Static" dx={8} dy={16} />

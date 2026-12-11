@@ -409,7 +409,10 @@ function formatRational(n: bigint, d: bigint, mixed: boolean): string {
 export function formatExact(v: Value, mixed: boolean): string | null {
   if (v.k !== 'e') return null;
   if (v.n === ZERO) return '0';
-  if (v.p === 0 && v.r === ONE) return formatRational(v.n, v.d, mixed);
+  if (v.p === 0 && v.r === ONE) {
+    if (v.d === ONE && integerDigits(v.n) > 12) return null;
+    return formatRational(v.n, v.d, mixed);
+  }
   const neg = v.n < ZERO;
   const n = neg ? -v.n : v.n;
   const d = v.d;
@@ -430,6 +433,11 @@ export function formatExact(v: Value, mixed: boolean): string | null {
   else if (n === ONE) body = `${suffix}/${d.toString()}`;
   else body = `(${n.toString()}/${d.toString()})${suffix}`;
   return neg ? `-${body}` : body;
+}
+
+function integerDigits(n: bigint): number {
+  const text = (n < ZERO ? -n : n).toString();
+  return text.length;
 }
 
 function stripZeros(s: string): string {
@@ -455,6 +463,14 @@ function formatSci(n: number, fix: number | null): string {
   return `${sign}${text}E${exp}`;
 }
 
+/** Display form for integers longer than 12 digits, e.g. 1.071508607×10^301. */
+function formatTimesTen(n: number): string {
+  const sci = formatSci(n, null);
+  const match = /^(-?)([0-9.]+)E(-?\d+)$/.exec(sci);
+  if (!match) return sci;
+  return `${match[1]}${match[2]}×10^${match[3]}`;
+}
+
 function formatEng(n: number, fix: number | null): string {
   if (n === 0) return formatSci(0, fix);
   const sign = n < 0 ? '-' : '';
@@ -478,6 +494,7 @@ export function formatDecimal(v: Value, settings: Pick<SciSettings, 'notation' |
   }
   if (n === 0) return '0';
   const abs = Math.abs(n);
+  if (abs >= 1e12) return formatTimesTen(n);
   if (abs >= 1e10 || abs < 1e-6) return formatSci(n, null);
   let text = abs.toPrecision(10);
   if (/e/i.test(text)) return (n < 0 ? '-' : '') + formatSci(abs, null).slice(n < 0 ? 0 : 0);

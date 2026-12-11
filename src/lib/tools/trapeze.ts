@@ -31,9 +31,12 @@ export type TableLookup = {
 };
 
 export function lookupTrapeze(schedule: TrapezeSchedule, spanFt: number, pipeSize: number): TableLookup | { error: string } {
+  if (!Number.isFinite(spanFt) || spanFt <= 0) return { error: 'Enter a span greater than zero (1.5 to 16 ft).' };
+  if (spanFt > 16) return { error: 'That span is longer than 16 ft, the last span in Table 17.3.1(a). Use the custom calculation.' };
+  if (!Number.isFinite(pipeSize) || pipeSize <= 0) return { error: 'Enter a pipe size greater than zero.' };
   const span = roundUpListed(spanFt, TRAPEZE_SPANS);
   const pipe = roundUpListed(pipeSize, TRAPEZE_PIPE_SIZES);
-  if (span == null) return { error: 'That span is longer than 16 ft, the last span in Table 17.3.1(a). Use the custom calculation.' };
+  if (span == null) return { error: 'Enter a span greater than zero (1.5 to 16 ft).' };
   if (pipe == null) return { error: 'That pipe is larger than 10 in, the last size in Table 17.3.1(a). Use the custom calculation.' };
   const spanIndex = TRAPEZE_SPANS.indexOf(span);
   const pipeIndex = TRAPEZE_PIPE_SIZES.indexOf(pipe);
