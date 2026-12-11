@@ -25,8 +25,8 @@ function ymd(card: BlogCard): { y: number; m: number } | null {
 }
 
 const sel: React.CSSProperties = {
-  background: 'rgba(255,255,255,0.05)', border: '1px solid var(--border)', borderRadius: '8px',
-  padding: '0.55rem 0.8rem', color: '#e6edf3', fontSize: '0.88rem', fontFamily: 'inherit', cursor: 'pointer', minWidth: '130px',
+  backgroundColor: '#15181f', border: '1px solid var(--border)', borderRadius: '8px',
+  padding: '0.55rem 0.8rem', color: '#f3f4f6', fontSize: '0.88rem', fontFamily: 'inherit', cursor: 'pointer', minWidth: '130px',
 };
 
 export default function BlogIndex({ articles }: { articles: BlogCard[] }) {

@@ -204,7 +204,7 @@ export default function SubscribePage() {
           </div>
           <div>
             <label style={lbl}>Industry *</label>
-            <select name="industry" value={form.industry} onChange={handleChange} required style={{ ...inp, cursor: 'pointer' }}>
+            <select name="industry" value={form.industry} onChange={handleChange} required style={{ ...inp, cursor: 'pointer', backgroundColor: '#15181f', color: '#f3f4f6' }}>
               <option value="" disabled>Select your industry…</option>
               {INDUSTRIES.map(i => <option key={i} value={i}>{i}</option>)}
             </select>
