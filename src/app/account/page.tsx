@@ -89,9 +89,9 @@ export default async function AccountPage({ searchParams }: { searchParams: { ca
         }}>
           <p style={{ fontWeight: 800, marginBottom: '0.35rem' }}>Your member perk: 5% off TechLevelPrep</p>
           <p style={{ color: '#c9d1d9', fontSize: '0.9rem', lineHeight: 1.6 }}>
-            {techLevelPrepBenefit}. The discount is applied at{' '}
+            The 5% discount is applied automatically at{' '}
             <a href={techLevelPrepUrl} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--orange)', fontWeight: 700 }}>TechLevelPrep</a>{' '}
-            checkout using the same email as your Infire membership (coming soon).
+            checkout when using the same email as your Infire membership.
           </p>
         </div>
       )}

@@ -47,6 +47,7 @@ Verify `infireinc.com` in Resend, then add the DNS records Resend shows (SPF and
 | Name | Where to get it |
 | --- | --- |
 | `NEXT_PUBLIC_SHOW_NICET_PREP` | Set to `true` to show the NICET Prep tab in the nav and the page at `/nicet-prep` (TechLevelPrep). Any other value, or leaving it unset, hides the tab and `/nicet-prep` returns 404. The member benefit "5% off all TechLevelPrep courses" stays on the subscribe page, the training paywall, and the account page either way. This project has no sitemap, so the flag does not add a URL to one. |
+| `INFIRE_MEMBER_CHECK_SECRET` | Run `openssl rand -base64 32`. Server only. Never prefix it with `NEXT_PUBLIC_`. TechLevelPrep sends it as `Authorization: Bearer …` on `POST /api/members/check` with JSON `{ "email": "…" }`. A matching active paid subscriber, or an address on `MEMBER_ALLOWLIST` that is not unsubscribed, gets `{ "active": true }`. Everyone else gets `{ "active": false }`. The response includes no other member data. If this variable is unset, the header is missing, or the bearer is wrong, the route returns 401. If the subscriber list cannot be read, it returns 503 and does not guess. The admin Status tab lists the name and never the value. |
 
 ### PayPal
 
