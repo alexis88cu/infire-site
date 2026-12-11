@@ -328,8 +328,8 @@ input, textarea, button { font-family: var(--font); }
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
   -webkit-overflow-scrolling: touch;
 }
-.pump-room { position: relative; min-width: 720px; width: 100%; aspect-ratio: 16 / 9; }
-.pump-room img { display: block; width: 100%; height: 100%; object-fit: fill; }
+.pump-room { position: relative; min-width: 760px; width: 100%; aspect-ratio: 16 / 9; }
+.pump-room img { display: block; width: 100%; height: auto; }
 .pump-callout {
   position: absolute;
   left: 0;

@@ -23,11 +23,11 @@ export default function PumpSchematic(props: PumpSchematicProps) {
     { text: `${props.suction}" Suction`, left: '6%', top: '60%' },
     { text: `(${props.hoseCount}) ${props.hoseSize}" Valve(s)`, left: '24%', top: '39%' },
     { text: `${props.header}" Test Header`, left: '24%', top: '8%' },
-    { text: 'Optional Circulation Test Loop', left: '36.8%', top: '36.2%', muted: true, vertical: true },
-    { text: `${props.meter}" Meter`, left: '59%', top: '8%' },
-    { text: `${props.relief}" Main Relief`, left: '51%', top: '24%' },
-    { text: `${props.reliefDischarge}" Relief Discharge`, left: '62%', top: '46%' },
-    { text: `${props.circ}" Circulation Relief`, left: '74%', top: '82%' },
+    { text: 'Optional Circulation Test Loop', left: '35.5%', top: '38%', muted: true, vertical: true },
+    { text: `${props.meter}" Meter`, left: '83%', top: '7%' },
+    { text: `${props.relief}" Main Relief`, left: '68%', top: '25%' },
+    { text: `${props.reliefDischarge}" Relief Discharge`, left: '81%', top: '50%' },
+    { text: `${props.circ}" Circulation Relief`, left: '67%', top: '80%' },
     { text: `${props.discharge}" Discharge`, left: '82%', top: '76%' },
   ];
 
