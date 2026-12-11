@@ -1,6 +1,13 @@
+import { pageMetadata } from '@/lib/metadata';
 import { newsletterPrice } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata = pageMetadata({
+  title: 'Unsubscribe | Infire Inc.',
+  description: 'Stop the Infire Weekly newsletter email.',
+  path: '/unsubscribe',
+});
 
 export default function UnsubscribePage({ searchParams }: { searchParams: { token?: string; done?: string; error?: string } }) {
   const price = newsletterPrice();

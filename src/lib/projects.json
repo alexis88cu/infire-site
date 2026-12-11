@@ -1906,7 +1906,7 @@
     "systemsScope": "Dual electric and diesel fire pumps with automatic transfer sequencing | High-rise pressure-zone standpipe system with hose connections at every floor | Concealed wet-pipe heads throughout residential, amenity, and podium levels",
     "narrative": "1 Southside Park is a 39-story, 449-unit luxury residential tower in Brickell \u2014 one of Infire's largest single-project sprinkler head counts at approximately 39,091 heads. Developed by Related Group, the tower's sheer unit density across 39 floors required meticulous hydraulic demand modeling under NFPA 13 to ensure system pressure was available at the hydraulically most demanding remote area while remaining within allowable working pressures at the lower floors. The resort amenity podium \u2014 pool deck, fitness, spa, and resident lounge \u2014 was hydraulically separated from the residential riser to allow independent operation and testing. The project's location adjacent to Biscayne Bay created site-specific constraints on underground water supply routing and FDC placement, requiring coordination with Miami-Dade Water and Sewer for main sizing relative to the project's peak demand profile.",
     "estimatedSprinklers": 30714,
-    "featuredImage": "/images/projects/gdrive-1-southside-park.jpg",
+    "featuredImage": "/images/projects/1-southside-park.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80",
@@ -1924,7 +1924,7 @@
     "seoTitle": "1 Southside Park \u2014 Fire Protection | Infire Inc.",
     "seoDescription": "Complete NFPA 13 fire suppression system for a large-scale multifamily residential development in Miami, covering all residential floors, parking struct...",
     "galleryImages": [
-      "/images/projects/gdrive-1-southside-park.jpg"
+      "/images/projects/1-southside-park.jpg"
     ]
   },
   {
@@ -3357,7 +3357,7 @@
     "systemsScope": "NFPA 13 wet-pipe sprinkler coverage throughout the occupied areas | Upright and concealed heads sized per AHJ and occupancy classification | Coordinated hydraulic calculations and riser documentation",
     "narrative": "Sunrise Corporate Complex - FP Replacement represents a focused fire protection engagement in Sunrise. Infire delivered a fully coordinated NFPA-compliant system \u2014 from hydraulic calculations and riser design to AHJ submittal and field coordination \u2014 keeping the project on schedule and on spec from permit to final certification.",
     "estimatedSprinklers": 1100,
-    "featuredImage": "https://images.unsplash.com/photo-1497366754035-f200581374c7?w=1200&q=90&auto=format&fit=crop",
+    "featuredImage": "/images/projects/sunrise-corporate-complex.jpg",
     "gallery": [
       "https://images.unsplash.com/photo-1469478710122-4e78e658e4aa?auto=format&fit=crop&w=900&q=80",
       "https://images.unsplash.com/photo-1451976426598-a7593bd6d0b2?auto=format&fit=crop&w=900&q=80",

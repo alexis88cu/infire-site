@@ -6,6 +6,7 @@ import MarkdownBody from '@/components/MarkdownBody';
 import SourcesList from '@/components/SourcesList';
 import type { Article } from '@/lib/types';
 import { articleSources } from '@/lib/nfpa';
+import { pageMetadata } from '@/lib/metadata';
 
 function ImageCredit({ article }: { article: Article }) {
   if (!article.imageCredit) return null;
@@ -25,10 +26,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const a = getArticle(params.slug);
   if (!a) return {};
-  return {
-    title: a.seoTitle || `${a.title} | Infire Inc.`,
-    description: a.seoDescription || a.hook?.slice(0, 155),
-  };
+  const title = a.seoTitle || `${a.title} | Infire Inc.`;
+  const description = a.seoDescription || a.hook?.slice(0, 155) || a.summary?.slice(0, 155) || title;
+  return pageMetadata({ title, description, path: `/blog/${a.slug}` });
 }
 
 // ── Layout A: hero-full ─────────────────────────────────────────────

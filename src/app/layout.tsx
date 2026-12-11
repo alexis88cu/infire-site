@@ -1,13 +1,20 @@
 import type { Metadata } from 'next';
 import SiteNav from '@/components/SiteNav';
+import { pageMetadata } from '@/lib/metadata';
 import { customerServiceEmail } from '@/lib/site';
 import './globals.css';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
+const home = pageMetadata({
   title: 'Infire Inc. | Fire Protection Engineers — Miami, FL',
   description: 'Full-service fire protection engineering firm based in Miami. NFPA 13, 14, 20, 25 design and inspection across South Florida.',
+  path: '/',
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://www.infireinc.com'),
+  ...home,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

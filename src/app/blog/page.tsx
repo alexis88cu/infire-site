@@ -1,11 +1,12 @@
 import { getArticles, fmtDate } from '@/lib/data';
 import BlogIndex, { type BlogCard } from '@/components/BlogIndex';
-import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 
-export const metadata: Metadata = {
-  title: 'Blog | Infire Inc. Fire Protection Engineering',
-  description: 'Fire protection engineering insights, NFPA code updates, and field reports from South Florida.',
-};
+export const metadata = pageMetadata({
+  title: 'Fire Protection Engineering Blog | Infire Inc.',
+  description: 'Fire protection engineering insights, NFPA code updates, and field reports from Infire Inc. in South Florida.',
+  path: '/blog',
+});
 
 export default function BlogPage() {
   const cards: BlogCard[] = getArticles().map(a => ({

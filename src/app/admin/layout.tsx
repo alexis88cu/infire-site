@@ -1,7 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = {
-  title: 'Admin | Infire Inc.',
+  ...pageMetadata({
+    title: 'Admin | Infire Inc.',
+    description: 'Infire Inc. site administration.',
+    path: '/admin',
+  }),
   robots: { index: false, follow: false },
 };
 
