@@ -48,11 +48,12 @@ export default function PumpTool() {
         : 'NFPA 20 (2025) Table 4.28(a), test header. Count and nominal size of the nonthreaded header connections.',
     },
     { n: 8, name: 'Hose header supply', value: `${row.headerSupply} in`, note: 'NFPA 20 (2025) §4.28 Table 4.28(a). Minimum nominal size of the pipe supplying the hose header.' },
-    { n: 9, name: 'Circulation relief', value: `${circ} in`, note: 'NFPA 20 (2025) §4.28 Table 4.28(a). ¾ in through 2,500 gpm and 1 in from 3,000 gpm.' },
+    { n: 9, name: 'Circulation relief', value: `${circ} in`, note: 'NFPA 20 (2025) §4.13.2. ¾ in through 2,500 gpm and 1 in from 3,000 gpm.' },
   ];
 
   function reveal(part: number) {
-    const badge = document.querySelector<HTMLElement>(`[data-part="${part}"]`);
+    const target = part === 7 ? '8' : String(part);
+    const badge = document.querySelector<HTMLElement>(`[data-part="${target}"]`);
     const scroller = badge?.closest('.pump-room-scroll');
     if (!badge || !(scroller instanceof HTMLElement)) return;
     const badgeBox = badge.getBoundingClientRect();
@@ -188,7 +189,7 @@ export default function PumpTool() {
 
       <div className="tool-note" style={{ marginTop: '1rem' }}>
         <p>Sizes in the table are minimums. Suction sizing is generally based on about 15 ft/s at 150 percent of rated capacity.</p>
-        <p style={{ marginTop: '0.45rem' }}>Relief valve, relief discharge, meter, and hose-header supply are the Table 4.28(a) minimums. Related installation rules for those pieces are in §4.20 and §4.22. Circulation relief is ¾ in through 2,500 gpm and 1 in from 3,000 through 5,000 gpm, per NFPA 20 (2025) §4.28 Table 4.28(a). Where more than one nonthreaded connection is required (marked *), each outlet needs its own control valve. Other approved test outlets are allowed.</p>
+        <p style={{ marginTop: '0.45rem' }}>Relief valve, relief discharge, meter, and hose-header supply are the Table 4.28(a) minimums. Related installation rules for those pieces are in §4.20 and §4.22. Circulation relief is ¾ in through 2,500 gpm and 1 in from 3,000 through 5,000 gpm, per NFPA 20 (2025) §4.13.2. Where more than one nonthreaded connection is required (marked *), each outlet needs its own control valve. Other approved test outlets are allowed.</p>
       </div>
     </ToolChrome>
   );

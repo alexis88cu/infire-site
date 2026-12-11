@@ -41,7 +41,7 @@ export default function PumpSchematic(props: PumpSchematicProps) {
           Optional circulation test loop
         </span>
         {callouts.map(callout => {
-          const on = props.focus === callout.part;
+          const on = props.focus === callout.part || (props.focus === 7 && (callout.part === 6 || callout.part === 8));
           return (
             <button
               key={callout.id}

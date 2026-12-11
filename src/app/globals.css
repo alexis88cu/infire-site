@@ -471,10 +471,9 @@ button.pump-callout { appearance: none; }
 .trap-members p { font-weight: 800; margin-bottom: 0.3rem; }
 .trap-members li { color: #c9d1d9; margin: 0.12rem 0; }
 .trap-diagram-scroll {
-  overflow-x: auto; max-width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #0d1117;
-  -webkit-overflow-scrolling: touch;
+  overflow: hidden; max-width: 100%; border: 1px solid var(--border); border-radius: 12px; background: #0d1117;
 }
-.trap-diagram-scroll svg { display: block; width: 100%; height: auto; min-width: 520px; }
+.trap-diagram-scroll svg { display: block; width: 100%; max-width: 100%; min-width: 0; height: auto; }
 .print-only { display: none; }
 @media (max-width: 900px) {
   .tools-grid { grid-template-columns: 1fr 1fr; }
@@ -484,12 +483,17 @@ button.pump-callout { appearance: none; }
   .tank-layout .tool-grid { grid-template-columns: 1fr 1fr; }
   .tank-figure { order: -1; }
   .trap-card-1, .trap-card-2, .trap-card-3, .trap-card-diagram { grid-column: 1; grid-row: auto; position: static; }
-  .pump-swipe, .trap-swipe { display: block; }
+  .pump-swipe { display: block; }
   .trap-members { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
   .tools-grid, .tool-grid, .seg-row { grid-template-columns: 1fr; }
   .gpm-select { max-width: none; }
+}
+@media (max-width: 639px) {
+  .trap-swipe { display: block; }
+  .trap-diagram-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .trap-diagram-scroll svg { min-width: 520px; max-width: none; }
 }
 @media print {
   .site-nav, .site-footer, .tool-switcher, .back-link, .no-print { display: none !important; }

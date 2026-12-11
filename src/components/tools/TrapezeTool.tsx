@@ -393,7 +393,7 @@ function TrapezeDiagram({
       </g>
       <line x1={xr + 8} y1={64} x2={466} y2={64} stroke={dash} strokeWidth={1.5} />
       <circle cx={xr + 8} cy={64} r={3} fill={dash} />
-      <rect x={466} y={36} width={170} height={92} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} />
+      <rect x={466} y={36} width={170} height={92} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-1" />
       <circle cx={484} cy={54} r={10} fill="#f3793d" />
       <text x={484} y={59} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">1</text>
       <text x={501} y={59} fontSize={13} fontWeight={700} fill={text}>Span</text>
@@ -401,7 +401,7 @@ function TrapezeDiagram({
       <text x={479} y={108} fontSize={15} fontWeight={700} fill={text}>a = {valid ? formatNumber(a, 1) : '—'} ft</text>
       <line x1={xr + 30} y1={209} x2={466} y2={209} stroke={dash} strokeWidth={1.5} />
       <circle cx={xr + 30} cy={209} r={3} fill={dash} />
-      <rect x={466} y={170} width={170} height={84} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} />
+      <rect x={466} y={170} width={170} height={84} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-2" />
       <circle cx={484} cy={188} r={10} fill="#f3793d" />
       <text x={484} y={193} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">2</text>
       <text x={501} y={193} fontSize={13} fontWeight={700} fill={text}>Trapeze bar</text>
@@ -410,7 +410,7 @@ function TrapezeDiagram({
       <text x={550} y={239} textAnchor="middle" fontSize={12} fontWeight={700} fill="#ffffff">S = {formatNumber(sAvail, 2)} in³</text>
       <line x1={px + strap + 12} y1={cy} x2={466} y2={cy} stroke={dash} strokeWidth={1.5} />
       <circle cx={px + strap + 12} cy={cy} r={3} fill={dash} />
-      <rect x={466} y={cy - 40} width={170} height={80} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} />
+      <rect x={466} y={cy - 40} width={170} height={80} rx={10} fill="#0d1117" stroke={dash} strokeWidth={1.5} data-testid="trap-callout-3" />
       <circle cx={484} cy={cy - 22} r={10} fill="#f3793d" />
       <text x={484} y={cy - 17} textAnchor="middle" fontSize={13} fontWeight={700} fill="#0d1117">3</text>
       <text x={501} y={cy - 17} fontSize={12} fontWeight={700} fill={text}>Supported pipe</text>
